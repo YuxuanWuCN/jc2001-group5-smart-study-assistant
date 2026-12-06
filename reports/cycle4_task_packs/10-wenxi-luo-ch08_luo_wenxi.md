@@ -4,7 +4,7 @@
 **Owner:** Wenxi Luo (50106012)
 **Personal folder:** `reports/final_report/ch08_luo_wenxi/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` (independent verification checklist, reproducible 244-test rerun with JUnit XML evidence, and 9-item discrepancy/risk register delivered; owner oral explanation pending)
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -52,7 +52,7 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 2026-11-23 | Delivered independent verification runner (`244 passed, 0 failed`), JUnit XML/JSON evidence, 10-track verification checklist, and 9-item discrepancy & risk register (`DR-01`–`DR-09`) | `reports/final_report/ch08_luo_wenxi/cycle4/` | `NEEDS REVIEW` |
 
 ## 7. Notes
 

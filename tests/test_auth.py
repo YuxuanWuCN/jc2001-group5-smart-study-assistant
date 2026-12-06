@@ -12,7 +12,7 @@ from starlette.testclient import TestClient
 from backend.app.main import create_app
 
 app = create_app()
-client = TestClient(app)
+client = TestClient(app, base_url="http://127.0.0.1:8000")
 
 
 def test_get_demo_users():
@@ -21,14 +21,14 @@ def test_get_demo_users():
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "ok"
-    assert data["total"] >= 10
+    assert data["total"] == 1
     users = data["data"]
 
     # Verify team lead Wu Yuxuan is present
     lead = next((u for u in users if u["id"] == "50106070"), None)
     assert lead is not None
-    assert lead["name"] == "吴宇轩"
-    assert "PM" in lead["role"] or "项目经理" in lead["role"] or "组长" in lead["role"]
+    assert lead["name"] == "Wu Yuxuan"
+    assert "PM" in lead["role"] or "Project Manager" in lead["role"] or "Lead" in lead["role"]
 
 
 def test_login_known_student_by_id():
@@ -38,44 +38,31 @@ def test_login_known_student_by_id():
     data = res.json()
     assert data["status"] == "ok"
     assert data["user"]["id"] == "50106070"
-    assert data["user"]["name"] == "吴宇轩"
+    assert data["user"]["name"] == "Wu Yuxuan"
     assert "session_token" in data
     assert data["session_token"].startswith("sess_50106070_")
 
 
 def test_login_known_student_by_name():
-    """Login with student full name (Chinese)."""
-    res = client.post("/api/auth/login", json={"student_id": "林泳桐"})
+    """Login with student full name."""
+    res = client.post("/api/auth/login", json={"student_id": "Wu Yuxuan"})
     assert res.status_code == 200
     data = res.json()
-    assert data["user"]["id"] == "50106038"
-    assert data["user"]["name"] == "林泳桐"
+    assert data["user"]["id"] == "50106070"
+    assert data["user"]["name"] == "Wu Yuxuan"
 
 
-def test_login_guest_student():
-    """Login as guest student."""
-    res = client.post("/api/auth/login", json={"student_id": "guest"})
-    assert res.status_code == 200
-    data = res.json()
-    assert data["user"]["id"] == "guest"
-    assert "访客" in data["user"]["name"] or "Guest" in data["user"]["name"]
-
-
-def test_login_new_student_dynamic_provisioning():
-    """Login with an unlisted custom student name provisions a new profile."""
-    res = client.post("/api/auth/login", json={"student_id": "张小凡"})
-    assert res.status_code == 200
-    data = res.json()
-    assert data["user"]["name"] == "张小凡"
-    assert data["user"]["avatar"] == "张"
-    assert "session_token" in data
+@pytest.mark.parametrize("identifier", ["guest", "50106038", "50106045", "50106065", "Yongtong Lin", "Hao Jiang", "Unknown Student"])
+def test_removed_and_unknown_profiles_cannot_login_without_registration(identifier):
+    response = client.post("/api/auth/login", json={"student_id": identifier})
+    assert response.status_code == 401
 
 
 def test_register_new_student():
     """Register a new student with custom discipline."""
     payload = {
         "student_id": "50109999",
-        "name": "李同学",
+        "name": "Alex Li",
         "preferred_subject": "law",
         "password": "mypassword"
     }
@@ -84,7 +71,7 @@ def test_register_new_student():
     data = res.json()
     assert data["status"] == "ok"
     assert data["user"]["id"] == "50109999"
-    assert data["user"]["name"] == "李同学"
+    assert data["user"]["name"] == "Alex Li"
     assert data["user"]["preferred_subject"] == "law"
 
 
@@ -116,7 +103,7 @@ def test_register_accepts_camel_case_alias():
     """Registration accepts camelCase studentId/preferredSubject and still serializes snake_case."""
     res = client.post(
         "/api/auth/register",
-        json={"studentId": "50999991", "name": "别名测试", "preferredSubject": "law"},
+        json={"studentId": "50999991", "name": "别名测试", "preferredSubject": "law", "password": "test-password"},
     )
     assert res.status_code == 200
     data = res.json()

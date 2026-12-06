@@ -4,7 +4,7 @@
 **Owner:** Yuxuan Wu (50106070)
 **Personal folder:** `reports/final_report/ch07_wu_yuxuan/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` (English integration checklist, PR #24–#29 review log, Weeks 1–3 status summaries, decision/risk log, and Project Update 3 evidence pack delivered; final merges & team oral checkpoints pending)
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -52,7 +52,8 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 2026-11-06 | Merged PRs #24–#27 into `master`, split master Cycle 4 table into 10 per-member task packs, and published folder index | Commit `5687727`, `reports/cycle4_task_packs/` | `IN PROGRESS` |
+| 2026-11-23 | Delivered integration checklist, PR #24–#29 review log, Weeks 1–3 status summaries, decision/risk log, and 25 Nov Project Update 3 evidence pack | `reports/final_report/ch07_wu_yuxuan/cycle4/` | `NEEDS REVIEW` |
 
 ## 7. Notes
 

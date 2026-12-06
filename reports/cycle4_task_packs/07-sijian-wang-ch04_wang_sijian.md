@@ -4,7 +4,7 @@
 **Owner:** Sijian Wang (50106045)
 **Personal folder:** `reports/final_report/ch04_wang_sijian/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` (architecture/data-flow review, implemented-only Mermaid/SVG diagrams, and element-to-code walkthrough delivered; owner oral explanation and live demonstration pending)
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -52,7 +52,7 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 2026-11-23 | Delivered Cycle 4 architecture & data-flow review, 2 implemented-only Mermaid + SVG diagrams (data flow & diagnose/parser sequence), and exact element-to-code walkthrough | `reports/final_report/ch04_wang_sijian/cycle4/` | `NEEDS REVIEW` |
 
 ## 7. Notes
 

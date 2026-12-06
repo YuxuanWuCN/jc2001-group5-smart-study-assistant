@@ -19,7 +19,7 @@ FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as test_client:
+    with TestClient(app, base_url="http://127.0.0.1:8000") as test_client:
         yield test_client
 
 
@@ -161,7 +161,8 @@ def test_offline_fallback_zero_500_guarantee(client: TestClient):
     data = res.json()
     assert data["fallback_mode"] is True
     assert data["is_correct"] is False
-    assert "遗漏变量" in data["concept_name"] or "内生性" in data["concept_name"]
+    concept_l = data["concept_name"].lower()
+    assert "omitted" in concept_l or "endogeneity" in concept_l or "bias" in concept_l
 
 
 def test_offline_graceful_handling_unknown_question(client: TestClient):
@@ -203,7 +204,7 @@ def test_single_port_static_serving(client: TestClient):
     assert root_res.status_code == 200
     assert "text/html" in root_res.headers.get("content-type", "")
     assert "<!DOCTYPE html>" in root_res.text
-    assert "智学罗盘" in root_res.text
+    assert "StudyGraph" in root_res.text
     assert 'data-theme="dark"' in root_res.text
 
     # 2. /style.css

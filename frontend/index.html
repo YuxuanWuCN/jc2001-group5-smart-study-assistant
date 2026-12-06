@@ -1,46 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>智学罗盘｜大学生学习助手</title>
+  <title>StudyGraph | Knowledge-Graph Diagnostic and Adaptive Revision System</title>
   
-  <!-- 智学罗盘专属矢量图标 (SVG Favicon) -->
+  <!-- StudyGraph SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.2' stroke-dasharray='2 2' fill='none'/%3E%3Cpath d='M12 4L14 11L12 10L10 11Z' fill='%23ffffff'/%3E%3Cpath d='M12 20L10 13L12 14L14 13Z' fill='%2360a5fa'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%2338bdf8'/%3E%3C/svg%3E">
   
-  <!-- 预先应用持久化主题（默认深色，避免刷新闪烁） -->
-  <script>
-    (function() {
-      try {
-        var saved = localStorage.getItem("smartstudy_theme");
-        if (!saved) {
-          localStorage.setItem("smartstudy_theme", "dark");
-          document.documentElement.setAttribute("data-theme", "dark");
-        } else {
-          document.documentElement.setAttribute("data-theme", saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <!-- Pre-apply persisted theme (dark default) to prevent flash on load -->
+  <script src="theme-init.js"></script>
 
-  <!-- 禁用浏览器磁盘强缓存，确保每次加载最新题库与脚本 -->
+  <!-- Disable aggressive browser disk caching for updated banks and scripts -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   
-  <!-- 智学罗盘学生端样式表 (含强制缓存失效刷新) -->
-  <link rel="stylesheet" href="style.css?v=20261017_daershang_v3">
+  <!-- StudyGraph student console stylesheet -->
+  <link rel="stylesheet" href="style.css?v=20261206_final">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="study-math.js?v=20261116_file_plan_1"></script>
+  <link rel="stylesheet" href="vendor/jsmind/jsmind.css">
+  <link rel="stylesheet" href="workspace.css?v=20261206_final">
   <style>
     @keyframes spin { to { transform: rotate(360deg); } }
     .spin { animation: spin 0.8s linear infinite; display: inline-block; vertical-align: middle; }
   </style>
   
-  <!-- Apache ECharts 5.5.1 CDN -->
-  <script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <!-- Apache ECharts 5.5.1, vendored with verified package integrity -->
+  <script src="vendor/echarts/echarts.min.js"></script>
 </head>
 <body>
 
-  <!-- 全景旗舰手机官网级动态极光氛围光场 (Global Flagship Aurora Ambient Mesh) -->
+  <!-- Global Aurora Ambient Mesh Backdrop -->
   <div class="aurora-bg" aria-hidden="true">
     <div class="aurora-blob aurora-blob-1"></div>
     <div class="aurora-blob aurora-blob-2"></div>
@@ -48,15 +42,15 @@
   </div>
 
   <!-- ====================================================================
-       迎新与产品介绍门户 (Landing & Auth Portal)
+       Welcome & Product Overview Portal (Landing & Auth Portal)
        ==================================================================== -->
   <div id="portal-landing" class="portal-landing">
 
-    <!-- 顶部导航 -->
+    <!-- Top Navigation Bar -->
     <header class="portal-navbar">
       <div class="portal-brand">
         <div class="brand-logo" style="width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0284c7 100%); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); border: 1px solid rgba(56, 189, 248, 0.35); flex-shrink: 0;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SmartStudy Compass Logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="StudyGraph Logo">
             <defs>
               <linearGradient id="portalLogoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#38bdf8"/>
@@ -68,240 +62,239 @@
                 <stop offset="100%" stop-color="#93c5fd"/>
               </linearGradient>
             </defs>
-            <!-- 罗盘外圈虚线刻度 -->
+            <!-- Outer compass dashed dial -->
             <circle cx="12" cy="12" r="9.5" stroke="url(#portalLogoGrad)" stroke-width="1.4" stroke-dasharray="2 2.5" opacity="0.65"/>
             <circle cx="12" cy="12" r="7.2" stroke="url(#portalLogoGrad)" stroke-width="0.75" opacity="0.25"/>
-            <!-- 知识图谱星座节点连边 -->
+            <!-- Knowledge-graph constellation edges -->
             <line x1="5.5" y1="14" x2="12" y2="12" stroke="#38bdf8" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.65"/>
             <line x1="18.5" y1="14" x2="12" y2="12" stroke="#818cf8" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.65"/>
             <circle cx="5.5" cy="14" r="1.4" fill="#38bdf8"/>
             <circle cx="18.5" cy="14" r="1.4" fill="#818cf8"/>
             <circle cx="12" cy="19.5" r="1.2" fill="#6366f1"/>
-            <!-- 罗盘向上导航主指尖 (北向钻面指针) -->
+            <!-- Primary compass pointer -->
             <path d="M12 3.2L14.2 11.2L12 10.2L9.8 11.2L12 3.2Z" fill="url(#portalNeedleGrad)"/>
             <path d="M12 3.2L9.8 11.2L12 10.2Z" fill="#bae6fd" opacity="0.9"/>
-            <!-- 罗盘下方平衡副翼 -->
+            <!-- Lower balance fin -->
             <path d="M12 20.8L9.8 12.8L12 13.8L14.2 12.8L12 20.8Z" fill="#3b82f6" opacity="0.55"/>
-            <!-- 核心考点锚定中枢节点 -->
+            <!-- Core concept anchor node -->
             <circle cx="12" cy="12" r="2.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
             <circle cx="12" cy="12" r="0.8" fill="#2563eb"/>
           </svg>
         </div>
         <div class="portal-brand-text">
-          <div style="font-weight: 700; font-size: 1.18rem; color: var(--text-title); letter-spacing: -0.01em;">SmartStudy AI <span style="font-weight: 600; font-size: 0.88rem; color: var(--primary-500);">智学罗盘</span></div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);" id="portal-brand-sub">University of Aberdeen · JC2001 Group 5 Honours Project</div>
+          <div style="font-weight: 700; font-size: 1.18rem; color: var(--text-title); letter-spacing: -0.01em;" data-i18n="site.brand">StudyGraph</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);" id="portal-brand-sub" data-i18n="home.courseBadge">University of Aberdeen · JC2001 Group 5 BSc (BMIS) Project</div>
         </div>
       </div>
 
       <div class="portal-nav-actions" style="display: flex; align-items: center; gap: 10px;">
-        <button id="portal-cmd-btn" class="cmd-pill-btn" type="button" title="Open Command Palette / 唤起快捷指令 (Ctrl+K)">
+        <button id="portal-cmd-btn" class="cmd-pill-btn" type="button" title="Open Command Palette (Ctrl+K)" data-i18n-title="commands.open">
           <span>⌘K</span>
-          <span>指令台</span>
+          <span data-i18n="site.command">Commands</span>
         </button>
-        <button id="portal-lang-btn" class="lang-toggle-btn" type="button" title="Switch Language / 切换语言" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 12px; height: 36px; display: flex; align-items: center; gap: 6px; background: var(--bg-surface); cursor: pointer; color: var(--text-body); font-weight: 600; font-size: 0.85rem;">
+        <button id="portal-lang-btn" class="lang-toggle-btn" type="button" title="Switch Language" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 12px; height: 36px; display: flex; align-items: center; gap: 6px; background: var(--bg-surface); cursor: pointer; color: var(--text-body); font-weight: 600; font-size: 0.85rem;">
           <span>🌐</span>
           <span class="lang-label">English</span>
         </button>
         <button id="portal-theme-btn" class="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bg-surface); cursor: pointer; color: var(--text-body);">
           🌓
         </button>
-        <button id="portal-auth-nav-btn" class="btn-secondary" type="button" title="学生学籍登入 / 身份管理" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 14px; height: 36px; display: flex; align-items: center; gap: 6px; background: var(--bg-surface); cursor: pointer; color: var(--text-title); font-weight: 600; font-size: 0.85rem;">
-          <span>👤</span>
-          <span id="portal-auth-nav-label">学生登录</span>
+        <button id="portal-auth-nav-btn" class="btn-secondary portal-sign-in" type="button">
+          <span aria-hidden="true">👤</span>
+          <span id="portal-auth-nav-label">Sign In</span>
         </button>
+        <details id="portal-account" class="portal-account" hidden>
+          <summary id="portal-account-toggle" class="portal-account-toggle" aria-label="Account options">
+            <span id="portal-account-avatar" class="portal-account-avatar" aria-hidden="true"></span>
+            <span id="portal-account-name" class="portal-account-name"></span>
+            <span class="portal-account-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="portal-account-panel">
+            <a href="#app-shell" id="portal-account-workspace">My study profile</a>
+            <button type="button" id="portal-account-logout">Sign out</button>
+          </div>
+        </details>
         <button id="portal-fast-enter-btn" class="btn-main" type="button" style="padding: 8px 18px; font-size: 0.88rem; display: flex; align-items: center; gap: 6px;">
-          <span id="portal-fast-enter-text">Enter Study Workspace</span>
+          <span id="portal-fast-enter-text" data-i18n="home.fastEnter">Enter Study Workspace</span>
           <span>&rarr;</span>
         </button>
       </div>
     </header>
 
-    <!-- 核心 Hero 标语区 -->
+    <!-- Hero Banner -->
     <section class="portal-hero">
       <div class="portal-badge-pill">
         <span class="pulse-dot pulse-blue" aria-hidden="true"></span>
-        <span id="portal-hero-badge-text">✨ University of Aberdeen · JC2001 Group 5 Honours Project</span>
+        <span id="portal-hero-badge-text" data-i18n="home.portalHeroBadge">University of Aberdeen · JC2001 Software Engineering</span>
       </div>
-      <h1 class="portal-hero-title">
-        基于认知图谱与出题陷阱拓扑的<br><span class="hero-gradient-text">大学生理工科智能助学系统</span>
+      <h1 class="portal-hero-title" data-i18n-markup="home.portalHeroTitle">
+        Option-Level Misconception Diagnosis<br><span class="hero-gradient-text">Grounded in Knowledge Graphs</span>
       </h1>
-      <p class="portal-hero-desc">
-        深度融合 <strong>GraphRAG 知识图谱</strong>、<strong>错因拓扑溯源</strong> 与 <strong>苏格拉底启发式导学</strong>。直击易错深坑，动态反查先修短板，告别死记硬背的机械式标准答案倾倒。
+      <p class="portal-hero-desc" data-i18n="home.portalHeroDesc">
+        Combining <strong>GraphRAG knowledge retrieval</strong>, <strong>deterministic misconception attribution</strong>, and <strong>Socratic guided inquiry</strong> to expose prerequisite blind spots without spoiling the answer.
       </p>
 
-      <div class="portal-telemetry-strip">
-        <div class="telemetry-pill"><span class="pulse-dot pulse-blue"></span> <span><strong>142+</strong> 核心考点依赖拓扑</span></div>
-        <div class="telemetry-pill"><span class="pulse-dot pulse-amber"></span> <span><strong>38+</strong> 高频思维陷阱阻断</span></div>
-        <div class="telemetry-pill"><span class="pulse-dot pulse-green"></span> <span><strong>98.4%</strong> GraphRAG 仲裁精度</span></div>
-        <div class="telemetry-pill"><span class="pulse-dot pulse-purple"></span> <span><strong>0</strong> 剧透式答案倾倒</span></div>
-      </div>
+
     </section>
 
-    <!-- 核心交互式演播沙盒：传统刷题 vs 智学罗盘 (Interactive Comparison Sandbox) -->
+    <!-- Interactive Comparison Sandbox -->
     <section class="portal-sandbox-section">
       <div class="sandbox-header">
-        <div class="sandbox-badge">INTERACTIVE COMPARISON SANDBOX · 实时交互演播台</div>
-        <h2 class="sandbox-title">为什么传统的刷题方式正在毁掉深度学习？</h2>
-        <p class="sandbox-subtitle">试着在下方真实期末真题中点击一个易错选项，一键切换对比两种助学范式带来的认知跃迁差距：</p>
+        <div class="sandbox-badge" data-i18n="sandbox.badge">INTERACTIVE COMPARISON</div>
+        <h2 class="sandbox-title" data-i18n="sandbox.title">What can feedback teach you after a wrong answer?</h2>
+        <p class="sandbox-subtitle" data-i18n="sandbox.subtitle">Pick an answer to this exam question, then switch modes to compare the feedback.</p>
       </div>
 
       <div class="sandbox-container spotlight-card border-beam-card">
-        <!-- 模式切换控制器 -->
         <div class="sandbox-mode-switch">
           <button id="sandbox-btn-trad" class="sandbox-tab-btn" type="button">
-            <span class="mode-title"><span>🔴</span> 传统题库 / 普通 AI 模式</span>
-            <span class="mode-tag">死记硬背 · 机械判卷 · 直接剧透答案</span>
+            <span class="mode-title"><span>🔴</span> <span data-i18n="sandbox.tradMode">Traditional question bank / general AI</span></span>
+            <span class="mode-tag" data-i18n="sandbox.tradTag">Rote practice · Automatic marking · Immediate answers</span>
           </button>
           <button id="sandbox-btn-smart" class="sandbox-tab-btn active" type="button">
-            <span class="mode-title"><span>🟢</span> 智学罗盘 GraphRAG 模式</span>
-            <span class="mode-tag">错因拓扑 · 先修溯源 · 苏格拉底导学</span>
+            <span class="mode-title"><span>🟢</span> <span data-i18n="sandbox.smartMode">StudyGraph GraphRAG mode</span></span>
+            <span class="mode-tag" data-i18n="sandbox.smartTag">Misconceptions · Prerequisites · Socratic guidance</span>
           </button>
         </div>
 
-        <!-- 演示题目与交互视窗 -->
         <div class="sandbox-body-grid">
-          <!-- 左侧：题目与选项 -->
           <div class="sandbox-question-col">
-            <div class="sandbox-q-badge">民商法学期末真题 · 可撤销民事法律行为除斥期间</div>
-            <div class="sandbox-q-stem">
-              甲于2023年3月1日因受欺诈与乙签订二手车买卖合同，同年5月1日甲知道该欺诈事由。甲请求人民法院撤销该合同的除斥期间应当自何时起算？最迟于何时届满？
+            <div class="sandbox-q-badge" data-i18n="sandbox.questionLabel">Civil and Commercial Law exam · Expiry of the right to rescind</div>
+            <div class="sandbox-q-stem" data-i18n="sandbox.stem">
+              On 1 March 2023, A was induced by fraud to sign a used-car sale contract with B. A discovered the fraud on 1 May 2023. When does the period for A to ask the People's Court to rescind the contract begin, and when does it expire?
             </div>
             <div class="sandbox-options-list" id="sandbox-options">
               <button class="sandbox-opt-btn active" data-key="A" type="button">
                 <span class="opt-label">A</span>
-                <span class="opt-text">自合同签订之日起算，最迟于 3 年内届满</span>
-                <span class="opt-hint text-red">（高频错选陷阱）</span>
+                <span class="opt-text" data-i18n="sandbox.optionA">From the date the contract was signed, with a three-year deadline</span>
+                <span class="opt-hint text-red" data-i18n="sandbox.hintA">(Common mistake)</span>
               </button>
               <button class="sandbox-opt-btn" data-key="B" type="button">
                 <span class="opt-label">B</span>
-                <span class="opt-text">自知道受欺诈之日起算，最迟于 1 年内届满</span>
-                <span class="opt-hint text-green">（正确答案）</span>
+                <span class="opt-text" data-i18n="sandbox.optionB">From discovery of the fraud, with a one-year deadline</span>
+                <span class="opt-hint text-green" data-i18n="sandbox.hintB">(Correct answer)</span>
               </button>
               <button class="sandbox-opt-btn" data-key="C" type="button">
                 <span class="opt-label">C</span>
-                <span class="opt-text">自欺诈行为终止之日起算，最迟于 1 年内届满</span>
-                <span class="opt-hint text-amber">（混淆胁迫起算点）</span>
+                <span class="opt-text" data-i18n="sandbox.optionC">From the end of the fraudulent conduct, with a one-year deadline</span>
+                <span class="opt-hint text-amber" data-i18n="sandbox.hintC">(Confuses fraud with duress)</span>
               </button>
             </div>
           </div>
 
-          <!-- 右侧：动态对比输出视窗 -->
+          <!-- Right: live side-by-side feedback comparison pane -->
           <div class="sandbox-feedback-col" id="sandbox-feedback-box">
-            <!-- 由 JS 动态渲染 传统 vs 罗盘 反馈 -->
+            <!-- Dynamically rendered mode comparison output -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 核心学生档案登录与快捷体验区 -->
-    <section class="portal-auth-card">
+    <!-- Public profiles are listed directly on the homepage. -->
+    <section class="portal-auth-card" id="public-student-profiles" aria-labelledby="public-profiles-title">
       <div class="auth-card-header">
         <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-title); display: flex; align-items: center; gap: 8px;">
           <span>🚀</span>
-          <span>学生学籍登入与快速体验通道</span>
+          <span id="public-profiles-title" data-i18n="home.authCardTitle">Public Student Profiles</span>
         </div>
         <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 5px;">
-          选择一个体验身份，或者输入你的名字，马上开始练习：
+          <span data-i18n="home.authCardDesc">Browse public courses and study materials shared by classmates; public profiles are read-only and visibility is controlled by each owner.</span>
         </div>
       </div>
 
-      <!-- 快速身份切换卡片网格 -->
-      <div class="demo-accounts-grid" id="portal-demo-accounts">
-        <!-- 由 JS 动态初始化或填充 -->
+      <div class="portal-profiles-toolbar">
+        <p id="public-profiles-status" role="status" aria-live="polite">Loading public profiles...</p>
+        <button id="refresh-public-profiles" class="pw-btn" type="button">Refresh Profiles</button>
       </div>
-
-      <!-- 自定义学号姓名登入栏 -->
-      <div class="portal-login-input-row" style="display: flex; gap: 10px; margin-top: 16px;">
-        <input id="portal-username-input" class="form-input" type="text" placeholder="输入你的名字或学号（例如：小王 或 50106070）" style="flex: 1; padding: 10px 14px; background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-title); font-size: 0.9rem;" />
-        <button id="portal-login-btn" class="btn-main" type="button" style="padding: 10px 24px; font-weight: 600; font-size: 0.9rem; white-space: nowrap;">
-          开始学习
-        </button>
+      <div class="portal-profiles-grid">
+        <div id="portal-demo-accounts"></div>
+        <div id="portal-public-profiles"></div>
       </div>
-      <div id="portal-login-tip" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; text-align: right;">
-        演示模式无需注册。你的学习记录只保存在当前浏览器中。
+      <div class="portal-profiles-footer">
+        <p id="public-profiles-help">Want to organize your own courses? Sign in to a personal profile to toggle public visibility at any time.</p>
+        <button id="portal-personal-login" class="pw-btn" type="button">Create / Sign In to Personal Profile</button>
       </div>
     </section>
 
-    <!-- 痛点对比与四大核心功能展示 -->
+    <!-- Core workflow comparison and four feature pillars -->
     <section class="portal-features-section">
       <div style="text-align: center; margin-bottom: 28px;">
-        <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-500); text-transform: uppercase; letter-spacing: 0.08em;">你可以这样使用</div>
-        <h2 style="font-size: 1.6rem; font-weight: 700; color: var(--text-title); margin-top: 6px;">把学习拆成四件容易开始的小事</h2>
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-500); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="home.featuresSubheading">How It Helps</div>
+        <h2 style="font-size: 1.6rem; font-weight: 700; color: var(--text-title); margin-top: 6px;" data-i18n="home.featuresHeading">Four Focused Study Steps Built for University Modules</h2>
       </div>
 
       <div class="portal-features-grid">
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(79, 142, 247, 0.15); color: #4f8ef7;">🎯</div>
-          <div class="feature-card-title">练一道题，知道错在哪里</div>
-          <div class="feature-card-subtitle">Misconception Diagnosis</div>
-          <p class="feature-card-p">
-            <strong>传统题库痛点：</strong>仅判断对错，无法解释“为什么错”。<br>
-            <strong>罗盘排雷方案：</strong>每个干扰项均绑定义题陷阱（Trap）与先修短板。选错即刻滑出诊断抽屉，直击思维误区。
+          <div class="feature-card-title" data-i18n="home.feat1Title">Practise One Question, Pinpoint the Exact Mistake</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat1Sub">Misconception Diagnosis</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat1Desc">
+            <strong>Conventional question banks:</strong> Mark answers right or wrong without explaining why a distractor felt plausible.<br>
+            <strong>StudyGraph diagnosis:</strong> Every distractor links to an exam trap and prerequisite gap, opening an instant diagnostic drawer on error.
           </p>
-          <div class="feature-card-tag">错因归因 · 先修溯源</div>
+          <div class="feature-card-tag" data-i18n="home.feat1Tag">Error Attribution · Prerequisite Trace</div>
         </div>
 
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(63, 185, 80, 0.15); color: #3fb950;">💬</div>
-          <div class="feature-card-title">卡住时，有人给你提示</div>
-          <div class="feature-card-subtitle">Socratic AI Companion</div>
-          <p class="feature-card-p">
-            <strong>传统 AI 痛点：</strong>直接倾倒标准答案，剥夺学生自主推导过程。<br>
-            <strong>罗盘导学方案：</strong>基于 GraphRAG 知识事实，采用多轮启发式反问，引导学生一步步自行推导出定理结论。
+          <div class="feature-card-title" data-i18n="home.feat2Title">Guided Socratic Hints When You Get Stuck</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat2Sub">Socratic AI Companion</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat2Desc">
+            <strong>Conventional AI chat:</strong> Dumps the final answer upfront and skips your reasoning process.<br>
+            <strong>StudyGraph Socratic tutor:</strong> Grounds multi-turn questions in verified concept facts so you derive conclusions step by step.
           </p>
-          <div class="feature-card-tag">零剧透 · 阶梯式点拨</div>
+          <div class="feature-card-tag" data-i18n="home.feat2Tag">Zero Spoilers · Stepwise Guidance</div>
         </div>
 
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(210, 153, 34, 0.15); color: #d29922;">🕸️</div>
-          <div class="feature-card-title">把零散知识连起来</div>
-          <div class="feature-card-subtitle">Knowledge Graph Topology</div>
-          <p class="feature-card-p">
-            <strong>传统复习痛点：</strong>知识孤岛零碎，考前死记硬背容易混淆。<br>
-            <strong>罗盘图谱方案：</strong>将法学、计组、计量经济与软工知识拓扑化，清晰展现“前置概念-核心定理-常见误区”连边。
+          <div class="feature-card-title" data-i18n="home.feat3Title">Connect Fragmented Concepts Into a Graph</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat3Sub">Knowledge Graph Topology</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat3Desc">
+            <strong>Conventional revision:</strong> Isolated lecture notes make it hard to see prerequisite chains.<br>
+            <strong>StudyGraph topology:</strong> Connects prerequisites, core theorems, and recurring misconceptions across nine core subjects.
           </p>
-          <div class="feature-card-tag">Neo4j 拓扑 · 概念脉络</div>
+          <div class="feature-card-tag" data-i18n="home.feat3Tag">Graph Topology · Concept Context</div>
         </div>
 
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(248, 81, 73, 0.15); color: #f85149;">📊</div>
-          <div class="feature-card-title">知道下一步复习什么</div>
-          <div class="feature-card-subtitle">Cognitive Radar & Telemetry</div>
-          <p class="feature-card-p">
-            <strong>传统评估痛点：</strong>单一正确率无法反映综合思维稳健度。<br>
-            <strong>罗盘诊断方案：</strong>实时计算五维能力（基础理解、陷阱防守、推演分析、综合迁移、知识广度），生成薄弱短板雷达。
+          <div class="feature-card-title" data-i18n="home.feat4Title">04 · Learning Status</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat4Sub">Per-Account Practice Analytics</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat4Desc">
+            <strong>Real per-account records:</strong> Every attempt in Quiz and Personal Course Practice is saved under your signed-in account, tracking accuracy, study days, and daily trends.
           </p>
-          <div class="feature-card-tag">五维雷达 · 动态追踪</div>
+          <div class="feature-card-tag" data-i18n="home.feat4Tag">SQLite Backed · Account Isolated</div>
         </div>
       </div>
     </section>
 
-    <!-- 底部团队与学术信息 -->
+    <!-- Footer: course & team credits -->
     <footer class="portal-footer">
-      <div style="font-weight: 600; color: var(--text-title); margin-bottom: 6px;">
+      <div style="font-weight: 600; color: var(--text-title); margin-bottom: 6px;" data-i18n="home.footerCourse">
         University of Aberdeen · JC2001 Introduction to Software Engineering (2026–27)
       </div>
-      <div style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
-        Group 5 (BSc BMIS) 全体成员：吴宇轩(PM · 50106070) · 林泳桐(BA · 50106038) · 王思鉴(SA · 50106045) · 江昊(Dev · 50106065) · 谢炜昕(QA · 50106034) · 张梓健 · 习羽赛 · 董思钦 · 杨明杰 · 梁子铉
+      <div style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;" data-i18n="home.footerTeam">
+        Group 5 (BSc BMIS): Wu Yuxuan (50106070) · Lin Yongtong (50106038) · Zhang Zijian (50106035) · Xie Weixin (50106034) · Wang Sijian (50106045) · Jiang Hao (50106065) · Dong Siqin (50106060) · Xi Yusai (50105989) · Liang Zixuan (50106037) · Yang Mingjie (50106061) · Luo Wenxi (50106012)
       </div>
-      <div style="margin-top: 10px; font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mono);">
-        SmartStudy Assistant PoC v1.0 · Grounded with GraphRAG & Dual-Mode Diagnostic Engine
+      <div style="margin-top: 10px; font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mono);" data-i18n="home.footerVersion">
+        StudyGraph PoC · Grounded with GraphRAG & Dual-Mode Diagnostic Engine
       </div>
     </footer>
   </div>
 
-  <!-- 应用全屏容器布局 (Shell Layout - 平时的控制台界面) -->
+  <!-- Full-screen workspace shell layout -->
   <div class="app-shell" id="app-shell" style="display: none;">
 
     <!-- ====================================================================
-         左侧固定评测控制台侧边栏 (DeepSeek Eval Harness Console Sidebar)
+         Left Fixed Console Sidebar
          ==================================================================== -->
     <aside class="sidebar navbar" id="app-sidebar">
       
-      <!-- 品牌区与控制台环境标识 -->
+      <!-- Brand header & console status badge -->
       <div class="sidebar-header">
-        <a class="nav-brand" href="#view-quiz" title="智学罗盘 SmartStudy AI">
-          <div class="brand-logo" aria-label="SmartStudy Compass Logo">
+        <a class="nav-brand" href="#view-quiz" title="StudyGraph">
+          <div class="brand-logo" aria-label="StudyGraph Logo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="sidebarLogoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
@@ -329,103 +322,84 @@
             </svg>
           </div>
           <div class="brand-meta">
-            <div class="brand-name">智学罗盘</div>
-            <div class="brand-subtitle">每天学一点，慢慢变扎实</div>
+            <div class="brand-name" data-i18n="home.brandName">StudyGraph</div>
+            <div class="brand-subtitle" data-i18n="home.brandSubtitle">STUDY CONSOLE</div>
           </div>
         </a>
-        <div class="sidebar-status-chip" title="GraphRAG 知识图谱仲裁引擎在线">
+        <div class="sidebar-status-chip" title="GraphRAG grounding engine active">
           <span class="status-dot"></span>
-          <span class="status-text">学习记录已保存</span>
+          <span class="status-text">Session Saved</span>
         </div>
       </div>
 
-      <!-- 顶部快捷返回产品介绍主页导航 -->
+      <!-- Quick portal navigation links -->
       <div class="sidebar-portal-box" style="padding: 0 12px 10px 12px;">
-        <button id="back-to-portal-btn" class="back-to-portal-btn" type="button" title="点击返回智学罗盘产品介绍门户与登录页">
+        <button id="back-to-portal-btn" class="back-to-portal-btn" type="button" title="Return to StudyGraph Overview Portal" data-i18n-title="site.backTitle">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          <span>返回产品介绍主页</span>
+          <span data-i18n="home.backToPortal">Back to Portal</span>
         </button>
+        <a class="back-to-portal-btn" href="/retrieval.html" style="margin-top: 8px; text-decoration: none;" title="Study a concept, practise, and inspect its graph sources">
+          <span aria-hidden="true">◇</span><span data-i18n="site.conceptLearning">Concept Learning</span>
+        </a>
       </div>
 
-      <!-- 核心功能导航 Tabs (保留 .nav-tab-item 与 data-view 选择器) -->
-      <nav class="nav-tabs" aria-label="核心功能导航">
-        <div class="nav-group-heading">学习功能</div>
+      <!-- Core Navigation Tabs (.nav-tab-item and data-view selectors preserved) -->
+      <nav class="nav-tabs" aria-label="Primary Workspace Navigation" data-i18n-aria-label="site.nav">
+        <div class="nav-group-heading" data-i18n="home.suitesHeading">Learning Tools</div>
         
         <button class="nav-tab-item" data-view="quiz" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          <span class="tab-label">智能刷题排雷</span>
+          <span class="tab-label" data-i18n="home.tabQuiz">Trap Quiz</span>
           <span class="nav-tab-badge">01</span>
         </button>
 
         <button class="nav-tab-item" data-view="tutor" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          <span class="tab-label">苏格拉底学伴</span>
+          <span class="tab-label" data-i18n="home.tabTutor">Socratic Tutor</span>
           <span class="nav-tab-badge">02</span>
         </button>
 
         <button class="nav-tab-item" data-view="graph" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-          <span class="tab-label">考点图谱全景</span>
+          <span class="tab-label" data-i18n="home.tabGraph">Knowledge Graph</span>
           <span class="nav-tab-badge">03</span>
         </button>
 
         <button class="nav-tab-item" data-view="report" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span class="tab-label">学情综合诊断</span>
+          <span class="tab-label" data-i18n="home.tabReport">Learning Status</span>
           <span class="nav-tab-badge">04</span>
         </button>
       </nav>
 
-      <!-- 侧边栏系统遥测状态指标 (System Telemetry Specs) -->
-      <div class="sidebar-telemetry">
-        <div class="telemetry-row">
-          <span class="telemetry-label">今日练习</span>
-          <span class="telemetry-val text-green">&ge; 85.0%</span>
-        </div>
-        <div class="telemetry-row">
-          <span class="telemetry-label">连续学习</span>
-          <span class="telemetry-val text-blue">-68.4%</span>
-        </div>
-        <div class="telemetry-row">
-          <span class="telemetry-label">学习方式</span>
-          <span class="telemetry-val">理解后再练</span>
-        </div>
-      </div>
-
-      <!-- 侧边栏底部操作区 (保留所有原有 DOM 节点供 app.js 绑定) -->
+      <!-- Sidebar Footer Actions (DOM IDs preserved for app.js) -->
       <div class="sidebar-footer nav-actions">
-        <!-- 学习打卡徽章 -->
-        <div class="streak-badge" title="连续坚持刷题打卡">
-          <span>🔥</span>
-          <span>STREAK: <strong>5</strong>D</span>
-        </div>
-
-        <!-- API Key 配置按钮 -->
-        <button id="api-settings-btn" class="api-badge" type="button" title="点击配置 AI 大模型 API Key 与图谱接口">
+        <!-- API Settings Trigger -->
+        <button id="api-settings-btn" class="api-badge" type="button" title="Configure LLM API Key and Graph Settings" data-i18n-title="site.apiTitle">
           <span>🔑</span>
-          <span id="nav-api-status-text">API: 沙箱模式</span>
+          <span id="nav-api-status-text">API: Sandbox Mode</span>
         </button>
 
-        <!-- 底部用户身份与主题切换控制条 -->
+        <!-- Current user identity & display toggles -->
         <div class="sidebar-user-row">
-          <div id="user-profile-btn" class="user-meta-group" title="点击打开学生档案 / 切换登录账号" style="cursor: pointer;">
-            <div id="current-user-avatar" class="user-avatar" title="当前登录学生头像">吴</div>
+          <div id="user-profile-btn" class="user-meta-group" title="Open Student Profile / Switch Account" data-i18n-title="site.profileTitle" style="cursor: pointer;">
+            <div id="current-user-avatar" class="user-avatar" title="Current student profile avatar" data-i18n-title="site.avatarTitle">YW</div>
             <div class="user-info">
-              <span id="current-user-name" class="user-name">吴同学</span>
+              <span id="current-user-name" class="user-name">Wu Yuxuan</span>
               <span id="current-user-role" class="user-role">BMIS-50106070</span>
             </div>
-            <span class="user-switch-badge" title="切换账号">⇄ 切换</span>
+            <span class="user-switch-badge" title="Switch account" data-i18n-title="site.switchProfile" data-i18n="home.switchBadge">⇄ Switch</span>
           </div>
 
           <div style="display: flex; align-items: center; gap: 6px;">
-            <!-- 语言切换 -->
-            <button id="sidebar-lang-btn" class="lang-toggle-btn" type="button" title="Switch Language / 切换语言" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 8px; height: 32px; display: flex; align-items: center; gap: 4px; background: var(--bg-surface); cursor: pointer; color: var(--text-body); font-size: 0.78rem; font-weight: 600;">
+            <!-- Language Switcher -->
+            <button id="sidebar-lang-btn" class="lang-toggle-btn" type="button" title="Switch Language" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 8px; height: 32px; display: flex; align-items: center; gap: 4px; background: var(--bg-surface); cursor: pointer; color: var(--text-body); font-size: 0.78rem; font-weight: 600;">
               <span>🌐</span>
               <span class="lang-label">EN</span>
             </button>
 
-            <!-- 明暗主题切换 -->
-            <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="切换明暗色彩主题" title="切换深色/浅色模式">
+            <!-- Light/Dark Theme Switcher -->
+            <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light/Dark Theme" data-i18n-aria-label="site.themeLabel" title="Switch Dark/Light Mode" data-i18n-title="site.theme">
             <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -448,154 +422,142 @@
     </aside>
 
     <!-- ====================================================================
-         右侧主应用控制台视窗 (Main Evaluation Console Area)
+         Main Application Workspace Views
          ==================================================================== -->
     <main class="app-container main-content">
 
       <!-- ====================================================================
-           工作台首页：先选择学习目标，再进入具体功能
+           Workspace Home: select a learning objective before entering a tool
            ==================================================================== -->
       <section id="view-home" class="view-section active workspace-home-view">
         <div class="workspace-home-header">
-          <p class="workspace-home-kicker">SMARTSTUDY WORKSPACE</p>
-          <h1>今天想从哪里开始？</h1>
-          <p class="workspace-home-intro">先选择学习目标，再进入对应工具。你的学习记录会在练习、诊断和报告之间保持连贯。</p>
+          <p class="workspace-home-kicker">STUDYGRAPH WORKSPACE</p>
+          <h1 data-i18n="site.workspaceTitle">Where would you like to start today?</h1>
+          <p class="workspace-home-intro" data-i18n="site.workspaceIntro">Choose a learning goal first, then open its workspace tool. This area serves the sample bank; personal course packs live in your profile space.</p>
         </div>
         <div class="workspace-home-grid">
           <button class="workspace-entry-card" data-home-view="quiz" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">✦</span>
-            <span class="workspace-entry-title">开始刷题 · 大二上精选题库</span>
-            <span class="workspace-entry-desc">已上线大二上 5 门专业核心（运筹学、MIS、概率统计、市场营销、学术英语），点击直击认知陷阱。</span>
-            <span class="workspace-entry-action">进入练习 <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.quizTitle">Start Practising · Curated Question Bank</span>
+            <span class="workspace-entry-desc" data-i18n="site.quizDesc">Covers Year 2 core modules (OR, MIS, Probability &amp; Statistics, Marketing, Academic English) plus Law, CS, Econometrics, and SE.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.enterPractice">Enter Practice</span> <span aria-hidden="true">→</span></span>
           </button>
           <button class="workspace-entry-card" data-home-view="tutor" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">◌</span>
-            <span class="workspace-entry-title">和苏格拉底学伴聊聊</span>
-            <span class="workspace-entry-desc">带着一个具体困惑开始追问，不直接跳到答案。</span>
-            <span class="workspace-entry-action">打开学伴 <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.tutorTitle">Chat with the Socratic Tutor</span>
+            <span class="workspace-entry-desc" data-i18n="site.tutorDesc">Explore a specific misconception step by step without revealing the answer prematurely.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.openTutor">Open Tutor</span> <span aria-hidden="true">→</span></span>
           </button>
           <button class="workspace-entry-card" data-home-view="graph" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">⌘</span>
-            <span class="workspace-entry-title">探索知识图谱</span>
-            <span class="workspace-entry-desc">从核心概念、先修知识和常见陷阱之间找到联系。</span>
-            <span class="workspace-entry-action">查看图谱 <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.graphTitle">Explore the Knowledge Graph</span>
+            <span class="workspace-entry-desc" data-i18n="site.graphDesc">Inspect connections across core concepts, prerequisites, and frequent misconception traps.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.openGraph">Open Graph</span> <span aria-hidden="true">→</span></span>
           </button>
           <button class="workspace-entry-card" data-home-view="report" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">▥</span>
-            <span class="workspace-entry-title">查看我的学习报告</span>
-            <span class="workspace-entry-desc">回顾正确率、薄弱考点和近期的排雷表现。</span>
-            <span class="workspace-entry-action">打开报告 <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.reportTitle">View learning status</span>
+            <span class="workspace-entry-desc" data-i18n="site.reportDesc">Track your signed-in account's practice attempts, accuracy, streaks, and subject breakdown.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.openReport">View report</span> <span aria-hidden="true">→</span></span>
           </button>
         </div>
         <div class="workspace-home-note">
           <span class="pulse-dot pulse-green" aria-hidden="true"></span>
-          <span>当前学习档案已准备好，你可以按自己的节奏开始。</span>
+          <span data-i18n="site.workspaceNote">Your active workspace profile is ready; proceed at your own pace.</span>
         </div>
       </section>
 
       <!-- ====================================================================
-           视图 1：智能刷题排雷主视窗 (Student Core Quiz View)
+           View 1: Trap Diagnostic Quiz View
            ==================================================================== -->
       <section id="view-quiz" class="view-section">
         <div class="quiz-layout">
 
-          <!-- 左侧：题卡与排雷交互主区 -->
+          <!-- Left: Question card & diagnostic interaction panel -->
           <div class="quiz-main-card">
-            <!-- 题卡顶栏：学科切换 Pill 与进度 -->
+            <!-- Top bar: subject filter pills and progress indicator -->
             <div class="quiz-topbar">
               <div class="subject-pills">
-                <!-- 大二上核心专业学科 -->
-                <button class="subject-btn active" data-subject="or" type="button">[OR] 📐 运筹学</button>
-                <button class="subject-btn" data-subject="mis" type="button">[MIS] 🌐 管理信息系统</button>
-                <button class="subject-btn" data-subject="prob_stat" type="button">[MATH] 🎲 概率统计</button>
-                <button class="subject-btn" data-subject="mkt" type="button">[MKT] 🎯 市场营销</button>
-                <button class="subject-btn" data-subject="eng" type="button">[ENG] ✍️ 学术英语</button>
-                <!-- 基础通识学科 -->
-                <button class="subject-btn" data-subject="law" type="button">[LAW] ⚖️ 民商法学</button>
-                <button class="subject-btn" data-subject="cs" type="button">[CS] 💻 体系结构</button>
-                <button class="subject-btn" data-subject="econ" type="button">[ECON] 📈 计量经济</button>
-                <button class="subject-btn" data-subject="se" type="button">[SE] ⚙️ 软件工程</button>
+                <!-- Year 2 BMIS core modules -->
+                <button class="subject-btn active" data-subject="or" type="button" data-i18n="home.subjects.or">[OR] Operations Research</button>
+                <button class="subject-btn" data-subject="mis" type="button" data-i18n="home.subjects.mis">[MIS] Management Information Systems</button>
+                <button class="subject-btn" data-subject="prob_stat" type="button" data-i18n="home.subjects.prob_stat">[MATH] Probability &amp; Statistics</button>
+                <button class="subject-btn" data-subject="mkt" type="button" data-i18n="home.subjects.mkt">[MKT] Marketing</button>
+                <button class="subject-btn" data-subject="eng" type="button" data-i18n="home.subjects.eng">[ENG] Academic English</button>
+                <!-- Foundational undergraduate modules -->
+                <button class="subject-btn" data-subject="law" type="button" data-i18n="home.subjects.law">[LAW] Civil &amp; Contract Law</button>
+                <button class="subject-btn" data-subject="cs" type="button" data-i18n="home.subjects.cs">[CS] Computer Architecture</button>
+                <button class="subject-btn" data-subject="econ" type="button" data-i18n="home.subjects.econ">[ECON] Econometrics</button>
+                <button class="subject-btn" data-subject="se" type="button" data-i18n="home.subjects.se">[SE] Software Engineering</button>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
                 <div id="q-counter" class="quiz-progress-text">
-                  第 1 / 3 题 · 今日已练 18 题
+                  Question 1 / 1
                 </div>
                 <button id="quiz-cmd-btn" class="cmd-pill-btn" type="button" title="Open Command Palette (Ctrl+K)">
                   <span>⌘K</span>
-                  <span>指令</span>
+                  <span data-i18n="site.quizCommand">Commands</span>
                 </button>
               </div>
             </div>
 
-            <!-- 题干与标签 -->
+            <!-- Question stem and metadata tags -->
             <div class="question-stem-box">
               <div class="question-meta-tags">
                 <span id="q-difficulty" class="meta-tag difficulty">★★★☆☆</span>
-                <span id="q-tag" class="meta-tag">可撤销民事法律行为 · 撤销权存续期间</span>
-                <span class="meta-tag benchmark-badge">今日练习</span>
+                <span id="q-tag" class="meta-tag">Core Concept · Misconception Scope</span>
+                <span class="meta-tag benchmark-badge">Practice</span>
               </div>
               <div id="q-stem" class="question-title">
-                正在加载题干...
+                Loading question stem...
               </div>
             </div>
 
-            <!-- 四选一选项网格 (由 app.js 动态渲染) -->
+            <!-- Four-option grid (rendered dynamically by app.js) -->
             <div id="options-container" class="options-grid">
-              <!-- 动态生成 .quiz-option-card -->
+              <!-- .quiz-option-card items injected here -->
             </div>
 
-            <!-- 避坑排雷深度诊断抽屉 (点击错误选项平滑展开) -->
+            <!-- Trap diagnosis drawer (expands smoothly on option selection) -->
             <div id="diagnostic-drawer" class="diagnostic-drawer">
-              <!-- 答错时展示出题陷阱与先修盲区，答对时展示考点深度解析 -->
+              <!-- Displays misconception trap + prerequisite weakness or verification explanation -->
             </div>
 
-            <!-- 底部操作按钮栏 -->
+            <!-- Bottom action bar -->
             <div class="quiz-actions-bar">
               <div class="actions-left-group">
-                <button id="prev-q-btn" class="btn-secondary" type="button" title="上一题">
+                <button id="prev-q-btn" class="btn-secondary" type="button" title="Previous Question" data-i18n-title="site.prevTitle" data-i18n="home.prevItem">
                   ◀ PREV ITEM
                 </button>
-                <button id="reset-q-btn" class="btn-secondary" type="button" title="清除选择重新思考">
+                <button id="reset-q-btn" class="btn-secondary" type="button" title="Clear selection and retry" data-i18n-title="site.resetTitle" data-i18n="home.resetItem">
                   🔄 RESET
                 </button>
               </div>
-              <button id="next-q-btn" class="btn-main" type="button">
+              <button id="next-q-btn" class="btn-main" type="button" data-i18n="home.nextItem">
                 NEXT ITEM &gt;
               </button>
             </div>
           </div>
 
-          <!-- 右侧：五维能力画像与助教微陪伴 -->
+          <!-- Tutor companion -->
           <aside class="quiz-sidebar">
-            <!-- 实时五维认知画像卡片 -->
-            <div class="side-card">
-              <div class="side-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                <span>最近的学习状态</span>
-              </div>
-              <div id="mini-radar-chart" class="mini-radar-container"></div>
-              <p class="radar-caption">
-                ⚡ 避坑命中率自适应追踪 / 先修定理拓扑诊断
-              </p>
-            </div>
-
-            <!-- 苏格拉底学霸助教微呼叫卡片 -->
+            <!-- Socratic AI companion launch card -->
             <div class="side-card tutor-companion-card">
               <div class="companion-avatar-row">
                 <div class="companion-avatar">AI</div>
                 <div>
-                  <div class="companion-name">苏格拉底学霸助教</div>
+                  <div class="companion-name" data-i18n="home.tutorName">Socratic Tutor</div>
                   <div class="companion-status">
                     <span class="status-dot"></span>
-                    GraphRAG 锚定 · 零胡说
+                    <span data-i18n="home.tutorStatus">Guides your reasoning step by step</span>
                   </div>
                 </div>
               </div>
-              <div class="companion-bubble">
-                "感到题干里的条件似曾相识？选出你的第一反应，如果掉进出题人挖的陷阱，我将带你顺着知识图谱倒查盲区！"
+              <div class="companion-bubble" data-i18n="home.tutorInvite">
+                "Notice a subtle condition in the stem? Select your candidate first; if it hits an exam trap, we will trace the missing prerequisite together."
               </div>
-              <button class="btn-secondary tutor-launch-btn" onclick="document.querySelector('.nav-tab-item[data-view=\'tutor\']').click()" type="button">
-                💬 进入启发式学伴研讨室
+              <button class="btn-secondary tutor-launch-btn" type="button" data-i18n="home.tutorBtn">
+                💬 Open Socratic Seminar
               </button>
             </div>
           </aside>
@@ -604,18 +566,18 @@
       </section>
 
       <!-- ====================================================================
-           视图 2：苏格拉底学霸助教沉浸对话 (Socratic AI Chat View)
+           View 2: Socratic AI Tutor Chat View
            ==================================================================== -->
       <section id="view-tutor" class="view-section">
         <div class="socratic-chat-view">
-          <!-- 助教对话顶栏 -->
+          <!-- Tutor banner -->
           <div class="chat-banner">
             <div class="tutor-info">
               <div class="companion-avatar">AI</div>
               <div>
-                <div class="chat-title">启发式苏格拉底学霸助教 (SOCRATIC AGENT)</div>
-                <div class="chat-subtitle">
-                  接入学科本体知识图谱 · 强制学术置信度仲裁 · 幻觉发生率降低 68.4%
+                <div class="chat-title" data-i18n="chat.heading">HEURISTIC SOCRATIC TUTOR (SOCRATIC AGENT)</div>
+                <div class="chat-subtitle" data-i18n="chat.subheading">
+                  Walks step by step through the current question without revealing the answer prematurely
                 </div>
               </div>
             </div>
@@ -624,22 +586,22 @@
             </span>
           </div>
 
-          <!-- 聊天气泡滚动区 (由 app.js 动态渲染) -->
+          <!-- Message thread container (rendered dynamically by app.js) -->
           <div id="chat-msgs-container" class="chat-message-list">
-            <!-- 消息行由 app.js 插入 -->
+            <!-- Chat rows inserted by app.js -->
           </div>
 
-          <!-- 对话输入与快捷提示词栏 -->
+          <!-- Input & quick-prompt bar -->
           <div class="chat-input-bar">
             <div class="quick-prompts-row">
-              <button class="quick-chip" type="button">💡 为什么这个选项是高频出题陷阱？</button>
-              <button class="quick-chip" type="button">⛓️ 解这道题必须掌握哪些前置定理？</button>
-              <button class="quick-chip" type="button">🎯 请给我一道同构变式强化题</button>
-              <button class="quick-chip" type="button">🔍 怎样快速区分除斥期间与诉讼时效？</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick1">💡 Why is this distractor a recurring exam trap?</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick2">⛓️ Which prerequisites are required to solve this?</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick3">🎯 Give me an isomorphic practice variant</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick4">🔍 How do exclusion periods differ from limitation periods?</button>
             </div>
             <div class="chat-input-box">
-              <input id="chat-input-text" class="chat-input-field" type="text" placeholder="向苏格拉底助教输入你的解题思考或疑问（支持探讨推导思路与前置条件）..." />
-              <button id="chat-send-btn" class="btn-main" type="button">
+              <input id="chat-input-text" class="chat-input-field" type="text" placeholder="Share your reasoning or question for the Socratic Tutor..." data-i18n-placeholder="chat.placeholder" />
+              <button id="chat-send-btn" class="btn-main" type="button" data-i18n="chat.send">
                 SEND
               </button>
             </div>
@@ -648,35 +610,35 @@
       </section>
 
       <!-- ====================================================================
-           视图 3：考点图谱与拓扑全景 (Knowledge Graph Map View)
+           View 3: Knowledge Graph Topology View
            ==================================================================== -->
       <section id="view-graph" class="view-section">
         <div class="graph-view-card">
           <div class="graph-view-header">
             <div>
-              <h2 class="section-title">知识点之间是怎样联系的</h2>
-              <p class="section-subtitle">
-                核心考点 (Core Concept)、先修依赖 (Prerequisites) 与 认知混淆易错点 (Misconception Traps)
+              <h2 class="section-title" data-i18n="graph.heading">How Concepts Connect Across Modules</h2>
+              <p class="section-subtitle" data-i18n="graph.description">
+                Core Concept nodes, Prerequisite dependencies, and Misconception Traps
               </p>
             </div>
-            <!-- 图例 -->
+            <!-- Graph Legend -->
             <div class="graph-legend">
               <div class="legend-item">
                 <div class="legend-dot" style="background: #2563eb;"></div>
-                <span>核心考核考点</span>
+                <span data-i18n="graph.core">Core Concept</span>
               </div>
               <div class="legend-item">
                 <div class="legend-dot" style="background: #059669;"></div>
-                <span>前置定理基础</span>
+                <span data-i18n="graph.prerequisites">Prerequisites</span>
               </div>
               <div class="legend-item">
                 <div class="legend-dot" style="background: #e11d48;"></div>
-                <span>典型易错陷阱</span>
+                <span data-i18n="graph.traps">Misconception Traps</span>
               </div>
             </div>
           </div>
 
-          <!-- 交互式 SVG 拓扑画布 -->
+          <!-- Interactive SVG Topology Canvas -->
           <div class="graph-canvas-box">
             <div class="graph-canvas-overlay">
               <span class="canvas-spec">CANVAS: 1200x580</span>
@@ -688,92 +650,100 @@
       </section>
 
       <!-- ====================================================================
-           视图 4：学情综合诊断与大屏画像 (Analytics & Report View)
+           View 4: Per-account Learning Status (signed-in account only)
            ==================================================================== -->
       <section id="view-report" class="view-section">
-        
-        <!-- 报表学科筛选器与数据审计栏 (Discipline Filter & Provenance Bar) -->
-        <div class="report-header-toolbar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px 16px; background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
-          <div class="report-filter-group" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">DISCIPLINE / 筛选学科:</span>
-            <button class="report-filter-btn active" data-subject="all" type="button">全部学科 (All)</button>
-            <button class="report-filter-btn" data-subject="law" type="button">民商法学 (Law)</button>
-            <button class="report-filter-btn" data-subject="econ" type="button">经管计量 (Econ)</button>
-            <button class="report-filter-btn" data-subject="cs" type="button">计算机体系 (CS)</button>
-            <button class="report-filter-btn" data-subject="se" type="button">软件工程 (SE)</button>
-          </div>
-          <div class="report-provenance-info" style="font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
-            <span class="pulse-dot pulse-green"></span>
-            <span id="report-provenance-text">数据来源: 本地自测聚合 (session_telemetry) · 考官可复现</span>
-          </div>
-        </div>
-
-        <!-- 五维防守战力勋章看板 -->
-        <div id="radar-defense-badge-card" class="radar-defense-badge-card">
-          <div id="radar-badge-icon" class="radar-badge-icon">S</div>
-          <div class="radar-badge-content">
-            <div id="radar-badge-title" class="radar-badge-title">S级 · 认知排雷先锋 (DEFENSE MASTER)</div>
-            <div id="radar-badge-desc" class="radar-badge-desc">综合思维防守指数 86.5 分 · 成功排查并阻断多处核心考点思维陷阱</div>
-          </div>
-        </div>
-
-        <!-- 核心评测指标卡片 (2-column / 4-column Data Grid) -->
-        <div class="analytics-grid">
-          <div class="stat-card">
-            <span class="stat-label">QUESTIONS ATTEMPTED / 累计答题</span>
-            <div id="stat-attempt-count" class="stat-value">18 题</div>
-            <span id="stat-streak-desc" class="stat-diff">🔥 5 天连续打卡专注状态</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">TRAPS IDENTIFIED / 识破陷阱</span>
-            <div id="stat-traps" class="stat-value">9 处</div>
-            <span class="stat-diff">🛡️ 触发认知排雷诊断 4 次</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">ACCURACY RATE / 正确率</span>
-            <div id="stat-accuracy" class="stat-value">77.8%</div>
-            <span class="stat-diff">📈 答对 14/18 核心考点题目</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">COGNITIVE DEFENSE / 综合掌握度</span>
-            <div id="stat-score" class="stat-value text-blue">86.5 分</div>
-            <span class="stat-diff">🔒 权威事实锚定 · 零幻觉</span>
-          </div>
-        </div>
-
-        <!-- 下半部：五维雷达大图 + 薄弱知识点清单 (High-Density Tabular Layout) -->
-        <div class="report-detail-layout">
-          <!-- 五维雷达大图 -->
-          <div class="stat-card report-panel-card">
-            <div class="side-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>认知能力五维全景画像 (ECharts 5.5.1 Radar)</span>
-            </div>
-            <div id="large-radar-chart" style="height: 380px; width: 100%;"></div>
-          </div>
-
-          <!-- 易错薄弱考点排雷待办 (高密度数据表格结构) -->
-          <div class="stat-card report-panel-card">
-            <div class="side-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-              <span>我最近需要再看看的地方</span>
-            </div>
-            
-            <!-- 表格化高密度容器 -->
-            <div class="eval-table-wrap">
-              <div class="eval-table-header">
-                <span class="col-topic">DEFECT TARGET & REASON / 考点与归因</span>
-                <span class="col-count">FAIL COUNT</span>
+        <div id="report-root" class="report-view" data-report-state="idle">
+          <div class="report-header">
+            <div class="report-account">
+              <span id="report-account-avatar" class="report-account-avatar" aria-hidden="true">—</span>
+              <div class="report-account-meta">
+                <h2 id="report-account-name" class="report-account-name">Guest account</h2>
+                <p id="report-account-id" class="report-account-id"></p>
+                <p id="report-scope-note" class="report-scope-note" data-i18n="report.scope">Only this signed-in account's own practice records are shown here.</p>
               </div>
-              <div id="weak-points-list" class="eval-table-body">
-                <!-- 动态生成薄弱考点清单行 -->
+            </div>
+            <div class="report-toolbar">
+              <div id="report-range-group" class="report-range-group" role="group" aria-label="Report range" data-i18n-aria-label="report.rangeLabel">
+                <button type="button" class="report-range-btn" data-report-range="7d" aria-pressed="false" data-i18n="report.range7d">7 days</button>
+                <button type="button" class="report-range-btn" data-report-range="30d" aria-pressed="false" data-i18n="report.range30d">30 days</button>
+                <button type="button" class="report-range-btn" data-report-range="90d" aria-pressed="false" data-i18n="report.range90d">90 days</button>
+                <button type="button" class="report-range-btn is-active" data-report-range="all" aria-pressed="true" data-i18n="report.rangeAll">All time</button>
+              </div>
+              <label class="report-sr-label" for="report-subject-select" data-i18n="report.subjectLabel">Subject filter</label>
+              <select id="report-subject-select" class="report-select" aria-label="Subject filter" data-i18n-aria-label="report.subjectLabel">
+                <option value="" data-i18n="report.allSubjects">All subjects</option>
+              </select>
+              <button id="report-refresh-btn" class="btn-secondary report-refresh-btn" type="button" data-i18n="report.refresh">Refresh</button>
+            </div>
+          </div>
+
+          <div id="report-loading" class="report-loading" role="status" aria-live="polite" hidden>
+            <span class="report-spinner" aria-hidden="true"></span>
+            <span data-i18n="report.loading">Loading practice records…</span>
+          </div>
+
+          <div id="report-error" class="report-error" role="alert" hidden>
+            <p id="report-error-text" class="report-error-text" data-i18n="report.error">Could not load this account's practice records.</p>
+            <button id="report-retry-btn" class="btn-secondary" type="button" data-i18n="report.retry">Try again</button>
+          </div>
+
+          <div id="report-empty" class="report-empty" hidden>
+            <span class="report-empty-icon" aria-hidden="true">📈</span>
+            <h3 class="report-empty-title" data-i18n="report.empty">No practice records yet</h3>
+            <p id="report-empty-text" class="report-empty-text" data-i18n="report.emptyText">No records yet — attempts made in Practice or Quiz appear here.</p>
+            <button id="report-empty-cta" class="btn-main report-empty-cta" type="button" data-i18n="report.emptyCta">Start practicing</button>
+          </div>
+
+          <div id="report-dashboard-body" class="report-dashboard-body">
+            <div class="report-kpi-grid">
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiAttempts">Practice attempts</span>
+                <span id="report-kpi-attempts" class="report-kpi-value">0</span>
+              </div>
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiAccuracy">Accuracy</span>
+                <span id="report-kpi-accuracy" class="report-kpi-value">0%</span>
+              </div>
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiDays">Study days</span>
+                <span id="report-kpi-days" class="report-kpi-value">0</span>
+              </div>
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiStreak">Current streak</span>
+                <span id="report-kpi-streak" class="report-kpi-value">0</span>
               </div>
             </div>
 
-            <p class="eval-rec-text">
-              💡 <strong>学习建议</strong>：先复习上面列出的知识点，再做一道相似题巩固一下。
-            </p>
+            <div class="report-panels">
+              <div class="report-panel report-panel-wide">
+                <div class="report-panel-head">
+                  <h3 class="report-panel-title" data-i18n="report.trend">Daily practice trend</h3>
+                  <div class="report-trend-legend">
+                    <span class="report-legend-item"><i class="report-legend-swatch is-correct" aria-hidden="true"></i><span data-i18n="report.correct">Correct</span></span>
+                    <span class="report-legend-item"><i class="report-legend-swatch is-total" aria-hidden="true"></i><span data-i18n="report.totalLabel">Total</span></span>
+                  </div>
+                </div>
+                <svg id="report-trend-chart" class="report-trend-chart" viewBox="0 0 640 220" role="img" aria-label="Daily practice trend"></svg>
+              </div>
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h3 class="report-panel-title" data-i18n="report.subjects">By subject</h3>
+                  <span class="report-panel-hint" data-i18n="report.subjectsHint">Accuracy per subject</span>
+                </div>
+                <div id="report-subject-breakdown" class="report-subject-breakdown"></div>
+              </div>
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h3 class="report-panel-title" data-i18n="report.recent">Recent attempts</h3>
+                  <span class="report-panel-hint" data-i18n="report.recentHint">Last 10 answers</span>
+                </div>
+                <div id="report-recent-list" class="report-recent-list"></div>
+              </div>
+            </div>
           </div>
+
+          <p id="report-provenance-text" class="report-provenance" role="status" data-i18n="report.provenanceAccount">Source: this account's practice records</p>
         </div>
       </section>
 
@@ -782,93 +752,101 @@
   </div>
 
   <!-- ====================================================================
-       API Key 配置与大模型接口模态弹窗 (API Configuration Modal)
+       API Key and Graph Endpoint Configuration Modal
        ==================================================================== -->
   <div id="api-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title">
           <span>🔑</span>
-          <span>AI 大模型与知识图谱接口配置 (API ENVIRONMENT)</span>
+          <span data-i18n="api.heading">LLM &amp; Knowledge Graph API Environment</span>
         </div>
-        <button id="close-api-modal-btn" class="modal-close-btn" type="button" title="关闭窗口">&times;</button>
+        <button id="close-api-modal-btn" class="modal-close-btn" type="button" title="Close" data-i18n-title="site.close">&times;</button>
       </div>
 
       <div class="modal-body">
-        <!-- 运行模式与提供商选择 -->
+        <!-- Provider selector -->
         <div class="form-group">
           <label class="form-label" for="api-provider-select">
-            <span>AI 大模型服务提供商 (Provider)</span>
-            <span class="form-label-hint">● 支持直连百炼 / OpenAI 兼容端点</span>
+            <span data-i18n="api.provider">LLM Service Provider</span>
+            <span class="form-label-hint" data-i18n="api.compatible">● Supports OpenAI-compatible HTTPS endpoints</span>
           </label>
           <select id="api-provider-select" class="form-select">
-            <option value="gemini" selected>Google Gemini · gemini-3.8-flash (uuapi.net) - 已就绪</option>
-            <option value="openai">OpenAI 兼容接口 (DeepSeek / Moonshot / Ollama / 本地网关)</option>
-            <option value="dashscope">阿里云百炼 · 通义千问 (Qwen-Turbo / Qwen-Plus)</option>
-            <option value="mock">离线高保真沙箱模式 (无需 Key · 智能启发式规则引擎)</option>
+            <option value="gemini" data-i18n="api.gemini">Gemini-compatible gateway (enter provider endpoint)</option>
+            <option value="openai" selected data-i18n="api.openai">Custom OpenAI-compatible endpoint (HTTPS)</option>
+            <option value="dashscope" data-i18n="api.dashscope">Alibaba Cloud DashScope · Qwen (Qwen-Turbo / Qwen-Plus)</option>
+            <option value="mock" data-i18n="api.mock">Offline Sandbox Mode (No Key Required · Local Heuristics)</option>
           </select>
         </div>
 
-        <!-- API Key 输入框 -->
+        <!-- API Key Input -->
         <div id="api-key-group" class="form-group">
           <label class="form-label" for="api-key-input">
-            <span>大模型 API Key 密钥</span>
-            <span id="key-status-hint" class="form-label-sub">本地安全存储</span>
+            <span data-i18n="api.key">Model API Key</span>
+            <span id="key-status-hint" class="form-label-sub" data-i18n="api.keyStatus">Stored in session only</span>
           </label>
           <div class="input-with-action">
-            <input id="api-key-input" class="form-input" type="password" value="" placeholder="请输入你的 API Key (例如 sk-xxxxxxxxxxxxxxxx)" />
-            <button id="toggle-key-visibility-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="查看/隐藏明文">
+            <input id="api-key-input" class="form-input" type="password" autocomplete="off" spellcheck="false" value="" placeholder="Enter your API key (e.g. sk-xxxxxxxxxxxxxxxx)" data-i18n-placeholder="api.keyInput" />
+            <button id="toggle-key-visibility-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="Show or hide key" data-i18n-title="site.showPassword">
               👁️
             </button>
           </div>
-          <p class="form-tip">
-            🔒 <strong>安全声明</strong>：密钥仅加密存储在当前浏览器本地 LocalStorage，绝不上报第三方服务器。
+          <p class="form-tip" data-i18n="api.keyHelp">
+            Keys remain in the current browser tab session rather than LocalStorage. Requests are forwarded by the local backend to your configured provider; use trusted endpoints and spend limits.
           </p>
         </div>
 
-        <!-- API 端点 URL -->
+        <!-- API Endpoint URL -->
         <div id="api-url-group" class="form-group">
-          <label class="form-label" for="api-url-input">API 接口端点 (Endpoint Base URL)</label>
-          <input id="api-url-input" class="form-input" type="text" value="https://uuapi.net/v1" placeholder="https://..." />
+          <label class="form-label" for="api-url-input" data-i18n="api.url">API Endpoint URL (base /v1 or full /chat/completions)</label>
+          <p class="form-tip" data-i18n="api.urlHelp">Endpoint URL, key, and model identifier must belong to the same provider. Save after passing connectivity test so course generation uses this configuration.</p>
+          <input id="api-url-input" class="form-input" type="text" value="" placeholder="https://provider-host/v1 or full /v1/chat/completions URL" data-i18n-placeholder="api.urlInput" />
         </div>
 
-        <!-- 模型名称 -->
+        <!-- Model Name -->
         <div id="api-model-group" class="form-group">
-          <label class="form-label" for="api-model-input">调用模型名称 (Model Identifier)</label>
-          <input id="api-model-input" class="form-input" type="text" value="gemini-3.8-flash" placeholder="gemini-3.8-flash, qwen-turbo, deepseek-chat..." />
+          <label class="form-label" for="api-model-input" data-i18n="api.model">Model Identifier</label>
+          <input id="api-model-input" class="form-input" type="text" value="" placeholder="Enter the model identifier supplied by your provider" data-i18n-placeholder="api.modelInput" />
         </div>
 
-        <!-- Neo4j 图谱连通配置 -->
+        <div class="form-group api-vision-option">
+          <label for="api-vision-input"><input id="api-vision-input" type="checkbox"> <span data-i18n="api.vision">Include slide page images to check diagrams and formulas (requires vision model)</span></label>
+          <p class="form-tip" data-i18n="api.visionHelp">When enabled, relevant rendered PDF pages or embedded PPTX figures are sent alongside text to verify fractions, radicals, matrices, and scripts. Keep disabled for text-only models.</p>
+        </div>
+
+        <div id="api-demo-options">
+        <!-- Neo4j Graph Endpoint -->
         <div class="form-group">
           <label class="form-label" for="neo4j-uri-input">
-            <span>Neo4j 知识图谱 AuraDB 端点</span>
-            <span class="text-blue" style="font-size: 0.76rem;">知识点依据</span>
+            <span data-i18n="api.graph">Neo4j Knowledge Graph Endpoint</span>
+            <span class="text-blue" style="font-size: 0.76rem;" data-i18n="api.evidence">Graph Grounding</span>
           </label>
-          <input id="neo4j-uri-input" class="form-input" type="text" value="neo4j+s://smartstudy-aura.databases.neo4j.io" placeholder="neo4j+s://..." />
+          <input id="neo4j-uri-input" class="form-input" type="text" value="" placeholder="neo4j+s://<your-aura-host>" />
         </div>
 
-        <!-- 学术门禁状态开关 -->
+        <!-- Academic Grounding Gate -->
         <div class="gate-toggle-box">
           <input id="gate-checkbox" type="checkbox" checked style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;" />
           <label for="gate-checkbox" style="font-size: 0.83rem; color: var(--text-title); cursor: pointer; line-height: 1.4;">
-            <strong>启用学术置信度仲裁门禁 (Grounding Gate &ge; 85%)</strong>：强制核验知识图谱连边，严厉抑制通用大模型乱回答与学术虚构。
+            <strong data-i18n="api.gate">Enable Grounding Gate (&ge; 85%)</strong><span data-i18n="api.gateHelp">: Enforce graph edge verification to suppress ungrounded claims.</span>
           </label>
         </div>
 
-        <!-- 连通性测试状态提示区 -->
+        <!-- Connectivity feedback banner -->
+        </div>
         <div id="api-test-feedback" class="api-status-banner" style="display: none;"></div>
       </div>
 
       <div class="modal-footer">
-        <button id="test-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;">
-          ⚡ TEST CONNECTION
+        <button id="test-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;" data-i18n="api.test">
+          ⚡ Test Connection
         </button>
         <div style="display: flex; gap: 8px;">
-          <button id="cancel-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;">
+          <button id="cancel-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;" data-i18n="api.cancel">
             CANCEL
           </button>
-          <button id="save-api-btn" class="btn-main" type="button" style="font-size: 0.84rem; padding: 8px 18px;">
-            💾 SAVE CONFIG
+          <button id="save-api-btn" class="btn-main" type="button" style="font-size: 0.84rem; padding: 8px 18px;" data-i18n="api.save">
+            💾 Save Configuration
           </button>
         </div>
       </div>
@@ -876,75 +854,79 @@
   </div>
 
   <!-- ====================================================================
-       用户登录 / 注册 / 身份切换模态弹窗 (Auth Modal)
+       Student Authentication & Profile Switch Modal
        ==================================================================== -->
   <div id="login-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card auth-modal-card">
       <div class="modal-header">
         <div class="modal-title">
           <span>👤</span>
-          <span id="auth-modal-title">学生档案与身份切换 (STUDENT ACCOUNT)</span>
+          <span id="auth-modal-title" data-i18n="auth.heading">Student Profile &amp; Account Switcher</span>
         </div>
-        <button id="close-login-modal-btn" class="modal-close-btn" type="button" title="关闭窗口">&times;</button>
+        <button id="close-login-modal-btn" class="modal-close-btn" type="button" title="Close" data-i18n-title="site.close">&times;</button>
       </div>
 
       <div class="modal-body">
-        <!-- 快速切换演示角色区 -->
+        <!-- Quick sample account switcher -->
         <div class="demo-accounts-box">
           <div class="form-label" style="margin-bottom: 8px;">
-            <span>一键切换学科演示账号 (FAST SWITCH)</span>
-            <span class="form-label-hint">● 独立能力雷达与学情隔离</span>
+            <span data-i18n="auth.sample">Wu Yuxuan Sample Profile</span>
+            <span class="form-label-hint" data-i18n="auth.sampleHint">● Single Passwordless Demo Account</span>
           </div>
           <div class="demo-cards-grid" id="demo-accounts-list">
-            <!-- 动态生成卡片 -->
+            <!-- Populated dynamically -->
           </div>
+        </div>
+        <div id="personal-accounts-box" class="personal-accounts-box" hidden>
+          <div class="form-label"><span data-i18n="auth.saved">Saved Personal Profiles</span> <span class="form-label-hint" data-i18n="auth.savedHint">Signed in on this browser</span></div>
+          <div id="personal-accounts-list" class="personal-accounts-list"></div>
         </div>
 
         <div class="auth-divider">
-          <span>或通过账号密码登录 / 注册</span>
+          <span data-i18n="auth.accountInput">Or sign in / register with credentials</span>
         </div>
 
-        <!-- 登录/注册 Tab 切换 -->
+        <!-- Login / Register Tabs -->
         <div class="auth-tabs">
-          <button id="tab-login-btn" class="auth-tab active" type="button">登录已有学籍</button>
-          <button id="tab-register-btn" class="auth-tab" type="button">新建学生档案</button>
+          <button id="tab-login-btn" class="auth-tab active" type="button" data-i18n="auth.loginTab">Sign In</button>
+          <button id="tab-register-btn" class="auth-tab" type="button" data-i18n="auth.registerTab">Create Profile</button>
         </div>
 
-        <!-- 登录/注册表单 -->
+        <!-- Login / Register Form -->
         <form id="auth-form" onsubmit="return false;">
           <div class="form-group">
-            <label class="form-label" for="auth-username-input">学号或学生姓名</label>
-            <input id="auth-username-input" class="form-input" type="text" placeholder="例如：吴同学 或 BMIS-50106070" autocomplete="username" />
+            <label class="form-label" for="auth-username-input" data-i18n="auth.username">Student ID or Profile Name</label>
+            <input id="auth-username-input" class="form-input" type="text" placeholder="e.g. 50106070 or Wu Yuxuan" data-i18n-placeholder="auth.usernameInput" autocomplete="username" />
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="auth-password-input">访问密码</label>
+            <label class="form-label" for="auth-password-input" data-i18n="auth.password">Password</label>
             <div class="input-with-action">
-              <input id="auth-password-input" class="form-input" type="password" placeholder="请输入密码（演示账号默认 123456）" autocomplete="current-password" />
-              <button id="toggle-auth-pwd-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="查看/隐藏明文">👁️</button>
+              <input id="auth-password-input" class="form-input" type="password" placeholder="Enter password" data-i18n-placeholder="auth.passwordInput" autocomplete="current-password" />
+              <button id="toggle-auth-pwd-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="Show or hide password" data-i18n-title="site.showPassword">👁️</button>
             </div>
           </div>
 
-          <!-- 注册专用字段：专业学科 -->
+          <!-- Registration-only major fields -->
           <div id="register-major-group" class="form-group" style="display: none;">
-            <label class="form-label" for="auth-major-select">所属研习专业学科</label>
-            <select id="auth-major-select" class="form-select">
-              <option value="law">⚖️ 民商法学 (Law)</option>
-              <option value="cs">💻 计算机体系结构 (CS)</option>
-              <option value="econ">📈 计量经济学 (Econ)</option>
-              <option value="se">⚙️ 软件工程 (SE)</option>
-            </select>
+            <label class="form-label" for="auth-major-select" data-i18n="auth.major">Degree Programme / Major</label>
+            <input id="auth-major-select" class="form-input" type="text" maxlength="120" placeholder="e.g. BSc Business Management &amp; Information Systems" data-i18n-placeholder="auth.majorInput" />
+            <label class="form-label" for="auth-major-zh" data-i18n="workspace.chineseMajor">Alternative Label (optional)</label>
+            <input id="auth-major-zh" class="form-input" type="text" maxlength="120" data-i18n-placeholder="workspace.chineseMajorExample" />
+            <label class="form-label" for="auth-major-en" data-i18n="workspace.englishMajor">Programme Title (English, optional)</label>
+            <input id="auth-major-en" class="form-input" type="text" maxlength="120" placeholder="e.g. Information Management and Information Systems" data-i18n-placeholder="workspace.englishMajorExample" />
+            <p class="form-tip" data-i18n="auth.registerHelp">After creating a profile, manage personal courses and materials in your workspace. Profiles default to private.</p>
           </div>
 
-          <!-- 状态提示横幅 -->
+          <!-- Feedback banner -->
           <div id="auth-feedback-banner" class="api-status-banner" style="display: none;"></div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px;">
-            <button id="logout-btn" class="btn-secondary text-red" type="button">
-              退出当前账号
+            <button id="logout-btn" class="btn-secondary text-red" type="button" hidden data-i18n="auth.modalLogout">
+              Sign Out
             </button>
             <button id="submit-auth-btn" class="btn-main" type="button" style="flex: 1;">
-              立即登录
+              Sign In
             </button>
           </div>
         </form>
@@ -953,28 +935,51 @@
   </div>
 
   <!-- ====================================================================
-       全局 HUD 快捷指令控制台 (Command Palette Cmd+K / Ctrl+K)
+       Global HUD Command Palette (Cmd+K / Ctrl+K)
        ==================================================================== -->
   <div id="cmd-palette-overlay" class="cmd-palette-overlay" style="display: none;">
     <div class="cmd-palette-modal">
       <div class="cmd-palette-search">
         <span class="cmd-search-icon">🔍</span>
-        <input id="cmd-palette-input" type="text" placeholder="键入指令或搜索学科、考点、身份... (↑↓ 选择，Enter 确认，Esc 关闭)" autocomplete="off" />
+        <input id="cmd-palette-input" type="text" placeholder="Type a command, subject, concept, or profile... (↑↓ navigate, Enter run, Esc close)" data-i18n-placeholder="commands.search" autocomplete="off" />
         <kbd class="cmd-esc-kbd">ESC</kbd>
       </div>
       <div class="cmd-palette-list" id="cmd-palette-results">
-        <!-- 由 JS 动态渲染匹配项 -->
+        <!-- Populated dynamically by app.js -->
       </div>
       <div class="cmd-palette-footer">
-        <span>按 <kbd>↑</kbd> <kbd>↓</kbd> 导航</span>
-        <span>按 <kbd>↵</kbd> 执行</span>
-        <span>按 <kbd>ESC</kbd> 退出</span>
-        <span style="margin-left: auto; color: var(--primary-500); font-family: var(--font-mono);">JC2001 HUD v2.0</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="commands.navigate">Navigate</span></span>
+        <span><kbd>↵</kbd> <span data-i18n="commands.run">Run</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="commands.close">Close</span></span>
+        <span style="margin-left: auto; color: var(--primary-500); font-family: var(--font-mono);">JC2001 StudyGraph</span>
       </div>
     </div>
   </div>
 
-  <!-- 前端逻辑控制器 (强制缓存失效刷新) -->
-  <script src="app.js?v=20261017_daershang_v3"></script>
+  <!-- ====================================================================
+       Sign-in transition overlay and global toast
+       ==================================================================== -->
+  <div id="workspace-transition" class="workspace-transition" role="status" aria-live="polite" aria-hidden="true" hidden>
+    <div class="workspace-transition-card">
+      <div class="workspace-transition-spinner" aria-hidden="true"></div>
+      <h2 class="workspace-transition-title" data-i18n="auth.transitionTitle">Preparing your workspace</h2>
+      <p id="workspace-transition-subline" class="workspace-transition-subline" data-i18n="auth.transitionNote">Restoring your courses and practice records…</p>
+      <div class="workspace-transition-progress" aria-hidden="true">
+        <span class="workspace-transition-progress-bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Frontend Logic Controllers (cache-busted assets) -->
+  <script src="i18n.js?v=20261206_final"></script>
+  <script src="app.js?v=20261206_final"></script>
+  <script src="study-diagrams.js?v=20261206_final"></script>
+  <script src="study-visuals.js?v=20261206_final"></script>
+  <script src="vendor/jsmind/jsmind.js"></script>
+  <script src="outline-map.js?v=20261206_final"></script>
+  <script src="workspace.js?v=20261206_final"></script>
+  <script src="portal-profiles.js?v=20261206_final"></script>
 </body>
 </html>

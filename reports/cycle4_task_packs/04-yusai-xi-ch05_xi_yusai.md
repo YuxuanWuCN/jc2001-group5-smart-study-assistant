@@ -4,7 +4,7 @@
 **Owner:** Yusai Xi (50105989)
 **Personal folder:** `reports/final_report/ch05_xi_yusai/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` (dynamic quiz flow prototype with loading/empty/error/fallback states, acceptance checks, UI decisions, and contract alignment delivered; owner oral explanation and live demonstration pending)
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -52,7 +52,7 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 2026-11-23 | Delivered zero-CDN dynamic quiz flow prototype (ready, loading, empty, error, offline-fallback states), flow spec, UI decisions, shared radar-contract note with Siqin Dong, and 4 passing acceptance checks | `reports/final_report/ch05_xi_yusai/cycle4/`, `tests/test_cycle4_dynamic_quiz_flow.py` | `NEEDS REVIEW` |
 
 ## 7. Notes
 

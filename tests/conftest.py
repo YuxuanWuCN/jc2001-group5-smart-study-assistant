@@ -1,5 +1,5 @@
 """
-Pytest configuration and shared fixtures for JC2001 Smart Study Assistant System.
+Pytest configuration and shared fixtures for JC2001 StudyGraph.
 """
 
 import os
@@ -32,6 +32,26 @@ def clean_test_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("QWEN_API_KEY", raising=False)
 
 
+@pytest.fixture(autouse=True)
+def isolated_workspace(tmp_path, monkeypatch):
+    """Keep registration and course tests out of the developer's persistent database."""
+    from backend.app.services.workspace_store import WorkspaceStore
+    from backend.app.services.learning_records import LearningRecordStore
+    from backend.app.services import auth_service, learning_records as learning_records_module, workspace_ai, workspace_guide
+    from backend.app.routers import reports as reports_router, workspace
+    sqlite_path = tmp_path / "workspace.sqlite3"
+    repository = WorkspaceStore(sqlite_path)
+    record_repository = LearningRecordStore(sqlite_path)
+    for module in (auth_service, workspace_ai, workspace_guide, workspace):
+        monkeypatch.setattr(module, "workspace_store", repository)
+    monkeypatch.setattr(reports_router, "workspace_store", repository, raising=False)
+    monkeypatch.setattr(learning_records_module, "learning_records", record_repository)
+    monkeypatch.setattr(reports_router, "learning_records", record_repository, raising=False)
+    monkeypatch.setattr(workspace, 'parser_status', lambda: dict(engine='docling', available=False, message='Local parser model disabled in test environment.'))
+    monkeypatch.setattr(workspace_ai.settings, "QWEN_API_KEY", "")
+    return repository
+
+
 @pytest.fixture(scope="session")
 def app():
     """
@@ -51,7 +71,7 @@ def client(app) -> Generator[TestClient, None, None]:
     """
     Provide an in-memory Starlette/FastAPI TestClient for high-speed opaque-box API tests.
     """
-    with TestClient(app, raise_server_exceptions=False) as test_client:
+    with TestClient(app, base_url="http://127.0.0.1:8000", raise_server_exceptions=False) as test_client:
         yield test_client
 
 
@@ -66,7 +86,7 @@ def econ_distractor_payload() -> dict:
 
 @pytest.fixture
 def econ_correct_payload() -> dict:
-    """Sample correct option for Econometrics (C: OLS依然保持无偏性与BLUE性质)."""
+    """Sample correct option for Econometrics (C: OLS remains unbiased and BLUE)."""
     return {
         "question_id": "econ_1",
         "selected_option": "C"
@@ -75,7 +95,7 @@ def econ_correct_payload() -> dict:
 
 @pytest.fixture
 def law_distractor_payload() -> dict:
-    """Sample wrong distractor option for Law (除斥期间 vs 诉讼时效)."""
+    """Sample wrong distractor option for Law (exclusion period vs limitation period)."""
     return {
         "question_id": "law_1",
         "selected_option": "A"
@@ -93,7 +113,7 @@ def cs_distractor_payload() -> dict:
 
 @pytest.fixture
 def se_distractor_payload() -> dict:
-    """Sample wrong distractor option for Software Engineering (A: 强制推行纯瀑布模型)."""
+    """Sample wrong distractor option for Software Engineering (A: strict waterfall trap)."""
     return {
         "question_id": "se_1",
         "selected_option": "A"

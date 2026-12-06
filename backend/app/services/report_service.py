@@ -1,6 +1,6 @@
 """
-Report Service - Learning Telemetry, Mastery Analytics, and Diagnostic Aggregation
-Provides domain metrics and cognitive radar evaluations with strict zero-crash guarantees.
+Legacy report fixtures for development and API compatibility.
+These values are not derived from a user session or personal learning records.
 """
 
 from typing import Optional, List, Dict, Any
@@ -19,82 +19,82 @@ from backend.app.data.seed_questions import SEED_QUESTIONS
 # Subject specific curriculum baselines (Domain Topics & Curated Diagnostic Recommendations)
 DISCIPLINE_METADATA: Dict[str, Dict[str, Any]] = {
     "law": {
-        "title": "民商法学 (Civil and Commercial Law)",
+        "title": "Civil and Commercial Law",
         "radar": [88.0, 75.0, 82.0, 70.0, 80.0],
         "weak_points": [
             WeakPointItem(
-                topic="民法典第 152 条 · 撤销权除斥期间",
-                trap_name="除斥期间混淆消灭时效中断陷阱",
+                topic="Civil Code Art. 152 · Preclusive period of revocation right",
+                trap_name="Preclusive period confused with limitation period interruption",
                 fail_count=3,
                 severity="high",
-                recommendation="深入梳理除斥期间的不变期间属性，注意法院可依职权主动审查除斥期间届满。"
+                recommendation="Distinguish the fixed preclusive period of formative rights from suspensible limitation periods."
             ),
             WeakPointItem(
-                topic="物权变动 · 善意取得构成要件",
-                trap_name="占有委托物与占有脱离物认定偏差",
+                topic="Property Transfers · Elements of bona fide acquisition",
+                trap_name="Entrusted property vs. lost property misattribution",
                 fail_count=2,
                 severity="medium",
-                recommendation="区分遗失物与基于租赁委托交付之物的法律救济途径差异。"
+                recommendation="Contrast legal remedies for lost goods versus items voluntarily entrusted via lease."
             )
         ]
     },
     "econ": {
-        "title": "计量经济学与中级微观 (Econometrics & Microeconomics)",
+        "title": "Econometrics and Intermediate Microeconomics",
         "radar": [85.0, 78.0, 90.0, 68.0, 84.0],
         "weak_points": [
             WeakPointItem(
-                topic="内生性问题 · 遗漏变量偏差 (OVB)",
-                trap_name="遗漏变量偏差与多重共线性概念混淆",
+                topic="Endogeneity · Omitted-variable bias (OVB)",
+                trap_name="Conflating omitted-variable bias with multicollinearity",
                 fail_count=3,
                 severity="high",
-                recommendation="复习 OLS 假设，识别控制变量与工具变量引入时的外生性假定条件。"
+                recommendation="Review Gauss-Markov exogeneity assumptions versus collinearity variance inflation."
             ),
             WeakPointItem(
-                topic="需求价格弹性与总收益",
-                trap_name="弹性绝对值与降价收益反向判断陷阱",
+                topic="Price elasticity of demand and total revenue",
+                trap_name="Reversed sign between elasticity magnitude and price-cut revenue",
                 fail_count=2,
                 severity="medium",
-                recommendation="掌握边际收益与弹性公式关系：MR = P(1 - 1/|Ed|)。"
+                recommendation="Apply the marginal revenue identity MR = P(1 - 1/|Ed|)."
             )
         ]
     },
     "cs": {
-        "title": "计算机体系结构 (Computer Architecture)",
+        "title": "Computer Architecture",
         "radar": [92.0, 80.0, 85.0, 75.0, 88.0],
         "weak_points": [
             WeakPointItem(
-                topic="指令级并行 · Tomasulo 动态调度",
-                trap_name="保留站重命名与重排序缓冲区(ROB)职能混淆",
+                topic="Instruction-level parallelism · Tomasulo dynamic scheduling",
+                trap_name="Reservation-station register renaming confused with ROB commit order",
                 fail_count=2,
                 severity="high",
-                recommendation="掌握寄存器别名消除（WAW/WAR）在保留站完成，而顺序提交由 ROB 保障的机制。"
+                recommendation="Separate WAW/WAR renaming at reservation stations from in-order commit via the ROB."
             ),
             WeakPointItem(
-                topic="多级缓存一致性 · MESI 协议",
-                trap_name="Invalidate 广播与 Shared 状态迁移遗漏",
+                topic="Cache coherence · MESI protocol",
+                trap_name="Omitted invalidate broadcasts and Shared transitions",
                 fail_count=1,
                 severity="low",
-                recommendation="复习总线嗅探（Bus Snooping）状态转移图。"
+                recommendation="Trace the bus-snooping state transitions under read misses and write upgrades."
             )
         ]
     },
     "se": {
-        "title": "软件工程规范 (Software Engineering & UML 2.5)",
+        "title": "Software Engineering & UML 2.5",
         "radar": [86.0, 82.0, 84.0, 78.0, 90.0],
         "weak_points": [
             WeakPointItem(
-                topic="UML 2.5 用例建模 · 包含与扩展关系",
-                trap_name="<<include>> 基础行为与 <<extend>> 可选扩展混淆陷阱",
+                topic="UML 2.5 Use-Case Modelling · Include and extend relationships",
+                trap_name="Confusing <<include>> mandatory steps with <<extend>> optional increments",
                 fail_count=3,
                 severity="high",
-                recommendation="记住：<<include>> 表示基础用例执行不可或缺的子流；<<extend>> 表示仅在特定扩展点满足时插入的增量流。"
+                recommendation="Remember that <<include>> is required by the base flow whereas <<extend>> triggers conditionally at extension points."
             ),
             WeakPointItem(
-                topic="敏捷估算与 MoSCoW 需求追踪矩阵",
-                trap_name="Must-Have 与 Should-Have 范围蔓延界定不清",
+                topic="Agile prioritisation and MoSCoW traceability",
+                trap_name="Blurring Must-Have and Should-Have scope boundaries",
                 fail_count=1,
                 severity="low",
-                recommendation="对照 Ian Sommerville 第 10 版需求工程标准，锁定 PoC MVP 的可运行边界。"
+                recommendation="Anchor MVP commitments against verifiable acceptance criteria and Sommerville requirements validation checks."
             )
         ]
     }
@@ -102,7 +102,7 @@ DISCIPLINE_METADATA: Dict[str, Dict[str, Any]] = {
 
 
 class ReportService:
-    """Service generating student telemetry summaries and trend analysis."""
+    """Serve explicitly labeled sample summaries and radar values."""
 
     def get_summary(self, subject: Optional[str] = None) -> ReportSummaryResponse:
         """
@@ -126,7 +126,7 @@ class ReportService:
                 traps_identified=9,
                 cognitive_score=86.5,
                 streak_days=5,
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso,
                 weak_points=all_weak_points[:4]
             )
@@ -146,7 +146,7 @@ class ReportService:
                 traps_identified=len(meta["weak_points"]),
                 cognitive_score=85.0,
                 streak_days=5,
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso,
                 weak_points=meta["weak_points"]
             )
@@ -161,7 +161,7 @@ class ReportService:
             traps_identified=0,
             cognitive_score=50.0,
             streak_days=0,
-            data_source="session_telemetry (empty)",
+            data_source="seed_baseline",
             generated_at=now_iso,
             weak_points=[]
         )
@@ -180,19 +180,19 @@ class ReportService:
         ]
 
         # Case 1: Overall global
-        if not subject or subject.strip().lower() in ["all", "global", "total", "全部"]:
+        if not subject or subject.strip().lower() in ["all", "global", "total", "overall"]:
             return ReportTrendResponse(
                 subject="all",
                 dimensions=dim_labels,
                 scores=[86.0, 77.8, 85.5, 72.0, 85.0],
                 trap_distribution=[
-                    TrapDistributionItem(trap_name="除斥期间混淆消灭时效", subject="law", count=3),
-                    TrapDistributionItem(trap_name="遗漏变量与共线性混淆", subject="econ", count=3),
-                    TrapDistributionItem(trap_name="UML用例Include/Extend混淆", subject="se", count=3),
-                    TrapDistributionItem(trap_name="保留站与ROB职能偏差", subject="cs", count=2),
-                    TrapDistributionItem(trap_name="善意取得占有脱离物认定", subject="law", count=2),
+                    TrapDistributionItem(trap_name="Preclusive period vs. limitation period", subject="law", count=3),
+                    TrapDistributionItem(trap_name="Omitted-variable bias vs. multicollinearity", subject="econ", count=3),
+                    TrapDistributionItem(trap_name="UML <<include>> vs. <<extend>> confusion", subject="se", count=3),
+                    TrapDistributionItem(trap_name="Reservation station vs. ROB responsibility", subject="cs", count=2),
+                    TrapDistributionItem(trap_name="Entrusted vs. escaped goods acquisition", subject="law", count=2),
                 ],
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso
             )
 
@@ -209,7 +209,7 @@ class ReportService:
                 dimensions=dim_labels,
                 scores=meta["radar"],
                 trap_distribution=traps,
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso
             )
 
@@ -219,7 +219,7 @@ class ReportService:
             dimensions=dim_labels,
             scores=[50.0, 50.0, 50.0, 50.0, 50.0],
             trap_distribution=[],
-            data_source="session_telemetry (empty)",
+            data_source="seed_baseline",
             generated_at=now_iso
         )
 

@@ -4,7 +4,7 @@
 **Owner:** Yongtong Lin (50106038)
 **Personal folder:** `reports/final_report/ch01_lin_yongtong/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` (English user scenarios, testable acceptance criteria, reproducible trial evidence, and response to Ch1 peer review delivered; owner oral explanation and live demonstration pending)
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -52,7 +52,7 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 2026-11-23 | Delivered 5 English user scenarios (`US-01`–`US-05`), acceptance criteria (`AC-U1`–`AC-U5`), reproducible trial script with raw observations, usability-gap notes, and response to `review-ch01-by-50105989.md` | `reports/final_report/ch01_lin_yongtong/cycle4/` | `NEEDS REVIEW` |
 
 ## 7. Notes
 

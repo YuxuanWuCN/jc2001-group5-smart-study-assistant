@@ -597,6 +597,9 @@ def parse_question_pack_file(path: "str | Path") -> ParseResult:
         import json
 
         payload = json.loads(file_path.read_text(encoding="utf-8"))
+    except UnicodeDecodeError as exc:
+        _issue(issues, "pack_invalid_utf8", str(file_path), f"file is not valid UTF-8: {exc}")
+        return ParseResult([], issues)
     except json.JSONDecodeError as exc:
         _issue(issues, "pack_invalid_json", str(file_path), f"invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}")
         return ParseResult([], issues)
@@ -627,17 +630,41 @@ def export_questions_to_pack(questions: Iterable[QuizItem]) -> Dict[str, Any]:
             }
             for trap_id, trap in (question.traps or {}).items()
         }
-        exported.append(
-            {
-                "id": question.id,
-                "subject": question.subject,
-                "difficulty": question.difficulty,
-                "tag": question.tag,
-                "stem": question.stem,
-                "options": options,
-                "answer": question.answer,
-                "explanation": question.explanation,
-                "traps": traps,
+        item_dict: Dict[str, Any] = {
+            "id": question.id,
+            "subject": question.subject,
+            "difficulty": question.difficulty,
+            "tag": question.tag,
+            "stem": question.stem,
+            "options": options,
+            "answer": question.answer,
+            "explanation": question.explanation,
+            "traps": traps,
+        }
+        if getattr(question, "socratic_prompt", None):
+            item_dict["socratic_prompt"] = question.socratic_prompt
+        if getattr(question, "graph", None) is not None:
+            graph = question.graph
+            item_dict["graph"] = {
+                "title": graph.title,
+                "nodes": [
+                    {
+                        "id": node.id,
+                        "label": node.label,
+                        "type": node.type,
+                        "x": node.x,
+                        "y": node.y,
+                    }
+                    for node in graph.nodes
+                ],
+                "edges": [
+                    {
+                        "from": edge.from_node,
+                        "to": edge.to_node,
+                        "label": edge.label,
+                    }
+                    for edge in graph.edges
+                ],
             }
-        )
+        exported.append(item_dict)
     return {"schema_version": SCHEMA_VERSION, "questions": exported}

@@ -4,7 +4,7 @@
 **Owner:** Zixuan Liang (50106037)
 **Personal folder:** `reports/final_report/ch05_liang_zixuan/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` (clean-start verification script, recorded evidence, dependency/config notes, and offline fallback guide delivered; owner oral explanation and live demonstration pending)
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -52,7 +52,7 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 2026-11-23 | Delivered automated clean-start probe (`overall_pass: true`), recorded JSON evidence, dependency/config notes, text package specification (zero `.zip` in Git), and offline/fallback guide disclosing ECharts CDN gap | `reports/final_report/ch05_liang_zixuan/cycle4/` | `NEEDS REVIEW` |
 
 ## 7. Notes
 

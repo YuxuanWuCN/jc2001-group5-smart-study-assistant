@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="540" fill="#ffffff" />
+  <text x="450" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Figure 5.2: Deterministic Diagnostic Causal Chain — From Distractor Click to Trap Drawer</text>
+  <text x="450" y="50" font-size="12" text-anchor="middle" fill="#475569">Concrete Trace Using Question law_1 Option A ("3-year limitation period" misconception)</text>
+
+  
+  <rect x="40" y="72" width="820" height="86" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+  <text x="58" y="96" font-size="12.5" font-weight="bold" fill="#1e3a8a">STAGE 1 · CLIENT SELECTION (frontend/app.js)</text>
+  <rect x="58" y="106" width="245" height="40" rx="5" fill="#ffffff" stroke="#93c5fd" />
+  <text x="180" y="130" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">Click Option A (law_1)</text>
+  <line x1="303.00" y1="126.00" x2="334.83" y2="126.00" stroke="#1e40af" stroke-width="2.0" /><polygon points="333.03,131.59 345.00,126.00 333.03,120.41" fill="#1e40af" /><rect x="348" y="106" width="235" height="40" rx="5" fill="#ffffff" stroke="#93c5fd" />
+  <text x="465" y="130" font-size="12" text-anchor="middle" fill="#1e293b">POST /api/diagnose {law_1, A}</text>
+  <line x1="583.00" y1="126.00" x2="614.83" y2="126.00" stroke="#1e40af" stroke-width="2.0" /><polygon points="613.03,131.59 625.00,126.00 613.03,120.41" fill="#1e40af" /><rect x="628" y="106" width="214" height="40" fill="#dcfce7" rx="5" /><path d="M 633.00 106.00 L 637.00 106.00 M 640.00 106.00 L 644.00 106.00 M 647.00 106.00 L 651.00 106.00 M 654.00 106.00 L 658.00 106.00 M 661.00 106.00 L 665.00 106.00 M 668.00 106.00 L 672.00 106.00 M 675.00 106.00 L 679.00 106.00 M 682.00 106.00 L 686.00 106.00 M 689.00 106.00 L 693.00 106.00 M 696.00 106.00 L 700.00 106.00 M 703.00 106.00 L 707.00 106.00 M 710.00 106.00 L 714.00 106.00 M 717.00 106.00 L 721.00 106.00 M 724.00 106.00 L 728.00 106.00 M 731.00 106.00 L 735.00 106.00 M 738.00 106.00 L 742.00 106.00 M 745.00 106.00 L 749.00 106.00 M 752.00 106.00 L 756.00 106.00 M 759.00 106.00 L 763.00 106.00 M 766.00 106.00 L 770.00 106.00 M 773.00 106.00 L 777.00 106.00 M 780.00 106.00 L 784.00 106.00 M 787.00 106.00 L 791.00 106.00 M 794.00 106.00 L 798.00 106.00 M 801.00 106.00 L 805.00 106.00 M 808.00 106.00 L 812.00 106.00 M 815.00 106.00 L 819.00 106.00 M 822.00 106.00 L 826.00 106.00 M 829.00 106.00 L 833.00 106.00 M 836.00 106.00 L 837.00 106.00 M 837.00 106.00 L 837.98 106.10 M 837.98 106.10 L 838.91 106.38 M 838.91 106.38 L 839.78 106.84 M 839.78 106.84 L 840.54 107.46 M 840.54 107.46 L 841.16 108.22 M 841.16 108.22 L 841.62 109.09 M 841.62 109.09 L 841.90 110.02 M 841.90 110.02 L 842.00 111.00 M 842.00 111.00 L 842.00 115.00 M 842.00 118.00 L 842.00 122.00 M 842.00 125.00 L 842.00 129.00 M 842.00 132.00 L 842.00 136.00 M 842.00 139.00 L 842.00 141.00 M 842.00 141.00 L 841.90 141.98 M 841.90 141.98 L 841.62 142.91 M 841.62 142.91 L 841.16 143.78 M 841.16 143.78 L 840.54 144.54 M 840.54 144.54 L 839.78 145.16 M 839.78 145.16 L 838.91 145.62 M 838.91 145.62 L 837.98 145.90 M 837.98 145.90 L 837.00 146.00 M 837.00 146.00 L 833.00 146.00 M 830.00 146.00 L 826.00 146.00 M 823.00 146.00 L 819.00 146.00 M 816.00 146.00 L 812.00 146.00 M 809.00 146.00 L 805.00 146.00 M 802.00 146.00 L 798.00 146.00 M 795.00 146.00 L 791.00 146.00 M 788.00 146.00 L 784.00 146.00 M 781.00 146.00 L 777.00 146.00 M 774.00 146.00 L 770.00 146.00 M 767.00 146.00 L 763.00 146.00 M 760.00 146.00 L 756.00 146.00 M 753.00 146.00 L 749.00 146.00 M 746.00 146.00 L 742.00 146.00 M 739.00 146.00 L 735.00 146.00 M 732.00 146.00 L 728.00 146.00 M 725.00 146.00 L 721.00 146.00 M 718.00 146.00 L 714.00 146.00 M 711.00 146.00 L 707.00 146.00 M 704.00 146.00 L 700.00 146.00 M 697.00 146.00 L 693.00 146.00 M 690.00 146.00 L 686.00 146.00 M 683.00 146.00 L 679.00 146.00 M 676.00 146.00 L 672.00 146.00 M 669.00 146.00 L 665.00 146.00 M 662.00 146.00 L 658.00 146.00 M 655.00 146.00 L 651.00 146.00 M 648.00 146.00 L 644.00 146.00 M 641.00 146.00 L 637.00 146.00 M 634.00 146.00 L 633.00 146.00 M 633.00 146.00 L 632.02 145.90 M 632.02 145.90 L 631.09 145.62 M 631.09 145.62 L 630.22 145.16 M 630.22 145.16 L 629.46 144.54 M 629.46 144.54 L 628.84 143.78 M 628.84 143.78 L 628.38 142.91 M 628.38 142.91 L 628.10 141.98 M 628.10 141.98 L 628.00 141.00 M 628.00 141.00 L 628.00 137.00 M 628.00 134.00 L 628.00 130.00 M 628.00 127.00 L 628.00 123.00 M 628.00 120.00 L 628.00 116.00 M 628.00 113.00 L 628.00 111.00 M 628.00 111.00 L 628.10 110.02 M 628.10 110.02 L 628.38 109.09 M 628.38 109.09 L 628.84 108.22 M 628.84 108.22 L 629.46 107.46 M 629.46 107.46 L 630.22 106.84 M 630.22 106.84 L 631.09 106.38 M 631.09 106.38 L 632.02 106.10 M 632.02 106.10 L 633.00 106.00" fill="none" stroke="#16a34a" stroke-width="1.5" /><text x="735" y="130" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#166534">[If B]: is_correct=true (+5)</text>
+
+  <line x1="450.00" y1="158.00" x2="450.00" y2="175.83" stroke="#1e40af" stroke-width="2.0" /><polygon points="444.41,174.03 450.00,186.00 455.59,174.03" fill="#1e40af" /><rect x="40" y="188" width="820" height="122" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" />
+  <text x="58" y="212" font-size="12.5" font-weight="bold" fill="#5b21b6">STAGE 2 · DETERMINISTIC BACKEND LOOKUP (diagnostic_service.py)</text>
+  <rect x="58" y="224" width="250" height="72" rx="6" fill="#ffffff" stroke="#c4b5fd" />
+  <text x="183" y="246" font-size="12" font-weight="bold" text-anchor="middle" fill="#5b21b6">1. OptionKey Check</text>
+  <text x="183" y="265" font-size="11.5" text-anchor="middle" fill="#334155">is_correct == False</text>
+  <text x="183" y="283" font-size="11.5" text-anchor="middle" fill="#991b1b">Resolves trap_id = "trap_law_1"</text>
+  <line x1="308.00" y1="260.00" x2="329.83" y2="260.00" stroke="#7c3aed" stroke-width="2.0" /><polygon points="328.03,265.59 340.00,260.00 328.03,254.41" fill="#1e40af" /><rect x="343" y="224" width="260" height="72" rx="6" fill="#ffffff" stroke="#c4b5fd" />
+  <text x="473" y="246" font-size="12" font-weight="bold" text-anchor="middle" fill="#5b21b6">2. Bijective Trap Lookup</text>
+  <text x="473" y="265" font-size="11.5" text-anchor="middle" fill="#334155">traps["trap_law_1"] -&gt; TrapDetail</text>
+  <text x="473" y="283" font-size="11.5" text-anchor="middle" fill="#475569">(Zero LLM hallucination risk)</text>
+  <line x1="603.00" y1="260.00" x2="624.83" y2="260.00" stroke="#7c3aed" stroke-width="2.0" /><polygon points="623.03,265.59 635.00,260.00 623.03,254.41" fill="#1e40af" /><rect x="638" y="224" width="204" height="72" rx="6" fill="#ffffff" stroke="#c4b5fd" />
+  <text x="740" y="246" font-size="12" font-weight="bold" text-anchor="middle" fill="#5b21b6">3. Socratic Conditioning</text>
+  <text x="740" y="265" font-size="11.5" text-anchor="middle" fill="#334155">Optional LLM rephrasing OR</text>
+  <text x="740" y="283" font-size="11.5" text-anchor="middle" fill="#047857">local authored hint</text>
+
+  <line x1="450.00" y1="310.00" x2="450.00" y2="327.83" stroke="#1e40af" stroke-width="2.0" /><polygon points="444.41,326.03 450.00,338.00 455.59,326.03" fill="#1e40af" /><rect x="40" y="340" width="820" height="172" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="58" y="364" font-size="12.5" font-weight="bold" fill="#991b1b">STAGE 3 · FIVE-LAYER TRAP DRAWER DISCLOSURE (Preserves Stem Context at 40% Drawer Width)</text>
+  <rect x="58" y="378" width="146" height="114" rx="6" fill="#ffffff" stroke="#fca5a5" />
+  <text x="131" y="400" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">1. Misconception</text>
+  <text x="131" y="422" font-size="11" text-anchor="middle" fill="#334155">Confuses 3-yr</text>
+  <text x="131" y="438" font-size="11" text-anchor="middle" fill="#334155">limitation vs.</text>
+  <text x="131" y="454" font-size="11" text-anchor="middle" fill="#334155">exclusion period</text>
+
+  <rect x="217" y="378" width="146" height="114" rx="6" fill="#ffffff" stroke="#fca5a5" />
+  <text x="290" y="400" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">2. Mechanism</text>
+  <text x="290" y="422" font-size="11" text-anchor="middle" fill="#334155">Civil Code Art. 152:</text>
+  <text x="290" y="438" font-size="11" text-anchor="middle" fill="#334155">1-yr fraud deadline</text>
+  <text x="290" y="454" font-size="11" text-anchor="middle" fill="#334155">from knowledge</text>
+
+  <rect x="376" y="378" width="146" height="114" rx="6" fill="#ffffff" stroke="#fca5a5" />
+  <text x="449" y="400" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">3. Prerequisite</text>
+  <text x="449" y="422" font-size="11" text-anchor="middle" fill="#334155">Formative Rights</text>
+  <text x="449" y="438" font-size="11" text-anchor="middle" fill="#334155">vs. Claim Rights</text>
+  <text x="449" y="454" font-size="11" text-anchor="middle" fill="#334155">(Graph Node)</text>
+
+  <rect x="535" y="378" width="146" height="114" rx="6" fill="#ffffff" stroke="#fca5a5" />
+  <text x="608" y="400" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">4. Socratic Cue</text>
+  <text x="608" y="422" font-size="11" text-anchor="middle" fill="#334155">No spoiler answer;</text>
+  <text x="608" y="438" font-size="11" text-anchor="middle" fill="#334155">asks learner to</text>
+  <text x="608" y="454" font-size="11" text-anchor="middle" fill="#334155">check right type</text>
+
+  <rect x="694" y="378" width="148" height="114" rx="6" fill="#ffffff" stroke="#fca5a5" />
+  <text x="768" y="400" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">5. Delta &amp; Subgraph</text>
+  <text x="768" y="422" font-size="11" text-anchor="middle" fill="#334155">score_delta: -5</text>
+  <text x="768" y="438" font-size="11" text-anchor="middle" fill="#334155">trapDefense hit</text>
+  <text x="768" y="454" font-size="11" text-anchor="middle" fill="#334155">highlight trap node</text>
+</svg>

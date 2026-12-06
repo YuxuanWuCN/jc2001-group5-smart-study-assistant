@@ -1,0 +1,424 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.54cm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[unicode,hidelinks,bookmarks=true,bookmarksnumbered=true]{hyperref}
+
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{soft}{HTML}{475569}
+
+\onehalfspacing
+\captionsetup{font=small,labelfont=bf,skip=6pt,justification=raggedright,singlelinecheck=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\sloppy
+\emergencystretch=3em
+
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}\raggedright}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}\raggedright}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{soft}JC2001 Software Engineering \textperiodcentered{} Group 5}
+\fancyhead[R]{\footnotesize\color{soft}StudyGraph User Manual (Cycle 4 Release)}
+\fancyfoot[C]{\footnotesize\color{soft}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{soft}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\normalsize\color{soft} University of Aberdeen \textperiodcentered{} Joint Institute with South China Normal University\par}
+\vspace{0.3cm}
+{\normalsize\bfseries\color{soft} JC2001 Introduction to Software Engineering (2026--2027) \textperiodcentered{} Group 5\par}
+\vspace{0.18cm}
+{\small\color{soft} BSc Business Management and Information Systems\par}
+\vspace{1.8cm}
+{\bfseries\fontsize{32}{38}\selectfont\color{ink} StudyGraph\par}
+\vspace{0.4cm}
+{\large\color{soft} Knowledge-Graph-Augmented Option-Level Misconception Diagnostic\\ and Adaptive Revision System\par}
+\vspace{1.6cm}
+{\Large\bfseries\color{accent} User Manual\par}
+\vspace{0.3cm}
+{\normalsize\color{soft} Installation, Runtime Operation, Personal Workspace Workflows, and Verification Reference\par}
+\vspace{2.0cm}
+
+\begin{minipage}{0.86\textwidth}
+\centering
+\normalsize\color{ink}
+Document Version: 2.0 (Cycle 4 Final Release)\\[0.25cm]
+Project Supervisor: Dr.\ Shahzad Mumtaz\\[0.25cm]
+Authored by Group 5 (11 Members) \textperiodcentered{} December 2026
+\end{minipage}
+
+\vfill
+{\footnotesize\color{soft} This manual documents only verified behaviour shipped in our Cycle~4 codebase.\\
+All deterministic diagnostic features, local SQLite course workspaces, bounded concept retrieval, and automated verification suites operate completely offline without external API credentials.\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{About This Manual}
+
+We built \textbf{StudyGraph} as a single-process, offline-capable study assistant tailored to university examinations where choosing an incorrect multiple-choice option reflects a distinct conceptual boundary error rather than simple forgetting. Whenever a learner selects a distractor inside our curated quiz bank, \code{DiagnosticService.diagnose\_answer()} resolves the underlying misconception, reasoning mechanism, and missing prerequisite concept directly from audited local records via $O(1)$ dictionary lookup, then presents a non-spoiling Socratic hint alongside the intact question stem.
+
+We designed this manual for three primary audiences:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Examiners and markers:} Reproducible commands to launch the server locally, verify offline diagnosis, test personal workspace isolation and bounded retrieval guards, and confirm all 751 automated checks pass cleanly (Section~\ref{sec:start}).
+  \item \textbf{Student learners:} Practical instructions for curated nine-subject drills, authenticated slide ingestion, interactive outlines, and bounded computer architecture concept cards (Sections~\ref{sec:tour}--\ref{sec:retrieval}).
+  \item \textbf{Content authors and future maintainers:} Authoring rules for validating portable question packs, REST route summaries, troubleshooting advice, and system limitations (Sections~\ref{sec:pack}--\ref{sec:limits}).
+\end{itemize}
+
+This manual describes strictly verified software functionality: where a feature is excluded or marked as static baseline telemetry (\code{seed\_baseline}), we disclose that boundary explicitly.
+
+\subsection{Core Capabilities in Cycle 4}
+
+\begin{table}[H]
+\centering
+\caption{Verified Cycle 4 capabilities and underlying runtime boundaries in StudyGraph.}
+\label{tab:um_caps}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Capability} & \textbf{Verified Behaviour in Delivered Archive} \\
+\midrule
+Curated question bank & 17 \code{QuizItem} records across 9 subjects (\code{law}, \code{cs}, \code{econ}, \code{se}, \code{or}, \code{mis}, \code{prob\_stat}, \code{mkt}, \code{eng}), 68 options, and 51 \code{TrapDetail} misconception objects \\
+Option-level diagnosis & Selecting an option executes \code{POST /api/diagnose}, resolving the trap title, conceptual mechanism, prerequisite rule, mastery delta (+5 correct, -5 distractor, -2 fallback), and Socratic cue in under 5 ms \\
+Socratic tutor view & Multi-turn follow-up drawer using authored templates offline or optional OpenAI-compatible/DashScope endpoints stored strictly in browser \code{sessionStorage} (\code{LLM\_TIMEOUT = 4.0 s}) \\
+Knowledge graph map & Interactive prerequisite and distractor topology view per item (\code{ECharts 5.5.1}, vendored locally) \\
+Personal SQLite workspace & Isolated storage across 7 SQLite tables (\code{profiles}, \code{sessions}, \code{courses}, \code{materials}, \code{material\_files}, \code{course\_guides}, \code{attempts}) supporting \code{PDF}, \code{PPTX}, \code{DOCX}, \code{TXT}, and \code{Markdown} files \\
+Bounded concept learning & Separate \code{/retrieval.html} application backed by a 3-topic Computer Architecture corpus (\code{tlb}, \code{cache}, \code{pipeline}; 12 nodes, 9 edges, SHA-256 prefix \code{6f77b66b}) \\
+Pack validator CLI & Command-line validator (\code{scripts/validate\_question\_pack.py}) guarding UTF-8 encoding (\code{C4-01}), 4-option structure, bijection invariants, and metadata preservation (\code{C4-02}) \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Explicit Operational Boundaries}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Single-host localhost server:} Runtime defaults bind strictly to \code{127.0.0.1:8000} and allow localhost browser origins rather than acting as a multi-tenant public cloud server.
+  \item \textbf{Honest telemetry notice:} Cross-session personal analytics are not yet aggregated across subjects; \code{\#view-report} explains this clearly without fabricated radar or streak cards, while \code{/api/reports/*} explicitly stamps reference payloads as \code{data\_source = "seed\_baseline"}.
+  \item \textbf{Runtime lookup vs.\ offline Neo4j study:} Live quiz diagnosis never queries Neo4j; our MMLU GraphRAG evaluation harness runs standalone inside \code{graphrag\_final/}.
+  \item \textbf{Cryptographic profile protection:} Local account passwords use salted PBKDF2-HMAC-SHA256 derivation (260,000 iterations), and active sessions store SHA-256 digests (\code{token\_hash}) inside SQLite.
+\end{itemize}
+
+\needspace{12\baselineskip}
+\section{System Requirements}
+\label{sec:req}
+
+\begin{table}[H]
+\centering
+\caption{Hardware and software prerequisites for running StudyGraph offline.}
+\label{tab:um_req}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{Verified Requirement} \\
+\midrule
+Operating system & Windows 10/11, macOS, or Linux (verified on Windows 11 and macOS 15) \\
+Python runtime & Python 3.12 or later recommended inside an isolated virtual environment (\code{.venv}) \\
+Python dependencies & Packages listed in \code{requirements.txt} (network needed once during initial install only) \\
+Node.js (optional) & Node 18+ for 114 browser unit checks; Node 22+ with \code{@openmaic/generation@0.3.32} in \code{integrations/openmaic/} for automated curriculum ordering \\
+Document engines (optional) & Local \code{MinerU} or \code{Docling} Python 3.12 virtual environments inside gitignored \code{.local/} (\code{docs/document-understanding.md}); plain text, \code{PDF}, \code{PPTX}, and \code{DOCX} text parsing runs out of the box \\
+Browser & Modern ES6 browser (Chrome, Edge, Firefox, Safari); \code{ECharts}, \code{KaTeX}, and \code{jsMind} bundles live locally inside \code{frontend/vendor/} \\
+Port & \code{8000} by default (configurable via \code{PORT} environment variable or \code{--port}) \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{Getting Started and Offline Verification}
+\label{sec:start}
+
+Execute every command below from the repository root directory containing \code{backend/} and \code{frontend/}.
+
+\subsection{Installation and Server Launch}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em]
+  \item Create an isolated virtual environment via \code{python -m venv .venv}, then activate it using \code{.venv\textbackslash Scripts\textbackslash activate} (Windows PowerShell) or \code{source .venv/bin/activate} (macOS/Linux).
+  \item Install Python dependencies once with \code{pip install -r requirements.txt}.
+  \item Launch the single-process ASGI server via \code{uvicorn backend.app.main:app --host 127.0.0.1 --port 8000} or use \code{python backend/run.py}.
+  \item Open \code{http://127.0.0.1:8000/} for the main study console, \code{http://127.0.0.1:8000/retrieval.html} for Bounded Concept Learning, or \code{http://127.0.0.1:8000/docs} for the OpenAPI specification covering all 47 paths and 49 HTTP operations.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\subsection{Automated Health and Regression Commands}
+
+Markers and examiners can verify the entire runtime air-gapped using the commands in Table~\ref{tab:um_cli}. Our test suite enforces zero external API keys by clearing \code{QWEN\_API\_KEY} and \code{DASHSCOPE\_API\_KEY} automatically inside \code{tests/conftest.py}.
+
+\begin{table}[H]
+\centering
+\caption{Offline verification and smoke-test commands executed from repository root.}
+\label{tab:um_cli}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Command} & \textbf{Verified Outcome} \\
+\midrule
+\code{curl http://127.0.0.1:8000/api/health} & Returns HTTP 200 JSON confirming service readiness \\
+\code{curl http://127.0.0.1:8000/api/quiz} & Returns all 17 curated questions and 51 trap descriptors \\
+\code{python -m pytest tests/ -q} & Passes all 637 Python test cases across 28 modules (0 warnings) \\
+\code{node --test tests/frontend\_*.test.cjs} & Passes all 114 front-end JavaScript assertions across 6 suites \\
+\code{node integrations/openmaic/worker.mjs --check} & Prints ready JSON for \code{@openmaic/generation@0.3.32} \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\needspace{12\baselineskip}
+\section{Main Study Console Tour}
+\label{sec:tour}
+
+Opening \code{http://127.0.0.1:8000/} displays the overview portal featuring our interactive mode-comparison sandbox, opt-in public student course cards, and entry into the main study workspace. The interface defaults to English via \code{SiteI18n} (\code{frontend/i18n.js}) while supporting instant \code{EN / ZH} language switching and Dark/Light visual themes (\code{frontend/theme-init.js}) without dropping current session state.
+
+\begin{table}[H]
+\centering
+\caption{Navigation views inside the primary single-page application (\code{frontend/index.html}).}
+\label{tab:um_views}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Workspace View} & \textbf{Function and User Action} \\
+\midrule
+\code{view-home} & Entry overview routing learners to diagnostic practice, Socratic follow-up, concept graphs, or honest telemetry status \\
+\code{view-quiz} & Nine-discipline curated bank (\code{LAW}, \code{CS}, \code{ECON}, \code{SE}, \code{OR}, \code{MIS}, \code{MATH} mapping to backend subject \code{prob\_stat}, \code{MKT}, \code{ENG}) with the persistent Trap Drawer \\
+\code{view-tutor} & Multi-turn Socratic reasoning drawer offering 4 starter chips; uses local deterministic evidence offline or session API settings when supplied \\
+\code{view-graph} & Interactive concept topology visualising core concepts (blue), prerequisites (green), and distractor traps (red) \\
+\code{view-report} & Displays our explicit \code{Learning Telemetry Not Linked} explanation panel rather than fabricated mastery radars or fake streaks \\
+\code{view-personal} & Authenticated personal SQLite course workspace available under sample profile \code{50106070} or newly registered local accounts \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\needspace{12\baselineskip}
+\subsection{Using the Five-Layer Trap Drawer}
+
+Clicking any multiple-choice option inside \code{view-quiz} dispatches \code{POST /api/diagnose} protected by a browser \code{AbortController} and monotonic request counter (\code{reqSeq}), guaranteeing rapid item switching never displays stale verdicts. Selecting a distractor expands the five-layer \textit{Trap Drawer} beside the preserved question stem and highlighted correct option (Table~\ref{tab:um_drawer}).
+
+\begin{table}[H]
+\centering
+\caption{Five diagnostic layers rendered inside the Trap Drawer without obscuring the question stem.}
+\label{tab:um_drawer}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Trap Drawer Layer} & \textbf{Pedagogical Content Displayed} \\
+\midrule
+1. Trap Warning Title & Names the specific error archetype (e.g.\ exclusion period vs.\ limitation period) \\
+2. Mechanism Analysis & Explains why the distractor felt tempting and where the domain boundary breaks \\
+3. Prerequisite Anchor & Identifies the foundational theorem, statute, or microarchitectural invariant required \\
+4. Socratic Nudge & Prompts self-correction with a non-spoiling guiding question \\
+5. Subgraph \& Tutor Link & Highlights the error node and provides direct handoff into \code{view-tutor} \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Managing API Settings Safely}
+
+Opening \textbf{API Settings} in the sidebar lets users configure OpenAI-compatible endpoints, DashScope Qwen, or Offline Sandbox Mode. API credentials live strictly in browser \code{sessionStorage}—never inside persistent \code{localStorage} or SQLite—and are scrubbed from error responses. Use \textbf{Test Connection} before triggering optional AI note generation inside personal courses.
+
+\needspace{6\baselineskip}
+\section{Personal Course Workspace Guide}
+\label{sec:workspace}
+
+Click \textbf{Sign in} to enter the sample profile (\code{Wu Yuxuan}, ID \code{50106070}) or register a new local account with a password and optional bilingual programme titles. All courses remain private by default inside \code{.local/workspace.sqlite3}.
+
+\subsection{Uploading Lecture Materials and Reviewing Source Pages}
+
+Inside a course, choose \textbf{Upload Material} to add \code{PDF}, \code{PPTX}, \code{DOCX}, \code{TXT}, or \code{Markdown} files up to 12~MB (capped at 150 pages and 180,000 characters). Raw binaries are SHA-256 deduplicated in \code{material\_files}. When \code{pypdfium2} or LibreOffice are configured, the workspace renders page thumbnails and coordinate-linked source previews alongside extracted text. Any garbled font glyph yielding \code{U+FFFD} flags the affected page and quarantines it from automatic AI exercise solving until checked visually.
+
+\subsection{Outlines, Progressive \code{2N+1} Guides, and Public Sharing}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em]
+  \item \textbf{Interactive Concept Outline:} Inspect automatically extracted concept nodes or edit custom branches inside the \code{jsMind} outline viewer; clicking any node jumps directly to its source page thumbnail.
+  \item \textbf{Progressive Study Guide:} With a tested API key saved in session settings, start guide synthesis. When \code{@openmaic/generation@0.3.32} is available under \code{integrations/openmaic/}, our OpenMAIC worker and DeepTutor topological sorter order prerequisites cleanly, and our \code{2N+1} scheduler writes verified sections progressively with single-click resume on rate limits.
+  \item \textbf{Course Practice \& Document Ask:} Answer extracted course exercises saved in \code{attempts} or ask block-grounded questions over uploaded materials via \code{POST /api/workspace/courses/\{id\}/ask}.
+  \item \textbf{Opt-In Read-Only Sharing:} Enable profile sharing explicitly under account settings so public viewers can read published course summaries without exposing private passwords, saved attempts, or mastery flags.
+\end{enumerate}
+
+\needspace{6\baselineskip}
+\section{Bounded Concept Learning (\code{/retrieval.html})}
+\label{sec:retrieval}
+
+Visit \code{http://127.0.0.1:8000/retrieval.html} to inspect our Cycle~4 bounded GraphRAG teaching prototype grounded in three Computer Architecture topics (\code{tlb}, \code{cache}, \code{pipeline}; 12 fact nodes, 9 typed edges, corpus SHA-256 prefix \code{6f77b66b}). Two distinct endpoints govern retrieval versus guided card delivery:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Graph Comparison Route (\code{POST /api/retrieval/compare} via \code{RetrievalService}):} Normalises text via NFKC, checks Computer Architecture subject scope (\code{unsupported\_subject}), and matches word-boundary topic aliases. Single-topic hits expand up to 2 hops (\code{top\_k <= 5}) and return \code{status = "matched"} with cited \code{[node\_id]} facts and \code{generation\_mode\_used = "template"} (or \code{live\_no\_key} offline). Multiple hits return \code{ambiguous\_query}, and zero-match queries return \code{no\_match} with \code{evidence = []}. Note that \code{/compare} deliberately preserves unfiltered lexical matching—demonstrating our known alias collision false positive on \textit{``Our sales pipeline needs more leads.''}.
+  \item \textbf{Guided Card Route (\code{POST /api/retrieval/learn} via \code{LearningService}):} Wraps \code{RetrievalService.retrieve()} and adds \code{outside\_learning\_scope()}, rejecting domain-homonym queries (\textit{``sales pipeline''}, \textit{``browser cache''}, \textit{``redis''}, \textit{``devops''}) explicitly with \code{status = "out\_of\_scope"} and empty evidence before serving bilingual authored learning cards (\code{status = "ready"}).
+\end{itemize}
+
+\needspace{6\baselineskip}
+\section{Authoring and Validating Question Packs}
+\label{sec:pack}
+
+Content authors prepare portable JSON packs matching \code{QuizItem} schemas and validate structure before integration by executing \code{python scripts/validate\_question\_pack.py <path/to/pack.json>} (for example, using \code{reports/final\_report/ch05\_dong\_siqin/cycle4/samples/valid\_pack.json}). The validator enforces UTF-8 decoding (\code{C4-01} fix), checks exact 4-option cardinality with 1 correct key, verifies every distractor maps cleanly to an existing \code{TrapDetail} and valid radar dimension, and preserves optional \code{socratic\_prompt} and \code{graph} blocks across JSON round-trips (\code{C4-02} fix).
+
+\needspace{12\baselineskip}
+\section{REST API Quick Reference and Troubleshooting}
+\label{sec:api}
+
+Full OpenAPI 3 schemas covering all 47 paths and 49 HTTP operations are interactive at \code{http://127.0.0.1:8000/docs}. Table~\ref{tab:um_api} groups the seven backend routers, and Table~\ref{tab:um_trouble} documents common local setup issues.
+
+\begin{table}[H]
+\centering
+\caption{FastAPI router inventory exposed on \code{127.0.0.1:8000/api/*}.}
+\label{tab:um_api}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Router} & \textbf{Ops} & \textbf{Primary Endpoints and Behaviour} \\
+\midrule
+\code{health} & 2 & \code{GET /api/health}, \code{GET /api/health/llm} (readiness \& key masking) \\
+\code{quiz} & 1 & \code{GET /api/quiz} (filter 17-item bank by discipline code or alias) \\
+\code{diagnose} & 1 & \code{POST /api/diagnose} ($O(1)$ diagnosis, +5/-5/-2 delta, offline Socratic cue) \\
+\code{reports} & 2 & \code{GET /api/reports/summary}, \code{/trend} (\code{seed\_baseline}-stamped reference structures) \\
+\code{auth} & 3 & \code{GET /api/auth/demo-users}, \code{POST /api/auth/login}, \code{/register} (PBKDF2 auth) \\
+\code{retrieval} & 5 & \code{GET /api/retrieval/corpus}, \code{/lessons}; \code{POST /compare}, \code{/learn}, \code{/practice} \\
+\code{workspace} & 35 & Courses, uploads, binary previews, outlines, \code{2N+1} guides, \code{/ask}, \code{/practice}, sharing \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Common workstation setup issues and verified fixes.}
+\label{tab:um_trouble}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symptom} & \textbf{Root Cause and Remedy} \\
+\midrule
+\code{ModuleNotFoundError: backend} & Execute commands from the repository root containing \code{backend/} and \code{frontend/} using \code{uvicorn backend.app.main:app} or \code{python backend/run.py} \\
+Port 8000 already bound & Override the listening port cleanly via \code{PORT=8001 python backend/run.py} or \code{--port 8001} \\
+Empty telemetry card in \code{\#view-report} & Expected in Cycle~4: static unlinked student streaks were removed intentionally; review saved course attempts inside \code{view-personal} \\
+OpenMAIC planning unavailable & Verify Node 22+ and run \code{node integrations/openmaic/worker.mjs --check} until JSON confirms \code{"type":"ready"} \\
+\code{pytest} temp permission error on Windows & Pass \code{--basetemp=<writable-dir>} when system user temp junctions deny teardown permissions \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\needspace{6\baselineskip}
+\section{End-to-End Walkthroughs}
+\label{sec:walkthroughs}
+
+\subsection{Worked Example 1: Option-Level Misconception Diagnosis}
+
+To observe deterministic trap attribution offline without any API key:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.18em]
+  \item Enter the Study Workspace, open \code{view-quiz}, and select \textbf{[LAW] Civil \& Contract Law}.
+  \item Choose Distractor Option \textbf{A} on item \code{law\_1} (fraud-induced contract revocation period).
+  \item The SPA dispatches \code{POST /api/diagnose} with JSON payload \code{\{"question\_id":"law\_1", "selected\_option":"A"\}}, guarded by \code{AbortController}.
+  \item \code{DiagnosticService.diagnose\_answer()} resolves \code{trap\_law\_1} in $O(1)$ time without querying Neo4j or external models, returning \code{score\_delta = -5} (correct option \textbf{B} scores \code{+5}; unknown item IDs fall back safely with HTTP 200 and \code{score\_delta = -2}).
+  \item The five-layer Trap Drawer opens beside the kept stem, diagnosing the 1-year Statutory Exclusion Period vs.\ 3-Year Limitation confusion while prompting the learner via a non-spoiling Socratic hint.
+\end{enumerate}
+
+\subsection{Worked Example 2: Bounded Concept Learning and Refusal Verification}
+
+To observe both \code{RetrievalService} and \code{LearningService} boundary guarantees:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.18em]
+  \item Visit \code{http://127.0.0.1:8000/retrieval.html} with topic Computer Architecture (\code{cs}).
+  \item Submit \textit{``Does a TLB miss always mean a page fault?''}: returns \code{status = "matched"} (on \code{/compare}) or \code{"ready"} (on \code{/learn}) with cited facts (\code{[tlb.core]}, \code{[tlb.walk]}, \code{[tlb.trap]}, \code{[tlb.restart]}).
+  \item Submit \textit{``Our sales pipeline needs more leads.''} on Guided Learning (\code{/learn}): \code{LearningService.outside\_learning\_scope()} returns explicit \code{out\_of\_scope} with empty evidence, whereas raw graph search (\code{/compare}) candidly demonstrates why naive word-boundary alias matching flags \code{"pipeline"} as a known false positive.
+  \item Submit \textit{``How does stellar nucleosynthesis work?''}: returns explicit \code{no\_match} without inventing facts.
+\end{enumerate}
+
+\subsection{Worked Example 3: Personal Course Creation, File Ingestion, and Outline Navigation}
+
+To inspect durable SQLite persistence across browser reloads:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.18em]
+  \item Open \textbf{Sign in}, select the sample profile (\code{50106070}) or register a new account, and switch to \code{view-personal}.
+  \item Create a course and upload a small \code{Markdown}, \code{TXT}, or \code{PDF} lecture file (\code{<= 12 MB}). Verify SQLite persists both metadata and SHA-256 content in \code{materials} and \code{material\_files}.
+  \item Generate or inspect the interactive \code{jsMind} outline map and click any concept node to jump directly to its source page block. Restart \code{python backend/run.py}, reload the browser, sign back in, and confirm all courses, files, and outlines restore intact.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\section{Limitations and Companion Documentation}
+\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Single-host SQLite scope:} Concurrency fits a local workstation or seminar cohort; multi-user rollout requires PostgreSQL and versioned schema migrations (\code{docs/learning-data-workflow.md}).
+  \item \textbf{Curated bank answer keys:} Quiz payloads include \code{is\_correct} attributes so offline clients fall back deterministically when the server stops; an examination-proctoring deployment would strip answer flags prior to submission.
+  \item \textbf{No classroom efficacy claim:} Automated checks verify software robustness, authentication boundaries, and bounded retrieval contracts; our MMLU evaluation measures single-turn context retrieval rather than human examination retention gains.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Companion documents inside the delivered repository.}
+\label{tab:um_docs}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Topic} & \textbf{Companion Repository Path} \\
+\midrule
+Full engineering report, Cycles 1--4 \& MMLU eval & \code{reports/final\_report/StudyGraph\_\allowbreak{}JC2001\_\allowbreak{}Group5\_Final\_Report.pdf} \\
+Document parsing, OCR \& DeepTutor ordering & \code{docs/document-understanding.md}\newline \code{docs/guide-generation.md} \\
+Runtime environment \& PostgreSQL rollout path & \code{docs/environment.md}\newline \code{docs/learning-data-workflow.md} \\
+Offline Neo4j \& MMLU evaluation pipeline & \code{graphrag\_final/systematic\_eval\_engine.py}\newline \code{graphrag\_final/final\_systematic\_report.csv} \\
+Repository quick-start overview & \code{README.md} at repository root \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\section*{Group 5 Contributors (BSc BMIS)}
+
+This Cycle~4 software archive and manual were delivered collaboratively by all 11 members of Group~5 under supervisor Dr.\ Shahzad Mumtaz: Wu Yuxuan (\code{50106070}), Lin Yongtong (\code{50106038}), Zhang Zijian (\code{50106035}), Xie Weixin (\code{50106034}), Wang Sijian (\code{50106045}), Jiang Hao (\code{50106065}), Dong Siqin (\code{50106060}), Xi Yusai (\code{50105989}), Liang Zixuan (\code{50106037}), Yang Mingjie (\code{50106061}), and Luo Wenxi (\code{50106012}).
+
+\end{document}

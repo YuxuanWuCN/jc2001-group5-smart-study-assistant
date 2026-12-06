@@ -1,63 +1,63 @@
 /* ==========================================================================
-   智学罗盘 (SmartStudy AI) - DeepSeek Eval Harness 评测控制台样式表
+   StudyGraph - Diagnostic Engineering Console Stylesheet
    JC2001 Software Engineering - Group 5 (BSc BMIS)
    Design System: DeepSeek Eval Harness / Engineering Console (Dark Default)
    ========================================================================== */
 
 :root {
-  /* 现代旗舰级无衬线中英文排版（优先现代高质量中文字体，彻底根治 Windows 下回退宋体/黑体锯齿的问题） */
+  /* Cross-platform sans-serif typography stack with crisp CJK fallback */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", "Source Han Sans SC", "Noto Sans SC", system-ui, sans-serif;
   
-  /* 现代等宽字体系统（纯英文代码/数值/题号专用，含安全中文字体兜底） */
+  /* Monospace font stack for identifiers, numeric metrics, and code labels */
   --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, "Microsoft YaHei UI", monospace;
 
   /* ========================================================================
-     色彩系统：DeepSeek Eval Harness 评测控制台（深色主题为默认）
+     Color Tokens: Engineering Diagnostic Console (Dark Theme Default)
      ======================================================================== */
-  --bg-main: #0d1117;           /* 控制台底板深色背景 */
-  --bg-surface: #161b22;        /* 主卡片 / 侧边栏 / 容器面板表面色 */
-  --bg-surface-hover: #1f242c;  /* 行悬停 / 交互高亮浅表面色 */
-  --bg-surface-subtle: #0d1117; /* 嵌套代码框 / 输入框底色 */
-  --bg-elevated: #21262d;       /* 浮层 / 弹窗 / 下拉框表面色 */
-  --bg-sidebar: #161b22;        /* 左侧固定侧边栏底色 */
+  --bg-main: #0d1117;           /* Dark console canvas background */
+  --bg-surface: #161b22;        /* Card, sidebar, and container surface background */
+  --bg-surface-hover: #1f242c;  /* Row hover and interactive highlight surface */
+  --bg-surface-subtle: #0d1117; /* Nested code blocks and input field background */
+  --bg-elevated: #21262d;       /* Elevated modal, popover, and dropdown surface */
+  --bg-sidebar: #161b22;        /* Fixed left sidebar background */
 
-  /* 结构边框：硬朗、低饱和、工程化精细线框 */
-  --border-subtle: #30363d;     /* 常规构件边框 */
-  --border-strong: #484f58;     /* 悬停 / 激活聚焦边框 */
-  --border-muted: #21262d;      /* 细微内部分割线 */
+  /* Structural hairlines: crisp, low-saturation engineering borders */
+  --border-subtle: #30363d;     /* Standard component border */
+  --border-strong: #484f58;     /* Hover and active focus border */
+  --border-muted: #21262d;      /* Subtle inner divider */
 
-  /* 文本对比度阶梯 */
-  --text-title: #f0f6fc;        /* 高对比主标题、主数值、代码高亮 */
-  --text-body: #c9d1d9;         /* 题干、正文内容、说明文本 */
-  --text-muted: #8b949e;        /* 次级说明、指标名称、小标签 */
-  --text-light: #6e7681;        /* 快捷键标记、微小辅助时间戳 */
+  /* Text contrast scale */
+  --text-title: #f0f6fc;        /* High-contrast headings, figures, and highlights */
+  --text-body: #c9d1d9;         /* Question stems, body text, and explanations */
+  --text-muted: #8b949e;        /* Secondary labels, metric names, and small tags */
+  --text-light: #6e7681;        /* Keyboard shortcuts and subtle metadata */
 
-  /* DeepSeek 极速科技蓝 (Primary Blue Tokens) */
+  /* Primary Accent Blue Tokens */
   --primary-50: rgba(79, 142, 247, 0.12);
   --primary-100: rgba(79, 142, 247, 0.22);
-  --primary-500: #4f8ef7;       /* DeepSeek 主强调色 */
-  --primary-600: #3b82f6;       /* 交互聚焦色 */
-  --primary-700: #2563eb;       /* 按压激活色 */
+  --primary-500: #4f8ef7;       /* Primary accent color */
+  --primary-600: #3b82f6;       /* Interactive focus ring color */
+  --primary-700: #2563eb;       /* Active pressed state color */
 
-  /* 评测状态强调色 (Benchmarking Status Tokens) */
+  /* Diagnostic Status Tokens */
   --emerald-50: rgba(63, 185, 80, 0.12);
-  --emerald-500: #3fb950;       /* 评测通过 / 正确选项 / 增长状态 */
+  --emerald-500: #3fb950;       /* Correct answer and verified state */
   --emerald-600: #2ea043;
   --rose-50: rgba(248, 81, 73, 0.12);
-  --rose-500: #f85149;          /* 陷阱命中 / 评测失败 / 扣减状态 */
+  --rose-500: #f85149;          /* Trap hit and error alert state */
   --rose-600: #da3633;
   --amber-50: rgba(210, 153, 34, 0.12);
-  --amber-500: #d29922;         /* 警告 / 前置依赖 / 难点标记 */
+  --amber-500: #d29922;         /* Warning, prerequisite hint, and difficulty tag */
   --amber-600: #bb8009;
 
-  /* 克制的工程化圆角（去除夸张大圆角，采用 3px-8px 硬朗工业感） */
+  /* Restrained engineering border radii (3px-8px) */
   --radius-xs: 3px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-full: 9999px;
 
-  /* 克制的阴影（去除学生端重度渐变弥散光晕） */
+  /* Subdued elevation shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 3px 8px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.7);
@@ -67,7 +67,7 @@
 }
 
 /* ========================================================================
-   明亮主题 (Clean Technical Light Mode)
+   Clean Technical Light Mode
    ======================================================================== */
 [data-theme="light"] {
   --bg-main: #f6f8fa;
@@ -108,7 +108,7 @@
 }
 
 /* ==========================================================================
-   全局重置与基础布局
+   Global Reset and Base Layout
    ========================================================================== */
 
 * {
@@ -127,7 +127,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 全屏布局外壳 (Shell) */
+/* Full-screen Application Shell */
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -135,7 +135,7 @@ body {
 }
 
 /* ==========================================================================
-   左侧固定深色侧边栏 (DeepSeek Eval Harness Sidebar)
+   Fixed Left Navigation Sidebar
    ========================================================================== */
 
 .sidebar {
@@ -153,7 +153,7 @@ body {
   overflow-y: auto;
 }
 
-/* 顶部品牌与控制台徽章 */
+/* Brand Header and Status Badge */
 .sidebar-header {
   padding: 16px 16px 14px 16px;
   border-bottom: 1px solid var(--border-subtle);
@@ -225,7 +225,7 @@ body {
   box-shadow: 0 0 6px var(--emerald-500);
 }
 
-/* 侧边栏垂直 Tab 导航列表 */
+/* Vertical Sidebar Navigation Tabs */
 .nav-tabs {
   display: flex;
   flex-direction: column;
@@ -297,7 +297,7 @@ body {
   border-color: rgba(79, 142, 247, 0.4);
 }
 
-/* 侧边栏系统遥测小面板 */
+/* Sidebar System Status Strip */
 .sidebar-telemetry {
   margin: 0 10px 10px 10px;
   padding: 10px;
@@ -332,7 +332,7 @@ body {
 .text-blue { color: var(--primary-500) !important; }
 .text-red { color: var(--rose-500) !important; }
 
-/* 侧边栏底部操作区 */
+/* Sidebar Footer Actions */
 .sidebar-footer {
   padding: 10px;
   border-top: 1px solid var(--border-subtle);
@@ -452,7 +452,7 @@ body {
 }
 
 /* ==========================================================================
-   右侧主应用容器 (Main Content Container)
+   Main Application Workspace Container
    ========================================================================== */
 
 .app-container, .main-content {
@@ -464,18 +464,18 @@ body {
   min-height: 100vh;
 }
 
-/* 视图显示隐藏控制 */
+/* View Visibility Controls */
 .view-section {
   display: none;
 }
 
 .view-section.active {
   display: block;
-  animation: none; /* 去除浮动淡入弹跳，保持硬朗工程直达 */
+  animation: none; /* Instant view switch without bouncy animation */
 }
 
 /* ==========================================================================
-   视图 1：智能刷题排雷主视窗 (Student Core Quiz View)
+   View 1: Trap Diagnostic Quiz Workspace
    ========================================================================== */
 
 .quiz-layout {
@@ -586,7 +586,7 @@ body {
   line-height: 1.6;
 }
 
-/* 选项列表 */
+/* Answer Options Grid */
 .options-grid {
   display: flex;
   flex-direction: column;
@@ -611,7 +611,7 @@ body {
 .quiz-option-card:hover:not(.disabled) {
   border-color: var(--primary-500);
   background-color: var(--bg-surface-hover);
-  transform: none; /* 去除轻浮晃动 */
+  transform: none; /* Suppress hover jitter */
   box-shadow: none;
 }
 
@@ -642,7 +642,7 @@ body {
   line-height: 1.45;
 }
 
-/* 答题状态高亮 */
+/* Option Selection Highlighting */
 .quiz-option-card.correct {
   background-color: var(--emerald-50);
   border-color: var(--emerald-500);
@@ -665,7 +665,7 @@ body {
   border-color: var(--rose-500);
 }
 
-/* 避坑诊断与深度剖析卡片 (Benchmark Defect Frame) */
+/* Trap Diagnosis & Deep Explanation Drawer */
 .diagnostic-drawer {
   display: none;
   background-color: var(--bg-surface-subtle);
@@ -725,7 +725,7 @@ body {
   color: var(--text-muted);
 }
 
-/* 题卡底部操作栏 */
+/* Question Footer Action Bar */
 .quiz-actions-bar {
   display: flex;
   justify-content: space-between;
@@ -799,7 +799,7 @@ body {
   100% { left: 130%; }
 }
 
-/* 右侧陪伴与辅助侧栏 */
+/* Right Tutor Companion Sidebar */
 .quiz-sidebar {
   display: flex;
   flex-direction: column;
@@ -839,7 +839,7 @@ body {
   margin-top: 6px;
 }
 
-/* 助教卡片微结构 */
+/* Tutor Companion Card Details */
 .tutor-companion-card {
   display: flex;
   flex-direction: column;
@@ -901,7 +901,7 @@ body {
 }
 
 /* ==========================================================================
-   视图 2：苏格拉底学霸助教沉浸对话 (Socratic AI Chat View)
+   View 2: Socratic AI Tutor Chat Workspace
    ========================================================================== */
 
 .socratic-chat-view {
@@ -1093,7 +1093,7 @@ body {
 }
 
 /* ==========================================================================
-   视图 3：考点图谱与拓扑全景 (Knowledge Graph Map View)
+   View 3: Knowledge Graph Topology View
    ========================================================================== */
 
 .graph-view-card {
@@ -1183,10 +1183,10 @@ body {
 }
 
 /* ==========================================================================
-   视图 4：学情诊断与大屏画像 (Analytics & Report View)
+   View 4: Learning Status & Diagnostics View
    ========================================================================== */
 
-/* 核心统计卡片网格 (4-column on desktop / 2-column on tablet) */
+/* Metric Card Grid (4-column desktop / 2-column tablet) */
 .analytics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1280,7 +1280,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
   min-height: 380px;
 }
 
-/* 高密度数据表格容器 (High-Density Defect Log Table) */
+/* High-Density Diagnostic Table Container */
 .eval-table-wrap {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1307,7 +1307,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
   flex-direction: column;
 }
 
-/* 覆盖 app.js 动态内联注入样式，实现严整条纹行 */
+/* Striped table rows overriding inline cell spacing */
 #weak-points-list > div {
   margin-bottom: 0 !important;
   border-radius: 0 !important;
@@ -1343,7 +1343,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
 }
 
 /* ==========================================================================
-   API Key 配置模态窗 (API Configuration Modal)
+   API & Knowledge Graph Configuration Modal
    ========================================================================== */
 
 .modal-overlay {
@@ -1516,7 +1516,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
 }
 
 /* ==========================================================================
-   响应式折叠逻辑 (< 768px Mobile & Compact Tablet)
+   Responsive Breakpoints (< 768px Mobile & Compact Tablet)
    ========================================================================== */
 
 @media (max-width: 768px) {
@@ -1566,7 +1566,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
   }
 
   .sidebar-footer {
-    display: none; /* 移动端精简底部，收拢于折叠抽屉或浮动菜单 */
+    display: none; /* Compact footer drawer layout on small screens */
   }
 
   .app-container, .main-content {
@@ -1576,7 +1576,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
 }
 
 /* ==========================================================================
-   用户登录与学生档案切换模态窗 (Auth & Student Profile Modal)
+   Authentication & Student Profile Modal
    ========================================================================== */
 
 .user-switch-badge {
@@ -1728,7 +1728,7 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
 }
 
 /* ==========================================================================
-   迎新与产品介绍门户样式 (Landing & Auth Portal Styles)
+   Landing & Overview Portal Styles
    ========================================================================== */
 .portal-landing {
   max-width: 1200px;
@@ -1759,6 +1759,66 @@ body.theme-dark .report-filter-btn.active { background: rgba(30, 58, 138, 0.35);
   align-items: center;
   gap: 14px;
 }
+
+.portal-sign-in { display: inline-flex; align-items: center; gap: 6px; height: 36px; white-space: nowrap; }
+.portal-sign-in[hidden], .portal-account[hidden] { display: none; }
+.portal-account { position: relative; }
+.portal-account-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-title);
+  cursor: pointer;
+  list-style: none;
+}
+.portal-account-toggle::-webkit-details-marker { display: none; }
+.portal-account-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: #fff;
+  font-size: .77rem;
+  font-weight: 700;
+}
+.portal-account-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .84rem; font-weight: 600; }
+.portal-account-chevron { width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.portal-account[open] .portal-account-chevron { margin-top: 3px; transform: rotate(225deg); }
+.portal-account-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  min-width: 166px;
+  padding: 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+}
+.portal-account-panel :is(a, button) {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-title);
+  cursor: pointer;
+  font: inherit;
+  font-size: .86rem;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.portal-account-panel :is(a, button):hover { background: var(--primary-50); }
+.portal-account :is(summary, a, button):focus-visible { outline: 2px solid var(--primary-500); outline-offset: 2px; }
 
 .portal-hero {
   text-align: center;
@@ -2092,7 +2152,7 @@ body { background: var(--bg-main); }
 }
 
 /* =====================================================================
-   全景旗舰手机官网级动态极光氛围光场 (Global Flagship Aurora Ambient Mesh)
+   Global Ambient Aurora Backdrop
    ===================================================================== */
 .aurora-bg {
   position: fixed;
@@ -2254,7 +2314,7 @@ body { background: var(--bg-main); }
   color: var(--text-body);
 }
 
-/* 核心学术遥测指标栏 (Telemetry Strip) */
+/* Telemetry Summary Strip */
 .portal-telemetry-strip {
   display: flex;
   flex-wrap: wrap;
@@ -2296,7 +2356,7 @@ body { background: var(--bg-main); }
 .pulse-green { background: #10b981; color: #10b981; }
 .pulse-purple { background: #a855f7; color: #a855f7; }
 
-/* 鼠标聚光灯高光卡片 (Spotlight Card) */
+/* Cursor-Following Spotlight Card */
 .spotlight-card {
   position: relative;
   background: var(--bg-surface);
@@ -2325,7 +2385,7 @@ body { background: var(--bg-main); }
 }
 
 /* =====================================================================
-   核心交互式演播沙盒 (Interactive Comparison Sandbox)
+   Interactive Feedback Comparison Sandbox
    ===================================================================== */
 .portal-sandbox-section {
   margin-top: 48px;
@@ -2372,7 +2432,7 @@ body { background: var(--bg-main); }
   border: 1px solid var(--border-subtle);
 }
 
-/* 旗舰卡片环形光束动画 (Magic UI Border Beam) */
+/* Animated Border Beam Highlight */
 @property --beam-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -2543,7 +2603,7 @@ body { background: var(--bg-main); }
 }
 
 /* =====================================================================
-   DeepSeek-R1 风格思维链推演折叠面板 (Reasoning Accordion)
+   Stepwise Reasoning Accordion
    ===================================================================== */
 .reasoning-accordion {
   margin: 12px 0 16px;
@@ -2629,7 +2689,7 @@ body { background: var(--bg-main); }
 }
 
 /* =====================================================================
-   全局 HUD 快捷指令控制台 (Command Palette Cmd+K / Ctrl+K)
+   Global Command Palette (Cmd+K / Ctrl+K)
    ===================================================================== */
 .cmd-palette-overlay {
   position: fixed;
@@ -2755,7 +2815,7 @@ body { background: var(--bg-main); }
   font-size: 0.7rem;
 }
 
-/* 快捷指令唤起胶囊按钮 */
+/* Command Palette Trigger Pill */
 .cmd-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -2779,7 +2839,7 @@ body { background: var(--bg-main); }
 }
 
 /* =====================================================================
-   五维战力勋章 (Radar Defense Tier Badge)
+   Five-Dimension Competency Defense Badge
    ===================================================================== */
 .radar-defense-badge-card {
   display: flex;
@@ -2819,7 +2879,7 @@ body { background: var(--bg-main); }
   margin-top: 2px;
 }
 
-/* 现有卡片与响应式优化 */
+/* Card Polish and Responsive Refinements */
 .portal-auth-card { max-width: none; padding: 28px; border: 0; box-shadow: var(--shadow-md); }
 .portal-auth-card::before { height: 4px; background: #8ba3ff; }
 .auth-card-header > div:first-child { font-size: 1.3rem !important; }
@@ -2848,15 +2908,14 @@ body { background: var(--bg-main); }
 
 @media (max-width: 760px) {
   .portal-landing { padding: 18px 18px 46px; }
-  .portal-navbar { align-items: flex-start; gap: 16px; margin-bottom: 42px; }
+  .portal-navbar { align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 42px; }
   .portal-brand-text > div:last-child { display: none; }
-  .portal-nav-actions .lang-toggle-btn { display: none !important; }
-  .portal-nav-actions { gap: 6px !important; }
+
+  .portal-nav-actions { flex-wrap: wrap; gap: 6px !important; }
+  .portal-account-name { max-width: 72px; }
   .portal-fast-enter-btn { padding: 8px 12px !important; }
   .portal-hero-title { font-size: 2.3rem; }
   .sandbox-body-grid { grid-template-columns: 1fr; }
-  .portal-login-input-row { flex-direction: column; }
-  .portal-login-input-row button { width: 100%; }
   .demo-accounts-grid, .portal-features-grid { grid-template-columns: 1fr 1fr; }
   .portal-feature-card { padding: 18px; }
   .app-container, .main-content { margin-left: 0; padding: 20px 16px; }
@@ -2870,7 +2929,7 @@ body { background: var(--bg-main); }
 
 
 
-/* 工作台首页：先给用户方向，再进入具体学习工具 */
+/* Workspace Home: objective-first tool launcher */
 .workspace-home-view {
   max-width: 1120px;
   margin: 0 auto;
@@ -2890,3 +2949,360 @@ body { background: var(--bg-main); }
 .workspace-home-note { display: flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--text-muted); font-size: 0.82rem; }
 @media (max-width: 700px) { .workspace-home-view { padding: 26px 0; } .workspace-home-grid { grid-template-columns: 1fr; } .workspace-entry-card { min-height: 160px; } }
 @media (prefers-reduced-motion: reduce) { .workspace-entry-card { transition: none; } }
+
+/* ==========================================================================
+   Sign-in transition overlay, global toast, per-account learning status
+   ========================================================================== */
+
+/* Full-screen overlay shown between a successful sign-in and the workspace. */
+.workspace-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 7, 12, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+[data-theme="light"] .workspace-transition { background: rgba(240, 243, 247, 0.82); }
+.workspace-transition[hidden] { display: none; }
+.workspace-transition.is-active { opacity: 1; visibility: visible; }
+.workspace-transition-card {
+  width: min(420px, 92vw);
+  padding: 30px 28px 26px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+  transform: translateY(10px) scale(0.985);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.workspace-transition.is-active .workspace-transition-card { transform: none; }
+.workspace-transition-spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 18px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--primary-500);
+  border-radius: 50%;
+  animation: sgTransitionSpin 0.8s linear infinite;
+}
+@keyframes sgTransitionSpin { to { transform: rotate(360deg); } }
+.workspace-transition-title {
+  margin: 0 0 8px;
+  color: var(--text-title);
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.workspace-transition-subline {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.workspace-transition-progress {
+  height: 3px;
+  overflow: hidden;
+  background: var(--border-subtle);
+  border-radius: 999px;
+}
+.workspace-transition-progress-bar {
+  display: block;
+  width: 8%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-500), var(--emerald-500, #10b981));
+  border-radius: 999px;
+  animation: sgTransitionProgress 620ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes sgTransitionProgress { to { width: 100%; } }
+@keyframes sgShellEnter {
+  from { opacity: 0.72; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+#app-shell.is-entering {
+  animation: sgShellEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Global bottom-centred toast (success / status confirmations). */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 1300;
+  max-width: min(460px, 92vw);
+  padding: 11px 18px;
+  color: var(--text-title);
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg, 0 16px 40px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+}
+.app-toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.app-toast.app-toast-success { border-color: var(--emerald-500, #10b981); }
+.app-toast.app-toast-success::before { content: "✓ "; color: var(--emerald-500, #10b981); }
+
+/* --------------------------------------------------------------------------
+   View 4: signed-in account learning status dashboard
+   -------------------------------------------------------------------------- */
+.report-view { max-width: 1120px; margin: 0 auto; padding: 8px 0 32px; }
+.report-view [hidden] { display: none !important; }
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.report-account { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.report-account-avatar {
+  display: grid;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0284c7 100%);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+.report-account-meta { min-width: 0; }
+.report-account-name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-title);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.report-account-id {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+}
+.report-scope-note { margin: 5px 0 0; color: var(--text-muted); font-size: 0.76rem; line-height: 1.45; }
+.report-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.report-range-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+.report-range-btn {
+  padding: 6px 12px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.report-range-btn:hover { color: var(--text-title); background: var(--bg-surface-hover); }
+.report-range-btn.is-active { color: #ffffff; background: var(--primary-500); }
+.report-range-btn:focus-visible,
+.report-refresh-btn:focus-visible,
+.report-select:focus-visible,
+.report-panel:focus-visible { outline: 2px solid var(--primary-500); outline-offset: 2px; }
+.report-sr-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.report-select {
+  height: 34px;
+  padding: 0 10px;
+  color: var(--text-body);
+  font: inherit;
+  font-size: 0.8rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.report-refresh-btn { height: 34px; padding: 0 14px; font-size: 0.8rem; }
+.report-loading,
+.report-error,
+.report-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 34px 24px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 14px;
+}
+.report-loading { flex-direction: row; justify-content: center; }
+.report-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-subtle);
+  border-top-color: var(--primary-500);
+  border-radius: 50%;
+  animation: sgTransitionSpin 0.8s linear infinite;
+}
+.report-error { border-style: solid; border-color: var(--rose-500, #f43f5e); }
+.report-error-text { margin: 0; color: var(--text-body); }
+.report-empty-icon { font-size: 1.6rem; line-height: 1; }
+.report-empty-title { margin: 0; color: var(--text-title); font-size: 1rem; font-weight: 700; }
+.report-empty-text { max-width: 460px; margin: 0; line-height: 1.6; }
+.report-empty-cta { margin-top: 6px; }
+.report-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.report-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.report-kpi-label { color: var(--text-muted); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
+.report-kpi-value {
+  color: var(--text-title);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.report-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 14px; align-items: start; }
+.report-panel-wide { grid-column: 1 / -1; }
+.report-panel {
+  min-width: 0;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.report-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.report-panel-title { margin: 0; color: var(--text-title); font-size: 0.88rem; font-weight: 700; }
+.report-panel-hint { color: var(--text-muted); font-size: 0.72rem; }
+.report-trend-legend { display: inline-flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 0.72rem; }
+.report-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.report-legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.report-legend-swatch.is-correct { background: var(--primary-500); opacity: 0.82; }
+.report-legend-swatch.is-total { background: rgba(59, 130, 246, 0.28); border: 1px solid rgba(59, 130, 246, 0.45); }
+.report-trend-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.report-trend-chart text { fill: var(--text-muted); font-family: var(--font-sans, inherit); font-size: 10px; }
+.report-trend-grid { stroke: var(--border-subtle); stroke-width: 1; stroke-dasharray: 3 5; }
+.report-trend-bar { fill: var(--primary-500); opacity: 0.82; }
+.report-trend-bar:hover { opacity: 1; }
+.report-trend-empty { fill: var(--text-muted); font-size: 11px; }
+.report-subject-breakdown { display: flex; flex-direction: column; gap: 13px; }
+.report-breakdown-row { display: flex; flex-direction: column; gap: 6px; }
+.report-breakdown-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.report-breakdown-subject { overflow: hidden; color: var(--text-body); font-size: 0.82rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.report-breakdown-meta { flex: none; color: var(--text-muted); font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+.report-breakdown-track { height: 6px; overflow: hidden; background: var(--bg-surface-hover); border-radius: 999px; }
+.report-breakdown-fill { height: 100%; background: var(--emerald-500, #10b981); border-radius: 999px; transition: width 220ms ease; }
+.report-breakdown-fill.is-low { background: var(--amber-500, #f59e0b); }
+.report-breakdown-focus {
+  padding: 1px 7px;
+  color: var(--amber-500, #f59e0b);
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.12);
+  border-radius: 999px;
+}
+.report-recent-list { display: flex; flex-direction: column; }
+.report-recent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.report-recent-row:first-child { border-top: 0; }
+.report-recent-main { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.report-recent-title { overflow: hidden; color: var(--text-body); font-size: 0.83rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.report-recent-time { color: var(--text-muted); font-size: 0.72rem; }
+.report-chip {
+  flex: none;
+  padding: 3px 9px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+.report-chip.is-correct { color: var(--emerald-500, #10b981); background: rgba(16, 185, 129, 0.12); }
+.report-chip.is-wrong { color: var(--rose-500, #f43f5e); background: rgba(244, 63, 94, 0.12); }
+.report-subjects-empty,
+.report-recent-empty { margin: 0; padding: 10px 0; color: var(--text-muted); font-size: 0.8rem; }
+.report-provenance {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+@media (max-width: 1100px) {
+  .report-panels { grid-template-columns: 1fr; }
+  .report-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .report-view { padding: 4px 0 24px; }
+  .report-header { flex-direction: column; align-items: stretch; }
+  .report-toolbar { flex-wrap: wrap; }
+  .report-range-group { width: 100%; justify-content: space-between; }
+  .report-range-btn { flex: 1; padding: 7px 8px; text-align: center; }
+  .report-select { flex: 1; min-width: 0; }
+  .report-kpi-value { font-size: 1.45rem; }
+  .report-panel { padding: 14px; }
+  .app-toast { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-transition,
+  .workspace-transition-card,
+  .app-toast,
+  .report-breakdown-fill,
+  .report-range-btn { transition: none; }
+  .workspace-transition-spinner,
+  .workspace-transition-progress-bar,
+  .report-spinner,
+  #app-shell.is-entering { animation: none; }
+  .workspace-transition-progress-bar { width: 100%; }
+}

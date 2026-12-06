@@ -31,6 +31,8 @@ The Cycle 4 assignment was originally published as a single table in `reports/cy
 
 `master` is the default branch and the single source of truth. `submit-in-this-branch` has been synced with `master`. Submit work through a pull request into `master`; do not commit directly to `submit-in-this-branch`.
 
-## 4. Merged Cycle 4 work
+## 4. Merged & In-Review Cycle 4 work
 
-Pull requests #24, #25, #26 and #27 were merged into `master` on 6 November 2026. Their contents are now visible in the corresponding personal folders.
+- Pull requests #24, #25, #26 and #27 were merged into `master` on 6 November 2026. Their contents are visible in the corresponding personal folders.
+- Pull requests #28 (Weixin Xie, Nov 15 traceability/review) and #29 (Mingjie Yang, 30 integration/failure tests) are reviewed and ready for merge on GitHub (`reports/final_report/ch07_wu_yuxuan/cycle4/pr_review_log.md`).
+- Remaining Cycle 4 technical slices and evidence packs (Hao Jiang, Yuxuan Wu, Yusai Xi, Sijian Wang, Zixuan Liang, Yongtong Lin, Wenxi Luo) were assembled and verified offline on 23 November 2026 (`244 passed, 0 failed`); all packs remain `NEEDS REVIEW` until each owner completes their English oral understanding checkpoint before 30 November.
