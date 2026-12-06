@@ -81,8 +81,9 @@ All deterministic diagnostic features, local SQLite course workspaces, bounded c
 
 \pagenumbering{roman}
 \setcounter{page}{1}
+\setcounter{tocdepth}{1}
 \tableofcontents
-\clearpage
+\vspace{0.5cm}
 \listoftables
 \clearpage
 
@@ -96,7 +97,7 @@ We built \textbf{StudyGraph} as a single-process, offline-capable study assistan
 We designed this manual for three primary audiences:
 
 \begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
-  \item \textbf{Examiners and markers:} Reproducible commands to launch the server locally, verify offline diagnosis, test personal workspace isolation and bounded retrieval guards, and confirm all 751 automated checks pass cleanly (Section~\ref{sec:start}).
+  \item \textbf{Examiners and markers:} Reproducible commands to launch the server locally, verify offline diagnosis, test personal workspace isolation, per-account Learning Status tracking, and bounded retrieval guards, and confirm all 777 automated checks pass cleanly (Section~\ref{sec:start}).
   \item \textbf{Student learners:} Practical instructions for curated nine-subject drills, authenticated slide ingestion, interactive outlines, and bounded computer architecture concept cards (Sections~\ref{sec:tour}--\ref{sec:retrieval}).
   \item \textbf{Content authors and future maintainers:} Authoring rules for validating portable question packs, REST route summaries, troubleshooting advice, and system limitations (Sections~\ref{sec:pack}--\ref{sec:limits}).
 \end{itemize}
@@ -120,7 +121,7 @@ Curated question bank & 17 \code{QuizItem} records across 9 subjects (\code{law}
 Option-level diagnosis & Selecting an option executes \code{POST /api/diagnose}, resolving the trap title, conceptual mechanism, prerequisite rule, mastery delta (+5 correct, -5 distractor, -2 fallback), and Socratic cue in under 5 ms \\
 Socratic tutor view & Multi-turn follow-up drawer using authored templates offline or optional OpenAI-compatible/DashScope endpoints stored strictly in browser \code{sessionStorage} (\code{LLM\_TIMEOUT = 4.0 s}) \\
 Knowledge graph map & Interactive prerequisite and distractor topology view per item (\code{ECharts 5.5.1}, vendored locally) \\
-Personal SQLite workspace & Isolated storage across 7 SQLite tables (\code{profiles}, \code{sessions}, \code{courses}, \code{materials}, \code{material\_files}, \code{course\_guides}, \code{attempts}) supporting \code{PDF}, \code{PPTX}, \code{DOCX}, \code{TXT}, and \code{Markdown} files \\
+Personal SQLite workspace & Isolated storage across 8 SQLite tables (\code{profiles}, \code{sessions}, \code{courses}, \code{materials}, \code{material\_files}, \code{course\_guides}, \code{attempts}, \code{learning\_attempts}) supporting \code{PDF}, \code{PPTX}, \code{DOCX}, \code{TXT}, and \code{Markdown} files \\
 Bounded concept learning & Separate \code{/retrieval.html} application backed by a 3-topic Computer Architecture corpus (\code{tlb}, \code{cache}, \code{pipeline}; 12 nodes, 9 edges, SHA-256 prefix \code{6f77b66b}) \\
 Pack validator CLI & Command-line validator (\code{scripts/validate\_question\_pack.py}) guarding UTF-8 encoding (\code{C4-01}), 4-option structure, bijection invariants, and metadata preservation (\code{C4-02}) \\
 \bottomrule
@@ -132,7 +133,7 @@ Pack validator CLI & Command-line validator (\code{scripts/validate\_question\_p
 
 \begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
   \item \textbf{Single-host localhost server:} Runtime defaults bind strictly to \code{127.0.0.1:8000} and allow localhost browser origins rather than acting as a multi-tenant public cloud server.
-  \item \textbf{Honest telemetry notice:} Cross-session personal analytics are not yet aggregated across subjects; \code{\#view-report} explains this clearly without fabricated radar or streak cards, while \code{/api/reports/*} explicitly stamps reference payloads as \code{data\_source = "seed\_baseline"}.
+  \item \textbf{Per-account Learning Status \& dual-mode telemetry:} Practice submissions inside \code{view-quiz} and \code{view-personal} persist per signed-in account to SQLite (\code{learning\_attempts} via \code{POST /api/reports/attempts}), powering live metrics in \code{\#view-report} (\code{data\_source = "account\_records"} or \code{"no\_records"}) while unparameterised \code{/api/reports/*} calls preserve explicit \code{seed\_baseline} fixture structures.
   \item \textbf{Runtime lookup vs.\ offline Neo4j study:} Live quiz diagnosis never queries Neo4j; our MMLU GraphRAG evaluation harness runs standalone inside \code{graphrag\_final/}.
   \item \textbf{Cryptographic profile protection:} Local account passwords use salted PBKDF2-HMAC-SHA256 derivation (260,000 iterations), and active sessions store SHA-256 digests (\code{token\_hash}) inside SQLite.
 \end{itemize}
@@ -155,7 +156,7 @@ Pack validator CLI & Command-line validator (\code{scripts/validate\_question\_p
 Operating system & Windows 10/11, macOS, or Linux (verified on Windows 11 and macOS 15) \\
 Python runtime & Python 3.12 or later recommended inside an isolated virtual environment (\code{.venv}) \\
 Python dependencies & Packages listed in \code{requirements.txt} (network needed once during initial install only) \\
-Node.js (optional) & Node 18+ for 114 browser unit checks; Node 22+ with \code{@openmaic/generation@0.3.32} in \code{integrations/openmaic/} for automated curriculum ordering \\
+Node.js (optional) & Node 18+ for 117 browser unit checks; Node 22+ with \code{@openmaic/generation@0.3.32} in \code{integrations/openmaic/} for automated curriculum ordering \\
 Document engines (optional) & Local \code{MinerU} or \code{Docling} Python 3.12 virtual environments inside gitignored \code{.local/} (\code{docs/document-understanding.md}); plain text, \code{PDF}, \code{PPTX}, and \code{DOCX} text parsing runs out of the box \\
 Browser & Modern ES6 browser (Chrome, Edge, Firefox, Safari); \code{ECharts}, \code{KaTeX}, and \code{jsMind} bundles live locally inside \code{frontend/vendor/} \\
 Port & \code{8000} by default (configurable via \code{PORT} environment variable or \code{--port}) \\
@@ -176,7 +177,7 @@ Execute every command below from the repository root directory containing \code{
   \item Create an isolated virtual environment via \code{python -m venv .venv}, then activate it using \code{.venv\textbackslash Scripts\textbackslash activate} (Windows PowerShell) or \code{source .venv/bin/activate} (macOS/Linux).
   \item Install Python dependencies once with \code{pip install -r requirements.txt}.
   \item Launch the single-process ASGI server via \code{uvicorn backend.app.main:app --host 127.0.0.1 --port 8000} or use \code{python backend/run.py}.
-  \item Open \code{http://127.0.0.1:8000/} for the main study console, \code{http://127.0.0.1:8000/retrieval.html} for Bounded Concept Learning, or \code{http://127.0.0.1:8000/docs} for the OpenAPI specification covering all 47 paths and 49 HTTP operations.
+  \item Open \code{http://127.0.0.1:8000/} for the main study console, \code{http://127.0.0.1:8000/retrieval.html} for Bounded Concept Learning, or \code{http://127.0.0.1:8000/docs} for the OpenAPI specification covering all 48 paths and 50 HTTP operations.
 \end{enumerate}
 
 \needspace{12\baselineskip}
@@ -197,8 +198,8 @@ Markers and examiners can verify the entire runtime air-gapped using the command
 \midrule
 \code{curl http://127.0.0.1:8000/api/health} & Returns HTTP 200 JSON confirming service readiness \\
 \code{curl http://127.0.0.1:8000/api/quiz} & Returns all 17 curated questions and 51 trap descriptors \\
-\code{python -m pytest tests/ -q} & Passes all 637 Python test cases across 28 modules (0 warnings) \\
-\code{node --test tests/frontend\_*.test.cjs} & Passes all 114 front-end JavaScript assertions across 6 suites \\
+\code{python -m pytest tests/ -q} & Passes all 660 Python test cases across 29 modules (0 warnings) \\
+\code{node --test tests/frontend\_*.test.cjs} & Passes all 117 front-end JavaScript assertions across 6 suites \\
 \code{node integrations/openmaic/worker.mjs --check} & Prints ready JSON for \code{@openmaic/generation@0.3.32} \\
 \bottomrule
 \end{tabularx}
@@ -222,11 +223,11 @@ Opening \code{http://127.0.0.1:8000/} displays the overview portal featuring our
 \toprule
 \textbf{Workspace View} & \textbf{Function and User Action} \\
 \midrule
-\code{view-home} & Entry overview routing learners to diagnostic practice, Socratic follow-up, concept graphs, or honest telemetry status \\
+\code{view-home} & Entry overview routing learners to diagnostic practice, Socratic follow-up, concept graphs, or per-account Learning Status \\
 \code{view-quiz} & Nine-discipline curated bank (\code{LAW}, \code{CS}, \code{ECON}, \code{SE}, \code{OR}, \code{MIS}, \code{MATH} mapping to backend subject \code{prob\_stat}, \code{MKT}, \code{ENG}) with the persistent Trap Drawer \\
 \code{view-tutor} & Multi-turn Socratic reasoning drawer offering 4 starter chips; uses local deterministic evidence offline or session API settings when supplied \\
 \code{view-graph} & Interactive concept topology visualising core concepts (blue), prerequisites (green), and distractor traps (red) \\
-\code{view-report} & Displays our explicit \code{Learning Telemetry Not Linked} explanation panel rather than fabricated mastery radars or fake streaks \\
+\code{view-report} & Displays per-account Learning Status KPIs, daily accuracy trend, subject breakdown, and last 10 attempts (\code{account\_records}/\code{no\_records}) isolated by account \\
 \code{view-personal} & Authenticated personal SQLite course workspace available under sample profile \code{50106070} or newly registered local accounts \\
 \bottomrule
 \end{tabularx}
@@ -303,7 +304,7 @@ Content authors prepare portable JSON packs matching \code{QuizItem} schemas and
 \section{REST API Quick Reference and Troubleshooting}
 \label{sec:api}
 
-Full OpenAPI 3 schemas covering all 47 paths and 49 HTTP operations are interactive at \code{http://127.0.0.1:8000/docs}. Table~\ref{tab:um_api} groups the seven backend routers, and Table~\ref{tab:um_trouble} documents common local setup issues.
+Full OpenAPI 3 schemas covering all 48 paths and 50 HTTP operations are interactive at \code{http://127.0.0.1:8000/docs}. Table~\ref{tab:um_api} groups the seven backend routers, and Table~\ref{tab:um_trouble} documents common local setup issues.
 
 \begin{table}[H]
 \centering
@@ -319,7 +320,7 @@ Full OpenAPI 3 schemas covering all 47 paths and 49 HTTP operations are interact
 \code{health} & 2 & \code{GET /api/health}, \code{GET /api/health/llm} (readiness \& key masking) \\
 \code{quiz} & 1 & \code{GET /api/quiz} (filter 17-item bank by discipline code or alias) \\
 \code{diagnose} & 1 & \code{POST /api/diagnose} ($O(1)$ diagnosis, +5/-5/-2 delta, offline Socratic cue) \\
-\code{reports} & 2 & \code{GET /api/reports/summary}, \code{/trend} (\code{seed\_baseline}-stamped reference structures) \\
+\code{reports} & 3 & \code{POST /api/reports/attempts}, \code{GET /summary}, \code{/trend} (per-account SQLite aggregates with \code{?account\_id=}; legacy \code{seed\_baseline} when omitted) \\
 \code{auth} & 3 & \code{GET /api/auth/demo-users}, \code{POST /api/auth/login}, \code{/register} (PBKDF2 auth) \\
 \code{retrieval} & 5 & \code{GET /api/retrieval/corpus}, \code{/lessons}; \code{POST /compare}, \code{/learn}, \code{/practice} \\
 \code{workspace} & 35 & Courses, uploads, binary previews, outlines, \code{2N+1} guides, \code{/ask}, \code{/practice}, sharing \\
@@ -341,7 +342,7 @@ Full OpenAPI 3 schemas covering all 47 paths and 49 HTTP operations are interact
 \midrule
 \code{ModuleNotFoundError: backend} & Execute commands from the repository root containing \code{backend/} and \code{frontend/} using \code{uvicorn backend.app.main:app} or \code{python backend/run.py} \\
 Port 8000 already bound & Override the listening port cleanly via \code{PORT=8001 python backend/run.py} or \code{--port 8001} \\
-Empty telemetry card in \code{\#view-report} & Expected in Cycle~4: static unlinked student streaks were removed intentionally; review saved course attempts inside \code{view-personal} \\
+Empty telemetry card in \code{\#view-report} & Sign in first (demo or personal account) and submit answers in \code{view-quiz} or course practice; \code{\#view-report} intentionally starts with \emph{No practice records yet} (\code{data\_source="no\_records"}) per account and stays isolated across users \\
 OpenMAIC planning unavailable & Verify Node 22+ and run \code{node integrations/openmaic/worker.mjs --check} until JSON confirms \code{"type":"ready"} \\
 \code{pytest} temp permission error on Windows & Pass \code{--basetemp=<writable-dir>} when system user temp junctions deny teardown permissions \\
 \bottomrule
@@ -383,7 +384,7 @@ To inspect durable SQLite persistence across browser reloads:
 \begin{enumerate}[leftmargin=1.5em,itemsep=0.18em]
   \item Open \textbf{Sign in}, select the sample profile (\code{50106070}) or register a new account, and switch to \code{view-personal}.
   \item Create a course and upload a small \code{Markdown}, \code{TXT}, or \code{PDF} lecture file (\code{<= 12 MB}). Verify SQLite persists both metadata and SHA-256 content in \code{materials} and \code{material\_files}.
-  \item Generate or inspect the interactive \code{jsMind} outline map and click any concept node to jump directly to its source page block. Restart \code{python backend/run.py}, reload the browser, sign back in, and confirm all courses, files, and outlines restore intact.
+  \item Generate or inspect the interactive \code{jsMind} outline map, click any concept node to jump directly to its source page block, submit a practice item or quiz question, and inspect your isolated stats inside \code{view-report}. Restart \code{python backend/run.py}, reload the browser, sign back in, and confirm all courses, files, outlines, and learning records restore intact.
 \end{enumerate}
 
 \needspace{12\baselineskip}

@@ -193,16 +193,17 @@ around statutory deadlines, theorems and quantitative bounds.
 
 We engineered \textbf{StudyGraph}, a single-process, offline-capable web application unifying
 deterministic option-level diagnosis, a SQLite personal workspace and bounded graph-grounded
-concept learning behind one FastAPI server and zero-build ES6+ client (47 paths, 49 HTTP
+concept learning behind one FastAPI server and zero-build ES6+ client (48 paths, 50 HTTP
 operations across seven routers). On the curated diagnostic path, selecting any distractor
 resolves an audited record across 17 questions, nine subjects and 51 traps in $O(1)$ time,
 opening a progressive five-layer \textit{Trap Drawer} beside the visible stem. In Cycle~4, we
-added a seven-table SQLite workspace supporting authenticated profiles, PDF/PPTX/DOCX parsing,
-progressive study notes, an isolated OpenMAIC Node bridge, and a three-topic Computer
-Architecture retrieval prototype with explicit refusal gates.
+added an eight-table SQLite persistence store supporting authenticated profiles,
+per-account quiz and practice history (\texttt{learning\_attempts} backing \textit{Learning Status}),
+PDF/PPTX/DOCX parsing, progressive study notes, an isolated OpenMAIC Node bridge, and a
+three-topic Computer Architecture retrieval prototype with explicit refusal gates.
 
-Our empirical verification spans three layers: (1) 637 Python regression cases across 28
-modules and 114 front-end JavaScript assertions across six suites (751 automated checks
+Our empirical verification spans three layers: (1) 660 Python regression cases across 29
+modules and 117 front-end JavaScript assertions across six suites (777 automated checks
 passing offline with zero warnings); (2) adversarial boundary, race-condition and
 local-security suites confirming zero unhandled HTTP~500 errors; and (3) a controlled offline
 MMLU study across 12 subjects ($n = 1,991$ evaluated from 4,457 stored items), where one-hop

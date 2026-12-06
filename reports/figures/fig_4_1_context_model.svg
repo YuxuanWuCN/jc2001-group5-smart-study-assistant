@@ -4,7 +4,7 @@
 
   <rect x="285" y="175" width="330" height="145" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
   <text x="450" y="206" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e3a8a">StudyGraph Monolith</text>
-  <text x="450" y="226" font-size="12" text-anchor="middle" fill="#1e293b">FastAPI (:8000) · 47 Paths / 49 HTTP Ops</text>
+  <text x="450" y="226" font-size="12" text-anchor="middle" fill="#1e293b">FastAPI (:8000) · 48 Paths / 50 HTTP Ops</text>
   <text x="450" y="246" font-size="12" text-anchor="middle" fill="#1e293b">Zero-Build SPA + Vendored ECharts/KaTeX/jsMind</text>
   <text x="450" y="266" font-size="12" text-anchor="middle" fill="#1e293b">51 Curated Traps · Bounded Concept Retrieval</text>
   <text x="450" y="294" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#047857">[Default Offline Runtime: Zero External Network Calls]</text>
@@ -19,7 +19,7 @@
   <rect x="28" y="365" width="212" height="90" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="2" />
   <text x="134" y="392" font-size="13" font-weight="bold" text-anchor="middle" fill="#065f46">Local SQLite Store</text>
   <text x="134" y="412" font-size="11.5" text-anchor="middle" fill="#1e293b">.local/workspace.sqlite3</text>
-  <text x="134" y="430" font-size="11.5" text-anchor="middle" fill="#475569">7 Tables · Uploaded PDF/PPTX BLOBs</text>
+  <text x="134" y="430" font-size="11.5" text-anchor="middle" fill="#475569">8 Tables · Attempts &amp; PDF/PPTX BLOBs</text>
   <line x1="285.00" y1="295.00" x2="226.92" y2="357.54" stroke="#047857" stroke-width="2.0" /><polygon points="224.05,352.43 220.00,365.00 232.24,360.03" fill="#1e40af" /><rect x="148" y="320" width="96" height="18" rx="3" fill="#ffffff" />
   <text x="196" y="333" font-size="11" font-weight="bold" text-anchor="middle" fill="#047857">Local File I/O</text>
 

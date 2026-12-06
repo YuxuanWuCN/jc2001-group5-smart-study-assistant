@@ -31,21 +31,21 @@
   <text x="304" y="151" font-size="11" fill="#475569">Mounts 7 routers (/api/*) + StaticFiles("/", html=True)</text>
 
   <rect x="292" y="172" width="388" height="92" rx="6" fill="#dcfce7" stroke="#4ade80" />
-  <text x="304" y="191" font-size="12" font-weight="bold" fill="#14532d">routers/ (7 Routers · 47 Paths · 49 HTTP Ops)</text>
-  <text x="304" y="211" font-size="11.5" fill="#166534">• quiz.py (1) · diagnose.py (1) · reports.py (2) · health.py (2)</text>
+  <text x="304" y="191" font-size="12" font-weight="bold" fill="#14532d">routers/ (7 Routers · 48 Paths · 50 HTTP Ops)</text>
+  <text x="304" y="211" font-size="11.5" fill="#166534">• quiz.py (1) · diagnose.py (1) · reports.py (3) · health.py (2)</text>
   <text x="304" y="229" font-size="11.5" fill="#166534">• auth.py (3) · retrieval.py (5) · workspace.py (35)</text>
   <text x="304" y="249" font-size="11" fill="#475569">Strict Pydantic v2 boundary contracts (CamelModel aliases)</text>
 
   <rect x="292" y="274" width="388" height="122" rx="6" fill="#dcfce7" stroke="#4ade80" />
   <text x="304" y="294" font-size="12" font-weight="bold" fill="#14532d">services/ (Domain Logic, Parsers &amp; Scheduling)</text>
-  <text x="304" y="314" font-size="11.5" fill="#166534">• diagnostic_service.py (DI quiz_repo) · quiz_service.py · report_service.py</text>
-  <text x="304" y="332" font-size="11.5" fill="#166534">• workspace_store.py (SQLite) · workspace_guide.py · workspace_ai.py</text>
-  <text x="304" y="350" font-size="11.5" fill="#166534">• document_understanding.py · teaching_planner.py · openmaic_runtime.py</text>
-  <text x="304" y="368" font-size="11.5" fill="#166534">• question_parser.py · retrieval_service.py · deeptutor_order.py</text>
+  <text x="304" y="314" font-size="11" fill="#166534">• diagnostic_service.py (DI) · quiz_service.py · report_service.py</text>
+  <text x="304" y="332" font-size="11" fill="#166534">• workspace_store.py · learning_records.py · workspace_guide.py</text>
+  <text x="304" y="350" font-size="11" fill="#166534">• document_understanding.py · teaching_planner.py · openmaic_runtime.py</text>
+  <text x="304" y="368" font-size="11" fill="#166534">• question_parser.py · retrieval_service.py · deeptutor_order.py</text>
 
   <rect x="292" y="406" width="388" height="118" rx="6" fill="#ffffff" stroke="#86efac" />
   <text x="304" y="426" font-size="12" font-weight="bold" fill="#14532d">models/ &amp; data/ (Verified Schemas &amp; Seed Assets)</text>
-  <text x="304" y="446" font-size="11.5" fill="#1e293b">• models/{common,quiz,diagnose,reports,auth,workspace,retrieval}.py</text>
+  <text x="304" y="446" font-size="10.8" fill="#1e293b">• models/{common,quiz,diagnose,report,auth,workspace,retrieval,learning}.py</text>
   <text x="304" y="464" font-size="11.5" fill="#1e293b">• data/seed_questions.py (17 items, 9 subjects, 51 TrapDetails)</text>
   <text x="304" y="482" font-size="11.5" fill="#1e293b">• data/retrieval_graph.json (12 nodes, 9 edges, 3 CS topics)</text>
   <text x="304" y="500" font-size="11.5" fill="#1e293b">• data/teaching/ &amp; data/retrieval_lessons.json</text>
@@ -69,9 +69,9 @@
 
   <rect x="716" y="392" width="178" height="146" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
   <rect x="716" y="392" width="178" height="32" rx="8" fill="#dc2626" />
-  <text x="805" y="413" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">tests/ (751 Automated Checks)</text>
-  <text x="728" y="446" font-size="11.5" fill="#1e293b">• 28 Python modules (637)</text>
-  <text x="728" y="465" font-size="11.5" fill="#1e293b">• 6 Node UI modules (114)</text>
+  <text x="805" y="413" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">tests/ (777 Automated Checks)</text>
+  <text x="728" y="446" font-size="11.5" fill="#1e293b">• 29 Python modules (660)</text>
+  <text x="728" y="465" font-size="11.5" fill="#1e293b">• 6 Node UI modules (117)</text>
   <text x="728" y="484" font-size="11.5" fill="#475569">• Zero external network calls</text>
-  <text x="728" y="505" font-size="11.5" font-weight="bold" fill="#047857">All 751 Pass (0 Failures)</text>
+  <text x="728" y="505" font-size="11.5" font-weight="bold" fill="#047857">All 777 Pass (0 Failures)</text>
 </svg>
