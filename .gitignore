@@ -75,3 +75,20 @@ scraped_*
 reports/final_report/figures_png/
 reports/final_report/StudyGraph_Cycle3_Final_Report.tex
 reports/final_report/StudyGraph_Cycle3_Final_Report.pdf
+
+# Cycle 4 Workspace & Report Artifacts
+.local/
+integrations/openmaic/node_modules/
+/requirements-documents.txt
+/requirements-mineru.txt
+reports/final_report/StudyGraph_JC2001_Group5_Final_Report.tex
+reports/final_report/StudyGraph_JC2001_Group5_Final_Report.pdf
+reports/final_report/*.aux
+reports/final_report/*.log
+reports/final_report/*.out
+reports/final_report/*.toc
+reports/final_report/*.lof
+reports/final_report/*.lot
+docs/*.lot
+qa/
+reports/final_report/_base_12_6/

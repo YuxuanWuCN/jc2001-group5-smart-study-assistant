@@ -3,50 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="portalDocumentTitle">SmartStudy Compass | Student Study Assistant</title>
+  <title>StudyGraph | Knowledge-Graph Diagnostic and Adaptive Revision System</title>
   
-  <!-- SmartStudy Compass vector icon (SVG Favicon) -->
+  <!-- StudyGraph SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.2' stroke-dasharray='2 2' fill='none'/%3E%3Cpath d='M12 4L14 11L12 10L10 11Z' fill='%23ffffff'/%3E%3Cpath d='M12 20L10 13L12 14L14 13Z' fill='%2360a5fa'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%2338bdf8'/%3E%3C/svg%3E">
   
-  <!-- Apply the persisted theme early (dark by default) to avoid a flash on reload -->
-  <script>
-    (function() {
-      try {
-        var saved = localStorage.getItem("smartstudy_theme");
-        if (!saved) {
-          localStorage.setItem("smartstudy_theme", "dark");
-          document.documentElement.setAttribute("data-theme", "dark");
-        } else {
-          document.documentElement.setAttribute("data-theme", saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <!-- Pre-apply persisted theme (dark default) to prevent flash on load -->
+  <script src="theme-init.js"></script>
 
-  <!-- Disable aggressive browser disk caching so the latest question bank and scripts always load -->
+  <!-- Disable aggressive browser disk caching for updated banks and scripts -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   
-  <!-- SmartStudy Compass student stylesheet (with cache-busting refresh) -->
-  <link rel="stylesheet" href="style.css?v=20261029_i18n_v1">
+  <!-- StudyGraph student console stylesheet -->
+  <link rel="stylesheet" href="style.css?v=20261206_final">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="study-math.js?v=20261116_file_plan_1"></script>
+  <link rel="stylesheet" href="vendor/jsmind/jsmind.css">
+  <link rel="stylesheet" href="workspace.css?v=20261206_final">
   <style>
     @keyframes spin { to { transform: rotate(360deg); } }
     .spin { animation: spin 0.8s linear infinite; display: inline-block; vertical-align: middle; }
-    .fill-blank-card { display:flex; gap:12px; align-items:center; width:100%; padding:14px; border:1px solid var(--border-subtle,#30363d); border-radius:12px; background:rgba(255,255,255,.03); }
-    .fill-blank-input { flex:1; min-width:180px; padding:12px 14px; color:var(--text-primary,#f5f7fb); background:var(--surface-2,#111827); border:1px solid var(--border-subtle,#30363d); border-radius:8px; }
-    .fill-blank-input.correct { border-color:#10b981; }
-    .fill-blank-input.wrong { border-color:#ef4444; }
-    .fill-blank-submit { padding:11px 16px; border:0; border-radius:8px; color:#fff; background:#2563eb; cursor:pointer; }
-    @media (max-width:600px) { .fill-blank-card { flex-direction:column; align-items:stretch; } }
   </style>
   
-  <!-- Apache ECharts 5.5.1 (Vendored locally for 100% offline reliability) -->
-  <script src="vendor/echarts.min.js"></script>
+  <!-- Apache ECharts 5.5.1, vendored with verified package integrity -->
+  <script src="vendor/echarts/echarts.min.js"></script>
 </head>
 <body>
 
-  <!-- Flagship aurora ambient light field (Global Flagship Aurora Ambient Mesh) -->
+  <!-- Global Aurora Ambient Mesh Backdrop -->
   <div class="aurora-bg" aria-hidden="true">
     <div class="aurora-blob aurora-blob-1"></div>
     <div class="aurora-blob aurora-blob-2"></div>
@@ -54,15 +42,15 @@
   </div>
 
   <!-- ====================================================================
-       Landing & auth portal (Landing & Auth Portal)
+       Welcome & Product Overview Portal (Landing & Auth Portal)
        ==================================================================== -->
   <div id="portal-landing" class="portal-landing">
 
-    <!-- Top navigation -->
+    <!-- Top Navigation Bar -->
     <header class="portal-navbar">
       <div class="portal-brand">
         <div class="brand-logo" style="width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0284c7 100%); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); border: 1px solid rgba(56, 189, 248, 0.35); flex-shrink: 0;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SmartStudy Compass Logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="StudyGraph Logo">
             <defs>
               <linearGradient id="portalLogoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#38bdf8"/>
@@ -74,236 +62,239 @@
                 <stop offset="100%" stop-color="#93c5fd"/>
               </linearGradient>
             </defs>
-            <!-- Compass outer-ring dashed ticks -->
+            <!-- Outer compass dashed dial -->
             <circle cx="12" cy="12" r="9.5" stroke="url(#portalLogoGrad)" stroke-width="1.4" stroke-dasharray="2 2.5" opacity="0.65"/>
             <circle cx="12" cy="12" r="7.2" stroke="url(#portalLogoGrad)" stroke-width="0.75" opacity="0.25"/>
-            <!-- Knowledge-graph constellation node links -->
+            <!-- Knowledge-graph constellation edges -->
             <line x1="5.5" y1="14" x2="12" y2="12" stroke="#38bdf8" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.65"/>
             <line x1="18.5" y1="14" x2="12" y2="12" stroke="#818cf8" stroke-width="1" stroke-dasharray="1.5 1.5" opacity="0.65"/>
             <circle cx="5.5" cy="14" r="1.4" fill="#38bdf8"/>
             <circle cx="18.5" cy="14" r="1.4" fill="#818cf8"/>
             <circle cx="12" cy="19.5" r="1.2" fill="#6366f1"/>
-            <!-- Compass north-pointing needle (north-facing faceted pointer) -->
+            <!-- Primary compass pointer -->
             <path d="M12 3.2L14.2 11.2L12 10.2L9.8 11.2L12 3.2Z" fill="url(#portalNeedleGrad)"/>
             <path d="M12 3.2L9.8 11.2L12 10.2Z" fill="#bae6fd" opacity="0.9"/>
-            <!-- Balancing ailerons below the compass -->
+            <!-- Lower balance fin -->
             <path d="M12 20.8L9.8 12.8L12 13.8L14.2 12.8L12 20.8Z" fill="#3b82f6" opacity="0.55"/>
-            <!-- Core concept anchor hub node -->
+            <!-- Core concept anchor node -->
             <circle cx="12" cy="12" r="2.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
             <circle cx="12" cy="12" r="0.8" fill="#2563eb"/>
           </svg>
         </div>
         <div class="portal-brand-text">
-          <div style="font-weight: 700; font-size: 1.18rem; color: var(--text-title); letter-spacing: -0.01em;">SmartStudy AI <span style="font-weight: 600; font-size: 0.88rem; color: var(--primary-500);" data-i18n="portalBrandName">SmartStudy Compass</span></div>
-          <div style="font-size: 0.76rem; color: var(--text-muted);" id="portal-brand-sub">University of Aberdeen · JC2001 Group 5 Honours Project</div>
+          <div style="font-weight: 700; font-size: 1.18rem; color: var(--text-title); letter-spacing: -0.01em;" data-i18n="site.brand">StudyGraph</div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);" id="portal-brand-sub" data-i18n="home.courseBadge">University of Aberdeen · JC2001 Group 5 BSc (BMIS) Project</div>
         </div>
       </div>
 
       <div class="portal-nav-actions" style="display: flex; align-items: center; gap: 10px;">
-        <button id="portal-cmd-btn" class="cmd-pill-btn" type="button" title="Open Command Palette / Summon Quick Commands (Ctrl+K)" data-i18n-title="portalCmdBtnTitle">
+        <button id="portal-cmd-btn" class="cmd-pill-btn" type="button" title="Open Command Palette (Ctrl+K)" data-i18n-title="commands.open">
           <span>⌘K</span>
-          <span data-i18n="portalCmdBtnLabel">Command Deck</span>
+          <span data-i18n="site.command">Commands</span>
+        </button>
+        <button id="portal-lang-btn" class="lang-toggle-btn" type="button" title="Switch Language" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 12px; height: 36px; display: flex; align-items: center; gap: 6px; background: var(--bg-surface); cursor: pointer; color: var(--text-body); font-weight: 600; font-size: 0.85rem;">
+          <span>🌐</span>
+          <span class="lang-label">English</span>
         </button>
         <button id="portal-theme-btn" class="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bg-surface); cursor: pointer; color: var(--text-body);">
           🌓
         </button>
-        <button id="portal-auth-nav-btn" class="btn-secondary" type="button" title="Student Account Sign-in / Identity Management" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 14px; height: 36px; display: flex; align-items: center; gap: 6px; background: var(--bg-surface); cursor: pointer; color: var(--text-title); font-weight: 600; font-size: 0.85rem;" data-i18n-title="portalAuthNavBtnTitle">
-          <span>👤</span>
-          <span id="portal-auth-nav-label" data-i18n="portalAuthNavLabel">Student Login</span>
+        <button id="portal-auth-nav-btn" class="btn-secondary portal-sign-in" type="button">
+          <span aria-hidden="true">👤</span>
+          <span id="portal-auth-nav-label">Sign In</span>
         </button>
+        <details id="portal-account" class="portal-account" hidden>
+          <summary id="portal-account-toggle" class="portal-account-toggle" aria-label="Account options">
+            <span id="portal-account-avatar" class="portal-account-avatar" aria-hidden="true"></span>
+            <span id="portal-account-name" class="portal-account-name"></span>
+            <span class="portal-account-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="portal-account-panel">
+            <a href="#app-shell" id="portal-account-workspace">My study profile</a>
+            <button type="button" id="portal-account-logout">Sign out</button>
+          </div>
+        </details>
         <button id="portal-fast-enter-btn" class="btn-main" type="button" style="padding: 8px 18px; font-size: 0.88rem; display: flex; align-items: center; gap: 6px;">
-          <span id="portal-fast-enter-text">Enter Study Workspace</span>
+          <span id="portal-fast-enter-text" data-i18n="home.fastEnter">Enter Study Workspace</span>
           <span>&rarr;</span>
         </button>
       </div>
     </header>
 
-    <!-- Hero headline section -->
+    <!-- Hero Banner -->
     <section class="portal-hero">
       <div class="portal-badge-pill">
         <span class="pulse-dot pulse-blue" aria-hidden="true"></span>
-        <span id="portal-hero-badge-text">✨ University of Aberdeen · JC2001 Group 5 Honours Project</span>
+        <span id="portal-hero-badge-text" data-i18n="home.portalHeroBadge">University of Aberdeen · JC2001 Software Engineering</span>
       </div>
-      <h1 class="portal-hero-title" data-i18n="portalHeroTitleHtml">
-        Adaptive cognitive knowledge graph and<br><span class="hero-gradient-text">exam distractor trap diagnosis system</span>
+      <h1 class="portal-hero-title" data-i18n-markup="home.portalHeroTitle">
+        Option-Level Misconception Diagnosis<br><span class="hero-gradient-text">Grounded in Knowledge Graphs</span>
       </h1>
-      <p class="portal-hero-desc" data-i18n="portalHeroDescHtml">
-        Deeply integrates <strong>GraphRAG knowledge graphs</strong>, <strong>error-cause topology tracing</strong> and <strong>Socratic heuristic guidance</strong>. It targets the traps that trip you up, traces prerequisite gaps on demand, and leaves rote answer-dumping behind.
+      <p class="portal-hero-desc" data-i18n="home.portalHeroDesc">
+        Combining <strong>GraphRAG knowledge retrieval</strong>, <strong>deterministic misconception attribution</strong>, and <strong>Socratic guided inquiry</strong> to expose prerequisite blind spots without spoiling the answer.
       </p>
 
-      <div class="portal-telemetry-strip">
-        <div class="telemetry-pill"><span class="pulse-dot pulse-blue"></span> <span data-i18n="telemetryPillConcepts"><strong>142+</strong> core concept dependency links</span></div>
-        <div class="telemetry-pill"><span class="pulse-dot pulse-amber"></span> <span data-i18n="telemetryPillTraps"><strong>38+</strong> high-frequency traps blocked</span></div>
-        <div class="telemetry-pill"><span class="pulse-dot pulse-green"></span> <span data-i18n="telemetryPillArbitration"><strong>98.4%</strong> GraphRAG arbitration accuracy</span></div>
-        <div class="telemetry-pill"><span class="pulse-dot pulse-purple"></span> <span data-i18n="telemetryPillSpoilers"><strong>0</strong> answer spoilers</span></div>
-      </div>
+
     </section>
 
-    <!-- Core interactive sandbox: traditional drilling vs SmartStudy Compass (Interactive Comparison Sandbox) -->
+    <!-- Interactive Comparison Sandbox -->
     <section class="portal-sandbox-section">
       <div class="sandbox-header">
-        <div class="sandbox-badge" data-i18n="sandboxBadge">INTERACTIVE COMPARISON SANDBOX · Live Interactive Stage</div>
-        <h2 class="sandbox-title" data-i18n="sandboxTitle">Why is traditional rote drilling ruining deep learning?</h2>
-        <p class="sandbox-subtitle" data-i18n="sandboxSubtitle">Try clicking a common wrong option in the real final-exam question below, then switch with one click to compare the cognitive leap each study paradigm delivers:</p>
+        <div class="sandbox-badge" data-i18n="sandbox.badge">INTERACTIVE COMPARISON</div>
+        <h2 class="sandbox-title" data-i18n="sandbox.title">What can feedback teach you after a wrong answer?</h2>
+        <p class="sandbox-subtitle" data-i18n="sandbox.subtitle">Pick an answer to this exam question, then switch modes to compare the feedback.</p>
       </div>
 
       <div class="sandbox-container spotlight-card border-beam-card">
-        <!-- Mode switcher -->
         <div class="sandbox-mode-switch">
           <button id="sandbox-btn-trad" class="sandbox-tab-btn" type="button">
-            <span class="mode-title" data-i18n="sandboxModeTitleTraditional"><span>🔴</span> Traditional question bank / plain AI</span>
-            <span class="mode-tag" data-i18n="sandboxModeTagTraditional">Rote memorisation · Mechanical grading · Instant answer spoilers</span>
+            <span class="mode-title"><span>🔴</span> <span data-i18n="sandbox.tradMode">Traditional question bank / general AI</span></span>
+            <span class="mode-tag" data-i18n="sandbox.tradTag">Rote practice · Automatic marking · Immediate answers</span>
           </button>
           <button id="sandbox-btn-smart" class="sandbox-tab-btn active" type="button">
-            <span class="mode-title" data-i18n="sandboxModeTitleSmart"><span>🟢</span> SmartStudy Compass GraphRAG</span>
-            <span class="mode-tag" data-i18n="sandboxModeTagSmart">Error-cause topology · Prerequisite tracing · Socratic guidance</span>
+            <span class="mode-title"><span>🟢</span> <span data-i18n="sandbox.smartMode">StudyGraph GraphRAG mode</span></span>
+            <span class="mode-tag" data-i18n="sandbox.smartTag">Misconceptions · Prerequisites · Socratic guidance</span>
           </button>
         </div>
 
-        <!-- Demo question and interactive viewport -->
         <div class="sandbox-body-grid">
-          <!-- Left: question and options -->
           <div class="sandbox-question-col">
-            <div class="sandbox-q-badge" data-i18n="sandboxQuestionBadge">Civil & Commercial Law final exam question · Exclusion period for voidable civil juristic acts</div>
-            <div class="sandbox-q-stem" data-i18n="sandboxQuestionStem">
-              On 1 March 2023, Party A entered into a used-car sale contract with Party B after being defrauded, and on 1 May of the same year Party A learned of the fraud. From when does the exclusion period run for Party A to request the People's Court to rescind the contract? By what date at the latest does it expire?
+            <div class="sandbox-q-badge" data-i18n="sandbox.questionLabel">Civil and Commercial Law exam · Expiry of the right to rescind</div>
+            <div class="sandbox-q-stem" data-i18n="sandbox.stem">
+              On 1 March 2023, A was induced by fraud to sign a used-car sale contract with B. A discovered the fraud on 1 May 2023. When does the period for A to ask the People's Court to rescind the contract begin, and when does it expire?
             </div>
             <div class="sandbox-options-list" id="sandbox-options">
               <button class="sandbox-opt-btn active" data-key="A" type="button">
                 <span class="opt-label">A</span>
-                <span class="opt-text" data-i18n="sandboxOptionAText">Runs from the date the contract was signed, expiring no later than 3 years</span>
-                <span class="opt-hint text-red" data-i18n="sandboxOptionAHint">(High-frequency wrong-choice trap)</span>
+                <span class="opt-text" data-i18n="sandbox.optionA">From the date the contract was signed, with a three-year deadline</span>
+                <span class="opt-hint text-red" data-i18n="sandbox.hintA">(Common mistake)</span>
               </button>
               <button class="sandbox-opt-btn" data-key="B" type="button">
                 <span class="opt-label">B</span>
-                <span class="opt-text" data-i18n="sandboxOptionBText">Runs from the date the fraud was discovered, expiring no later than 1 year</span>
-                <span class="opt-hint text-green" data-i18n="sandboxOptionBHint">(Correct answer)</span>
+                <span class="opt-text" data-i18n="sandbox.optionB">From discovery of the fraud, with a one-year deadline</span>
+                <span class="opt-hint text-green" data-i18n="sandbox.hintB">(Correct answer)</span>
               </button>
               <button class="sandbox-opt-btn" data-key="C" type="button">
                 <span class="opt-label">C</span>
-                <span class="opt-text" data-i18n="sandboxOptionCText">Runs from the date the fraudulent act ceased, expiring no later than 1 year</span>
-                <span class="opt-hint text-amber" data-i18n="sandboxOptionCHint">(Confuses the start point for duress)</span>
+                <span class="opt-text" data-i18n="sandbox.optionC">From the end of the fraudulent conduct, with a one-year deadline</span>
+                <span class="opt-hint text-amber" data-i18n="sandbox.hintC">(Confuses fraud with duress)</span>
               </button>
             </div>
           </div>
 
-          <!-- Right: live comparison output viewport -->
+          <!-- Right: live side-by-side feedback comparison pane -->
           <div class="sandbox-feedback-col" id="sandbox-feedback-box">
-            <!-- JS renders the traditional vs Compass feedback -->
+            <!-- Dynamically rendered mode comparison output -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Student profile sign-in and quick-trial section -->
-    <section class="portal-auth-card">
+    <!-- Public profiles are listed directly on the homepage. -->
+    <section class="portal-auth-card" id="public-student-profiles" aria-labelledby="public-profiles-title">
       <div class="auth-card-header">
         <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-title); display: flex; align-items: center; gap: 8px;">
           <span>🚀</span>
-          <span data-i18n="portalAuthCardTitle">Student Account Sign-in and Quick Trial Access</span>
+          <span id="public-profiles-title" data-i18n="home.authCardTitle">Public Student Profiles</span>
         </div>
-        <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 5px;" data-i18n="portalAuthCardSubtitle">
-          Choose a demo identity, or enter your name, and start practising right away:
+        <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 5px;">
+          <span data-i18n="home.authCardDesc">Browse public courses and study materials shared by classmates; public profiles are read-only and visibility is controlled by each owner.</span>
         </div>
       </div>
 
-      <!-- Quick identity-switch card grid -->
-      <div class="demo-accounts-grid" id="portal-demo-accounts">
-        <!-- Initialised and filled by JS -->
+      <div class="portal-profiles-toolbar">
+        <p id="public-profiles-status" role="status" aria-live="polite">Loading public profiles...</p>
+        <button id="refresh-public-profiles" class="pw-btn" type="button">Refresh Profiles</button>
       </div>
-
-      <!-- Custom student-ID / name sign-in field -->
-      <div class="portal-login-input-row" style="display: flex; gap: 10px; margin-top: 16px;">
-        <input id="portal-username-input" class="form-input" type="text" placeholder="Enter your name or student ID (e.g. Alex or 50106070)" style="flex: 1; padding: 10px 14px; background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-title); font-size: 0.9rem;" data-i18n-placeholder="portalUsernamePlaceholder" />
-        <button id="portal-login-btn" class="btn-main" type="button" style="padding: 10px 24px; font-weight: 600; font-size: 0.9rem; white-space: nowrap;" data-i18n="portalLoginBtn">
-          Start Learning
-        </button>
+      <div class="portal-profiles-grid">
+        <div id="portal-demo-accounts"></div>
+        <div id="portal-public-profiles"></div>
       </div>
-      <div id="portal-login-tip" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; text-align: right;" data-i18n="portalLoginTip">
-        Demo mode requires no registration. Your learning records are stored only in this browser.
+      <div class="portal-profiles-footer">
+        <p id="public-profiles-help">Want to organize your own courses? Sign in to a personal profile to toggle public visibility at any time.</p>
+        <button id="portal-personal-login" class="pw-btn" type="button">Create / Sign In to Personal Profile</button>
       </div>
     </section>
 
-    <!-- Pain-point comparison and the four core capabilities -->
+    <!-- Core workflow comparison and four feature pillars -->
     <section class="portal-features-section">
       <div style="text-align: center; margin-bottom: 28px;">
-        <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-500); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="portalFeaturesKicker">How you can use it</div>
-        <h2 style="font-size: 1.6rem; font-weight: 700; color: var(--text-title); margin-top: 6px;" data-i18n="portalFeaturesTitle">Break studying into four small, easy-to-start tasks</h2>
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-500); text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="home.featuresSubheading">How It Helps</div>
+        <h2 style="font-size: 1.6rem; font-weight: 700; color: var(--text-title); margin-top: 6px;" data-i18n="home.featuresHeading">Four Focused Study Steps Built for University Modules</h2>
       </div>
 
       <div class="portal-features-grid">
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(79, 142, 247, 0.15); color: #4f8ef7;">🎯</div>
-          <div class="feature-card-title" data-i18n="featureDiagnosisTitle">Practise one question and know exactly where you went wrong</div>
-          <div class="feature-card-subtitle">Misconception Diagnosis</div>
-          <p class="feature-card-p" data-i18n="featureDiagnosisBodyHtml">
-            <strong>Traditional question-bank pain point:</strong> it only marks you right or wrong, never why.<br>
-            <strong>Compass trap-clearing approach:</strong> every distractor is bound to a specific trap and prerequisite gap. Choose wrong and the diagnostic drawer slides out to name the misconception.
+          <div class="feature-card-title" data-i18n="home.feat1Title">Practise One Question, Pinpoint the Exact Mistake</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat1Sub">Misconception Diagnosis</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat1Desc">
+            <strong>Conventional question banks:</strong> Mark answers right or wrong without explaining why a distractor felt plausible.<br>
+            <strong>StudyGraph diagnosis:</strong> Every distractor links to an exam trap and prerequisite gap, opening an instant diagnostic drawer on error.
           </p>
-          <div class="feature-card-tag" data-i18n="featureDiagnosisTag">Error-cause attribution · Prerequisite tracing</div>
+          <div class="feature-card-tag" data-i18n="home.feat1Tag">Error Attribution · Prerequisite Trace</div>
         </div>
 
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(63, 185, 80, 0.15); color: #3fb950;">💬</div>
-          <div class="feature-card-title" data-i18n="featureTutorTitle">When you are stuck, someone gives you a hint</div>
-          <div class="feature-card-subtitle">Socratic AI Companion</div>
-          <p class="feature-card-p" data-i18n="featureTutorBodyHtml">
-            <strong>Traditional AI pain point:</strong> it dumps the standard answer and takes the derivation away from you.<br>
-            <strong>Compass tutoring approach:</strong> grounded in GraphRAG knowledge facts, it asks a series of heuristic questions that lead you to derive the theorem yourself.
+          <div class="feature-card-title" data-i18n="home.feat2Title">Guided Socratic Hints When You Get Stuck</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat2Sub">Socratic AI Companion</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat2Desc">
+            <strong>Conventional AI chat:</strong> Dumps the final answer upfront and skips your reasoning process.<br>
+            <strong>StudyGraph Socratic tutor:</strong> Grounds multi-turn questions in verified concept facts so you derive conclusions step by step.
           </p>
-          <div class="feature-card-tag" data-i18n="featureTutorTag">Zero spoilers · Step-by-step nudges</div>
+          <div class="feature-card-tag" data-i18n="home.feat2Tag">Zero Spoilers · Stepwise Guidance</div>
         </div>
 
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(210, 153, 34, 0.15); color: #d29922;">🕸️</div>
-          <div class="feature-card-title" data-i18n="featureGraphTitle">Connect scattered knowledge</div>
-          <div class="feature-card-subtitle">Knowledge Graph Topology</div>
-          <p class="feature-card-p" data-i18n="featureGraphBodyHtml">
-            <strong>Traditional revision pain point:</strong> knowledge sits in isolated fragments, easy to confuse under exam pressure.<br>
-            <strong>Compass graph approach:</strong> it maps law, computer organisation, econometrics and software engineering into one topology, showing the prerequisite to core theorem to common misconception edges.
+          <div class="feature-card-title" data-i18n="home.feat3Title">Connect Fragmented Concepts Into a Graph</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat3Sub">Knowledge Graph Topology</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat3Desc">
+            <strong>Conventional revision:</strong> Isolated lecture notes make it hard to see prerequisite chains.<br>
+            <strong>StudyGraph topology:</strong> Connects prerequisites, core theorems, and recurring misconceptions across nine core subjects.
           </p>
-          <div class="feature-card-tag" data-i18n="featureGraphTag">Neo4j topology · Conceptual threads</div>
+          <div class="feature-card-tag" data-i18n="home.feat3Tag">Graph Topology · Concept Context</div>
         </div>
 
         <div class="portal-feature-card">
           <div class="feature-card-icon" style="background: rgba(248, 81, 73, 0.15); color: #f85149;">📊</div>
-          <div class="feature-card-title" data-i18n="featureReportTitle">Know what to revise next</div>
-          <div class="feature-card-subtitle">Cognitive Radar & Telemetry</div>
-          <p class="feature-card-p" data-i18n="featureReportBodyHtml">
-            <strong>Traditional assessment pain point:</strong> a single accuracy rate cannot reflect how robust your thinking really is.<br>
-            <strong>Compass diagnostic approach:</strong> it computes five competencies in real time (foundational understanding, trap defence, deductive analysis, transfer, breadth) and plots your weak spots on a radar.
+          <div class="feature-card-title" data-i18n="home.feat4Title">04 · Learning Status</div>
+          <div class="feature-card-subtitle" data-i18n="home.feat4Sub">Per-Account Practice Analytics</div>
+          <p class="feature-card-p" data-i18n-markup="home.feat4Desc">
+            <strong>Real per-account records:</strong> Every attempt in Quiz and Personal Course Practice is saved under your signed-in account, tracking accuracy, study days, and daily trends.
           </p>
-          <div class="feature-card-tag" data-i18n="featureReportTag">Five-dimension radar · Dynamic tracking</div>
+          <div class="feature-card-tag" data-i18n="home.feat4Tag">SQLite Backed · Account Isolated</div>
         </div>
       </div>
     </section>
 
-    <!-- Footer team and academic information -->
+    <!-- Footer: course & team credits -->
     <footer class="portal-footer">
-      <div style="font-weight: 600; color: var(--text-title); margin-bottom: 6px;">
+      <div style="font-weight: 600; color: var(--text-title); margin-bottom: 6px;" data-i18n="home.footerCourse">
         University of Aberdeen · JC2001 Introduction to Software Engineering (2026–27)
       </div>
-      <div style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;" data-i18n="portalFooterCredits">
-        Group 5 (BSc BMIS) full members: Yuxuan Wu (PM · 50106070) · Yongtong Lin (BA · 50106038) · Sijian Wang (SA · 50106045) · Hao Jiang (Dev · 50106065) · Weixin Xie (QA · 50106034) · Zijian Zhang · Yusai Xi · Siqin Dong · Mingjie Yang · Zixuan Liang
+      <div style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;" data-i18n="home.footerTeam">
+        Group 5 (BSc BMIS): Wu Yuxuan (50106070) · Lin Yongtong (50106038) · Zhang Zijian (50106035) · Xie Weixin (50106034) · Wang Sijian (50106045) · Jiang Hao (50106065) · Dong Siqin (50106060) · Xi Yusai (50105989) · Liang Zixuan (50106037) · Yang Mingjie (50106061) · Luo Wenxi (50106012)
       </div>
-      <div style="margin-top: 10px; font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mono);">
-        SmartStudy Assistant PoC v1.0 · Grounded with GraphRAG & Dual-Mode Diagnostic Engine
+      <div style="margin-top: 10px; font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mono);" data-i18n="home.footerVersion">
+        StudyGraph PoC · Grounded with GraphRAG & Dual-Mode Diagnostic Engine
       </div>
     </footer>
   </div>
 
-  <!-- Full-screen application shell (Shell Layout - the main console UI) -->
+  <!-- Full-screen workspace shell layout -->
   <div class="app-shell" id="app-shell" style="display: none;">
 
     <!-- ====================================================================
-         Fixed left Eval Harness console sidebar (DeepSeek Eval Harness Console Sidebar)
+         Left Fixed Console Sidebar
          ==================================================================== -->
     <aside class="sidebar navbar" id="app-sidebar">
       
-      <!-- Brand block and console environment badge -->
+      <!-- Brand header & console status badge -->
       <div class="sidebar-header">
-        <a class="nav-brand" href="#view-quiz" title="SmartStudy Compass · SmartStudy AI" data-i18n-title="sidebarBrandTitle">
-          <div class="brand-logo" aria-label="SmartStudy Compass Logo">
+        <a class="nav-brand" href="#view-quiz" title="StudyGraph">
+          <div class="brand-logo" aria-label="StudyGraph Logo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="sidebarLogoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
@@ -331,98 +322,84 @@
             </svg>
           </div>
           <div class="brand-meta">
-            <div class="brand-name" data-i18n="sidebarBrandName">SmartStudy Compass</div>
-            <div class="brand-subtitle" data-i18n="sidebarBrandSubtitle">A little every day, steadily more solid</div>
+            <div class="brand-name" data-i18n="home.brandName">StudyGraph</div>
+            <div class="brand-subtitle" data-i18n="home.brandSubtitle">STUDY CONSOLE</div>
           </div>
         </a>
-        <div class="sidebar-status-chip" title="GraphRAG knowledge-graph arbitration engine online" data-i18n-title="sidebarStatusChipTitle">
+        <div class="sidebar-status-chip" title="GraphRAG grounding engine active">
           <span class="status-dot"></span>
-          <span class="status-text" data-i18n="sidebarStatusText">Learning record saved</span>
+          <span class="status-text">Session Saved</span>
         </div>
       </div>
 
-      <!-- Top shortcut back to the product landing page -->
+      <!-- Quick portal navigation links -->
       <div class="sidebar-portal-box" style="padding: 0 12px 10px 12px;">
-        <button id="back-to-portal-btn" class="back-to-portal-btn" type="button" title="Click to return to the SmartStudy Compass product landing page and sign-in page" data-i18n-title="backToPortalBtnTitle">
+        <button id="back-to-portal-btn" class="back-to-portal-btn" type="button" title="Return to StudyGraph Overview Portal" data-i18n-title="site.backTitle">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          <span data-i18n="backToPortalLabel">Back to product home</span>
+          <span data-i18n="home.backToPortal">Back to Portal</span>
         </button>
+        <a class="back-to-portal-btn" href="/retrieval.html" style="margin-top: 8px; text-decoration: none;" title="Study a concept, practise, and inspect its graph sources">
+          <span aria-hidden="true">◇</span><span data-i18n="site.conceptLearning">Concept Learning</span>
+        </a>
       </div>
 
-      <!-- Core navigation tabs (keep the .nav-tab-item and data-view selectors) -->
-      <nav class="nav-tabs" aria-label="Core feature navigation" data-i18n-aria-label="navTabsAriaLabel">
-        <div class="nav-group-heading" data-i18n="navGroupHeadingLearning">Learning tools</div>
+      <!-- Core Navigation Tabs (.nav-tab-item and data-view selectors preserved) -->
+      <nav class="nav-tabs" aria-label="Primary Workspace Navigation" data-i18n-aria-label="site.nav">
+        <div class="nav-group-heading" data-i18n="home.suitesHeading">Learning Tools</div>
         
         <button class="nav-tab-item" data-view="quiz" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          <span class="tab-label" data-i18n="navTabQuizLabel">Smart Trap-Clearing Practice</span>
+          <span class="tab-label" data-i18n="home.tabQuiz">Trap Quiz</span>
           <span class="nav-tab-badge">01</span>
         </button>
 
         <button class="nav-tab-item" data-view="tutor" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          <span class="tab-label" data-i18n="navTabTutorLabel">Socratic Study Companion</span>
+          <span class="tab-label" data-i18n="home.tabTutor">Socratic Tutor</span>
           <span class="nav-tab-badge">02</span>
         </button>
 
         <button class="nav-tab-item" data-view="graph" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-          <span class="tab-label" data-i18n="navTabGraphLabel">Exam-Point Graph Panorama</span>
+          <span class="tab-label" data-i18n="home.tabGraph">Knowledge Graph</span>
           <span class="nav-tab-badge">03</span>
         </button>
 
         <button class="nav-tab-item" data-view="report" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span class="tab-label" data-i18n="navTabReportLabel">Learning Diagnostic Overview</span>
+          <span class="tab-label" data-i18n="home.tabReport">Learning Status</span>
           <span class="nav-tab-badge">04</span>
         </button>
       </nav>
 
-      <!-- Sidebar system telemetry metrics (System Telemetry Specs) -->
-      <div class="sidebar-telemetry">
-        <div class="telemetry-row">
-          <span class="telemetry-label" data-i18n="telemetryTodayLabel">Practised today</span>
-          <span id="sidebar-today-val" class="telemetry-val text-green">0 Qs</span>
-        </div>
-        <div class="telemetry-row">
-          <span class="telemetry-label" data-i18n="telemetryStreakLabel">Study streak</span>
-          <span id="sidebar-streak-val" class="telemetry-val text-blue">5 days</span>
-        </div>
-        <div class="telemetry-row">
-          <span class="telemetry-label" data-i18n="telemetryModeLabel">Study mode</span>
-          <span class="telemetry-val" data-i18n="telemetryModeValue">Practise after understanding</span>
-        </div>
-      </div>
-
-      <!-- Sidebar footer actions (keep every existing DOM node for app.js bindings) -->
+      <!-- Sidebar Footer Actions (DOM IDs preserved for app.js) -->
       <div class="sidebar-footer nav-actions">
-        <!-- Daily check-in badge -->
-        <div class="streak-badge" title="Daily practice check-in streak" data-i18n-title="streakBadgeTitle">
-          <span>🔥</span>
-          <span>STREAK: <strong>5</strong>D</span>
-        </div>
-
-        <!-- API key settings button -->
-        <button id="api-settings-btn" class="api-badge" type="button" title="Click to configure the AI model API Key and graph endpoints" data-i18n-title="apiSettingsBtnTitle">
+        <!-- API Settings Trigger -->
+        <button id="api-settings-btn" class="api-badge" type="button" title="Configure LLM API Key and Graph Settings" data-i18n-title="site.apiTitle">
           <span>🔑</span>
-          <span id="nav-api-status-text" data-i18n="navApiStatusText">API: Sandbox mode</span>
+          <span id="nav-api-status-text">API: Sandbox Mode</span>
         </button>
 
-        <!-- Footer user identity and theme toggle bar -->
+        <!-- Current user identity & display toggles -->
         <div class="sidebar-user-row">
-          <div id="user-profile-btn" class="user-meta-group" title="Click to open the student profile / switch accounts" style="cursor: pointer;" data-i18n-title="userProfileBtnTitle">
-            <div id="current-user-avatar" class="user-avatar" title="Avatar of the currently signed-in student" data-i18n="currentUserAvatarInitial" data-i18n-title="currentUserAvatarTitle">W</div>
+          <div id="user-profile-btn" class="user-meta-group" title="Open Student Profile / Switch Account" data-i18n-title="site.profileTitle" style="cursor: pointer;">
+            <div id="current-user-avatar" class="user-avatar" title="Current student profile avatar" data-i18n-title="site.avatarTitle">YW</div>
             <div class="user-info">
-              <span id="current-user-name" class="user-name" data-i18n="currentUserName">Student Wu</span>
+              <span id="current-user-name" class="user-name">Wu Yuxuan</span>
               <span id="current-user-role" class="user-role">BMIS-50106070</span>
             </div>
-            <span class="user-switch-badge" title="Switch account" data-i18n="userSwitchBadgeText" data-i18n-title="userSwitchBadgeTitle">⇄ Switch</span>
+            <span class="user-switch-badge" title="Switch account" data-i18n-title="site.switchProfile" data-i18n="home.switchBadge">⇄ Switch</span>
           </div>
 
           <div style="display: flex; align-items: center; gap: 6px;">
+            <!-- Language Switcher -->
+            <button id="sidebar-lang-btn" class="lang-toggle-btn" type="button" title="Switch Language" style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 8px; height: 32px; display: flex; align-items: center; gap: 4px; background: var(--bg-surface); cursor: pointer; color: var(--text-body); font-size: 0.78rem; font-weight: 600;">
+              <span>🌐</span>
+              <span class="lang-label">EN</span>
+            </button>
 
-            <!-- Light/dark theme toggle -->
-            <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle light and dark colour theme" title="Toggle dark/light mode" data-i18n-aria-label="themeToggleBtnAriaLabel" data-i18n-title="themeToggleBtnTitle">
+            <!-- Light/Dark Theme Switcher -->
+            <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle Light/Dark Theme" data-i18n-aria-label="site.themeLabel" title="Switch Dark/Light Mode" data-i18n-title="site.theme">
             <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -445,155 +422,142 @@
     </aside>
 
     <!-- ====================================================================
-         Right-hand main console area (Main Evaluation Console Area)
+         Main Application Workspace Views
          ==================================================================== -->
     <main class="app-container main-content">
 
       <!-- ====================================================================
-           Workspace home: choose a learning goal first, then open a tool
+           Workspace Home: select a learning objective before entering a tool
            ==================================================================== -->
       <section id="view-home" class="view-section active workspace-home-view">
         <div class="workspace-home-header">
-          <p class="workspace-home-kicker">SMARTSTUDY WORKSPACE</p>
-          <h1 data-i18n="workspaceHomeTitle">Where would you like to start today?</h1>
-          <p class="workspace-home-intro" data-i18n="workspaceHomeIntro">Pick a learning goal first, then open the matching tool. Your learning record stays consistent across practice, diagnostics and reports.</p>
+          <p class="workspace-home-kicker">STUDYGRAPH WORKSPACE</p>
+          <h1 data-i18n="site.workspaceTitle">Where would you like to start today?</h1>
+          <p class="workspace-home-intro" data-i18n="site.workspaceIntro">Choose a learning goal first, then open its workspace tool. This area serves the sample bank; personal course packs live in your profile space.</p>
         </div>
         <div class="workspace-home-grid">
           <button class="workspace-entry-card" data-home-view="quiz" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">✦</span>
-            <span class="workspace-entry-title" data-i18n="workspaceEntryQuizTitle">Start practising · Year 2 Semester 1 curated question bank</span>
-            <span class="workspace-entry-desc" data-i18n="workspaceEntryQuizDesc">Five core Year 2 Semester 1 modules are live (Operations Research, MIS, Probability & Statistics, Marketing, Academic English). Click through to strike at cognitive traps head-on.</span>
-            <span class="workspace-entry-action" data-i18n="workspaceEntryQuizCta">Start practising <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.quizTitle">Start Practising · Curated Question Bank</span>
+            <span class="workspace-entry-desc" data-i18n="site.quizDesc">Covers Year 2 core modules (OR, MIS, Probability &amp; Statistics, Marketing, Academic English) plus Law, CS, Econometrics, and SE.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.enterPractice">Enter Practice</span> <span aria-hidden="true">→</span></span>
           </button>
           <button class="workspace-entry-card" data-home-view="tutor" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">◌</span>
-            <span class="workspace-entry-title" data-i18n="workspaceEntryTutorTitle">Chat with your Socratic companion</span>
-            <span class="workspace-entry-desc" data-i18n="workspaceEntryTutorDesc">Start from one specific confusion and keep asking, without jumping straight to the answer.</span>
-            <span class="workspace-entry-action" data-i18n="workspaceEntryTutorCta">Open companion <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.tutorTitle">Chat with the Socratic Tutor</span>
+            <span class="workspace-entry-desc" data-i18n="site.tutorDesc">Explore a specific misconception step by step without revealing the answer prematurely.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.openTutor">Open Tutor</span> <span aria-hidden="true">→</span></span>
           </button>
           <button class="workspace-entry-card" data-home-view="graph" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">⌘</span>
-            <span class="workspace-entry-title" data-i18n="workspaceEntryGraphTitle">Explore the knowledge graph</span>
-            <span class="workspace-entry-desc" data-i18n="workspaceEntryGraphDesc">Find the links between core concepts, prerequisite knowledge and common traps.</span>
-            <span class="workspace-entry-action" data-i18n="workspaceEntryGraphCta">View graph <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.graphTitle">Explore the Knowledge Graph</span>
+            <span class="workspace-entry-desc" data-i18n="site.graphDesc">Inspect connections across core concepts, prerequisites, and frequent misconception traps.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.openGraph">Open Graph</span> <span aria-hidden="true">→</span></span>
           </button>
           <button class="workspace-entry-card" data-home-view="report" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">▥</span>
-            <span class="workspace-entry-title" data-i18n="workspaceEntryReportTitle">View my learning report</span>
-            <span class="workspace-entry-desc" data-i18n="workspaceEntryReportDesc">Review your accuracy, weak exam points and recent trap-clearing performance.</span>
-            <span class="workspace-entry-action" data-i18n="workspaceEntryReportCta">Open report <span aria-hidden="true">→</span></span>
+            <span class="workspace-entry-title" data-i18n="site.reportTitle">View learning status</span>
+            <span class="workspace-entry-desc" data-i18n="site.reportDesc">Track your signed-in account's practice attempts, accuracy, streaks, and subject breakdown.</span>
+            <span class="workspace-entry-action"><span data-i18n="site.openReport">View report</span> <span aria-hidden="true">→</span></span>
           </button>
         </div>
         <div class="workspace-home-note">
           <span class="pulse-dot pulse-green" aria-hidden="true"></span>
-          <span data-i18n="workspaceHomeNote">Your learning profile is ready — start at your own pace.</span>
+          <span data-i18n="site.workspaceNote">Your active workspace profile is ready; proceed at your own pace.</span>
         </div>
       </section>
 
       <!-- ====================================================================
-           View 1: core quiz and trap-clearing window (Student Core Quiz View)
+           View 1: Trap Diagnostic Quiz View
            ==================================================================== -->
       <section id="view-quiz" class="view-section">
         <div class="quiz-layout">
 
-          <!-- Left: question card and trap-clearing workspace -->
+          <!-- Left: Question card & diagnostic interaction panel -->
           <div class="quiz-main-card">
-            <!-- Question-card top bar: subject pills and progress -->
+            <!-- Top bar: subject filter pills and progress indicator -->
             <div class="quiz-topbar">
               <div class="subject-pills">
-                <!-- Year 2 Semester 1 core major subjects -->
-                <button class="subject-btn active" data-subject="or" type="button" data-i18n="subjectOr">[OR] 📐 Operations Research</button>
-                <button class="subject-btn" data-subject="mis" type="button" data-i18n="subjectMis">[MIS] 🌐 Management Information Systems</button>
-                <button class="subject-btn" data-subject="prob_stat" type="button" data-i18n="subjectMath">[MATH] 🎲 Probability & Statistics</button>
-                <button class="subject-btn" data-subject="mkt" type="button" data-i18n="subjectMkt">[MKT] 🎯 Marketing</button>
-                <button class="subject-btn" data-subject="eng" type="button" data-i18n="subjectEng">[ENG] ✍️ Academic English</button>
-                <button class="subject-btn" data-subject="ds" type="button">[DS] 🧩 Data Structures</button>
-                <!-- Foundational general subjects -->
-                <button class="subject-btn" data-subject="law" type="button" data-i18n="subjectLaw">[LAW] ⚖️ Civil & Commercial Law</button>
-                <button class="subject-btn" data-subject="cs" type="button" data-i18n="subjectCs">[CS] 💻 Computer Architecture</button>
-                <button class="subject-btn" data-subject="econ" type="button" data-i18n="subjectEcon">[ECON] 📈 Econometrics</button>
-                <button class="subject-btn" data-subject="se" type="button" data-i18n="subjectSe">[SE] ⚙️ Software Engineering</button>
+                <!-- Year 2 BMIS core modules -->
+                <button class="subject-btn active" data-subject="or" type="button" data-i18n="home.subjects.or">[OR] Operations Research</button>
+                <button class="subject-btn" data-subject="mis" type="button" data-i18n="home.subjects.mis">[MIS] Management Information Systems</button>
+                <button class="subject-btn" data-subject="prob_stat" type="button" data-i18n="home.subjects.prob_stat">[MATH] Probability &amp; Statistics</button>
+                <button class="subject-btn" data-subject="mkt" type="button" data-i18n="home.subjects.mkt">[MKT] Marketing</button>
+                <button class="subject-btn" data-subject="eng" type="button" data-i18n="home.subjects.eng">[ENG] Academic English</button>
+                <!-- Foundational undergraduate modules -->
+                <button class="subject-btn" data-subject="law" type="button" data-i18n="home.subjects.law">[LAW] Civil &amp; Contract Law</button>
+                <button class="subject-btn" data-subject="cs" type="button" data-i18n="home.subjects.cs">[CS] Computer Architecture</button>
+                <button class="subject-btn" data-subject="econ" type="button" data-i18n="home.subjects.econ">[ECON] Econometrics</button>
+                <button class="subject-btn" data-subject="se" type="button" data-i18n="home.subjects.se">[SE] Software Engineering</button>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <div id="q-counter" class="quiz-progress-text" data-i18n="qCounter">
-                  Question 1 / 3 · 18 practised today
+                <div id="q-counter" class="quiz-progress-text">
+                  Question 1 / 1
                 </div>
                 <button id="quiz-cmd-btn" class="cmd-pill-btn" type="button" title="Open Command Palette (Ctrl+K)">
                   <span>⌘K</span>
-                  <span data-i18n="quizCmdBtnLabel">Commands</span>
+                  <span data-i18n="site.quizCommand">Commands</span>
                 </button>
               </div>
             </div>
 
-            <!-- Stem and tags -->
+            <!-- Question stem and metadata tags -->
             <div class="question-stem-box">
               <div class="question-meta-tags">
                 <span id="q-difficulty" class="meta-tag difficulty">★★★☆☆</span>
-                <span id="q-tag" class="meta-tag" data-i18n="qTag">Voidable civil juristic acts · Duration of the right of rescission</span>
-                <span class="meta-tag benchmark-badge" data-i18n="quizBenchmarkBadge">Today's practice</span>
+                <span id="q-tag" class="meta-tag">Core Concept · Misconception Scope</span>
+                <span class="meta-tag benchmark-badge">Practice</span>
               </div>
-              <div id="q-stem" class="question-title" data-i18n="qStem">
+              <div id="q-stem" class="question-title">
                 Loading question stem...
               </div>
             </div>
 
-            <!-- Four-option grid (rendered by app.js) -->
+            <!-- Four-option grid (rendered dynamically by app.js) -->
             <div id="options-container" class="options-grid">
-              <!-- Generates .quiz-option-card dynamically -->
+              <!-- .quiz-option-card items injected here -->
             </div>
 
-            <!-- Trap-diagnosis drawer (expands smoothly when a wrong option is chosen) -->
+            <!-- Trap diagnosis drawer (expands smoothly on option selection) -->
             <div id="diagnostic-drawer" class="diagnostic-drawer">
-              <!-- On a wrong answer: shows the trap and prerequisite blind spots; on a correct answer: deep concept analysis -->
+              <!-- Displays misconception trap + prerequisite weakness or verification explanation -->
             </div>
 
             <!-- Bottom action bar -->
             <div class="quiz-actions-bar">
               <div class="actions-left-group">
-                <button id="prev-q-btn" class="btn-secondary" type="button" title="Previous question" data-i18n-title="prevQBtnTitle">
+                <button id="prev-q-btn" class="btn-secondary" type="button" title="Previous Question" data-i18n-title="site.prevTitle" data-i18n="home.prevItem">
                   ◀ PREV ITEM
                 </button>
-                <button id="reset-q-btn" class="btn-secondary" type="button" title="Clear selection and think again" data-i18n-title="resetQBtnTitle">
+                <button id="reset-q-btn" class="btn-secondary" type="button" title="Clear selection and retry" data-i18n-title="site.resetTitle" data-i18n="home.resetItem">
                   🔄 RESET
                 </button>
               </div>
-              <button id="next-q-btn" class="btn-main" type="button">
+              <button id="next-q-btn" class="btn-main" type="button" data-i18n="home.nextItem">
                 NEXT ITEM &gt;
               </button>
             </div>
           </div>
 
-          <!-- Right: five-dimension profile and tutor companion -->
+          <!-- Tutor companion -->
           <aside class="quiz-sidebar">
-            <!-- Live five-dimension cognitive profile card -->
-            <div class="side-card">
-              <div class="side-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                <span data-i18n="sideRadarTitle">Recent learning status</span>
-              </div>
-              <div id="mini-radar-chart" class="mini-radar-container"></div>
-              <p class="radar-caption" data-i18n="radarCaption">
-                ⚡ Adaptive trap-avoidance hit-rate tracking / Prerequisite theorem topology diagnosis
-              </p>
-            </div>
-
-            <!-- Socratic tutor quick-summon card -->
+            <!-- Socratic AI companion launch card -->
             <div class="side-card tutor-companion-card">
               <div class="companion-avatar-row">
                 <div class="companion-avatar">AI</div>
                 <div>
-                  <div class="companion-name" data-i18n="companionName">Socratic Scholar Tutor</div>
-                  <div class="companion-status" data-i18n="companionStatusHtml">
+                  <div class="companion-name" data-i18n="home.tutorName">Socratic Tutor</div>
+                  <div class="companion-status">
                     <span class="status-dot"></span>
-                    GraphRAG grounded · zero hallucination
+                    <span data-i18n="home.tutorStatus">Guides your reasoning step by step</span>
                   </div>
                 </div>
               </div>
-              <div class="companion-bubble" data-i18n="companionBubble">
-                "Do the conditions in the question stem feel familiar? Pick your first reaction — if you fall into a trap the examiner dug, I will follow the knowledge graph backwards with you to trace the blind spot!"
+              <div class="companion-bubble" data-i18n="home.tutorInvite">
+                "Notice a subtle condition in the stem? Select your candidate first; if it hits an exam trap, we will trace the missing prerequisite together."
               </div>
-              <button class="btn-secondary tutor-launch-btn" onclick="document.querySelector('.nav-tab-item[data-view=\'tutor\']').click()" type="button" data-i18n="tutorLaunchBtn">
-                💬 Enter the heuristic companion seminar room
+              <button class="btn-secondary tutor-launch-btn" type="button" data-i18n="home.tutorBtn">
+                💬 Open Socratic Seminar
               </button>
             </div>
           </aside>
@@ -602,18 +566,18 @@
       </section>
 
       <!-- ====================================================================
-           View 2: immersive Socratic AI chat (Socratic AI Chat View)
+           View 2: Socratic AI Tutor Chat View
            ==================================================================== -->
       <section id="view-tutor" class="view-section">
         <div class="socratic-chat-view">
-          <!-- Tutor chat top bar -->
+          <!-- Tutor banner -->
           <div class="chat-banner">
             <div class="tutor-info">
               <div class="companion-avatar">AI</div>
               <div>
-                <div class="chat-title" data-i18n="chatTitle">Heuristic Socratic Scholar Tutor (SOCRATIC AGENT)</div>
-                <div class="chat-subtitle" data-i18n="chatSubtitle">
-                  Connected to the subject ontology knowledge graph · Deterministic trap lookup · Offline verifiable
+                <div class="chat-title" data-i18n="chat.heading">HEURISTIC SOCRATIC TUTOR (SOCRATIC AGENT)</div>
+                <div class="chat-subtitle" data-i18n="chat.subheading">
+                  Walks step by step through the current question without revealing the answer prematurely
                 </div>
               </div>
             </div>
@@ -622,22 +586,22 @@
             </span>
           </div>
 
-          <!-- Chat transcript scroll area (rendered by app.js) -->
+          <!-- Message thread container (rendered dynamically by app.js) -->
           <div id="chat-msgs-container" class="chat-message-list">
-            <!-- Message rows inserted by app.js -->
+            <!-- Chat rows inserted by app.js -->
           </div>
 
-          <!-- Chat input and quick-prompt chips -->
+          <!-- Input & quick-prompt bar -->
           <div class="chat-input-bar">
             <div class="quick-prompts-row">
-              <button class="quick-chip" type="button" data-i18n="quickChipTrapReason">💡 Why is this option a high-frequency exam trap?</button>
-              <button class="quick-chip" type="button" data-i18n="quickChipPrerequisites">⛓️ Which prerequisite theorems must I master to solve this question?</button>
-              <button class="quick-chip" type="button" data-i18n="quickChipVariant">🎯 Give me an isomorphic variant question to reinforce this</button>
-              <button class="quick-chip" type="button" data-i18n="quickChipDistinction">🔍 How do I quickly tell an exclusion period from a limitation period?</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick1">💡 Why is this distractor a recurring exam trap?</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick2">⛓️ Which prerequisites are required to solve this?</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick3">🎯 Give me an isomorphic practice variant</button>
+              <button class="quick-chip" type="button" data-i18n="chat.quick4">🔍 How do exclusion periods differ from limitation periods?</button>
             </div>
             <div class="chat-input-box">
-              <input id="chat-input-text" class="chat-input-field" type="text" placeholder="Type your reasoning or question for the Socratic tutor (discussion of derivation steps and prerequisites is supported)..." data-i18n-placeholder="chatInputPlaceholder" />
-              <button id="chat-send-btn" class="btn-main" type="button">
+              <input id="chat-input-text" class="chat-input-field" type="text" placeholder="Share your reasoning or question for the Socratic Tutor..." data-i18n-placeholder="chat.placeholder" />
+              <button id="chat-send-btn" class="btn-main" type="button" data-i18n="chat.send">
                 SEND
               </button>
             </div>
@@ -646,35 +610,35 @@
       </section>
 
       <!-- ====================================================================
-           View 3: concept graph and topology panorama (Knowledge Graph Map View)
+           View 3: Knowledge Graph Topology View
            ==================================================================== -->
       <section id="view-graph" class="view-section">
         <div class="graph-view-card">
           <div class="graph-view-header">
             <div>
-              <h2 class="section-title" data-i18n="graphSectionTitle">How the knowledge points connect</h2>
-              <p class="section-subtitle" data-i18n="graphSectionSubtitle">
-                Core Concept, Prerequisites and Misconception Traps
+              <h2 class="section-title" data-i18n="graph.heading">How Concepts Connect Across Modules</h2>
+              <p class="section-subtitle" data-i18n="graph.description">
+                Core Concept nodes, Prerequisite dependencies, and Misconception Traps
               </p>
             </div>
-            <!-- Legend -->
+            <!-- Graph Legend -->
             <div class="graph-legend">
               <div class="legend-item">
                 <div class="legend-dot" style="background: #2563eb;"></div>
-                <span data-i18n="graphLegendCore">Core assessed exam points</span>
+                <span data-i18n="graph.core">Core Concept</span>
               </div>
               <div class="legend-item">
                 <div class="legend-dot" style="background: #059669;"></div>
-                <span data-i18n="graphLegendPrereq">Prerequisite theorem foundations</span>
+                <span data-i18n="graph.prerequisites">Prerequisites</span>
               </div>
               <div class="legend-item">
                 <div class="legend-dot" style="background: #e11d48;"></div>
-                <span data-i18n="graphLegendTrap">Typical error traps</span>
+                <span data-i18n="graph.traps">Misconception Traps</span>
               </div>
             </div>
           </div>
 
-          <!-- Interactive SVG topology canvas -->
+          <!-- Interactive SVG Topology Canvas -->
           <div class="graph-canvas-box">
             <div class="graph-canvas-overlay">
               <span class="canvas-spec">CANVAS: 1200x580</span>
@@ -686,92 +650,100 @@
       </section>
 
       <!-- ====================================================================
-           View 4: learning diagnostics and full report profile (Analytics & Report View)
+           View 4: Per-account Learning Status (signed-in account only)
            ==================================================================== -->
       <section id="view-report" class="view-section">
-        
-        <!-- Report subject filter and provenance bar (Discipline Filter & Provenance Bar) -->
-        <div class="report-header-toolbar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px 16px; background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
-          <div class="report-filter-group" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);" data-i18n="reportFilterLabel">DISCIPLINE / Filter by subject:</span>
-            <button class="report-filter-btn active" data-subject="all" type="button" data-i18n="reportFilterAll">All subjects</button>
-            <button class="report-filter-btn" data-subject="law" type="button" data-i18n="reportFilterLaw">Civil & Commercial Law</button>
-            <button class="report-filter-btn" data-subject="econ" type="button" data-i18n="reportFilterEcon">Economics & Econometrics</button>
-            <button class="report-filter-btn" data-subject="cs" type="button" data-i18n="reportFilterCs">Computer Architecture</button>
-            <button class="report-filter-btn" data-subject="se" type="button" data-i18n="reportFilterSe">Software Engineering</button>
-          </div>
-          <div class="report-provenance-info" style="font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
-            <span class="pulse-dot pulse-green"></span>
-            <span id="report-provenance-text" data-i18n="reportProvenanceText">Data source: local self-assessment aggregation (demo_baseline) · Reproducible for examiners</span>
-          </div>
-        </div>
-
-        <!-- Five-dimension defense badge board -->
-        <div id="radar-defense-badge-card" class="radar-defense-badge-card">
-          <div id="radar-badge-icon" class="radar-badge-icon">S</div>
-          <div class="radar-badge-content">
-            <div id="radar-badge-title" class="radar-badge-title" data-i18n="radarBadgeTitle">S-Tier · Cognitive Trap-Clearing Vanguard (DEFENSE MASTER)</div>
-            <div id="radar-badge-desc" class="radar-badge-desc" data-i18n="radarBadgeDesc">Overall thinking-defence index 86.5 · Successfully traced and blocked multiple thinking traps at core exam points</div>
-          </div>
-        </div>
-
-        <!-- Core metric cards (2-column / 4-column data grid) -->
-        <div class="analytics-grid">
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="statAttemptLabel">QUESTIONS ATTEMPTED / Total answered</span>
-            <div id="stat-attempt-count" class="stat-value" data-i18n="statAttemptCount">18 questions</div>
-            <span id="stat-streak-desc" class="stat-diff" data-i18n="statStreakDesc">🔥 5-day consecutive check-in focus state</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="statTrapsLabel">TRAPS IDENTIFIED / Traps spotted</span>
-            <div id="stat-traps" class="stat-value" data-i18n="statTraps">9 traps</div>
-            <span class="stat-diff" data-i18n="statTrapsDiff">🛡️ Cognitive trap-clearing diagnosis triggered 4 times</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="statAccuracyLabel">ACCURACY RATE / Correct-answer rate</span>
-            <div id="stat-accuracy" class="stat-value">77.8%</div>
-            <span class="stat-diff" data-i18n="statAccuracyDiff">📈 14/18 core exam-point questions answered correctly</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="statScoreLabel">COGNITIVE DEFENSE / Overall mastery</span>
-            <div id="stat-score" class="stat-value text-blue" data-i18n="statScore">86.5 pts</div>
-            <span class="stat-diff" data-i18n="statScoreDiff">🔒 Anchored to authoritative facts · Zero hallucination</span>
-          </div>
-        </div>
-
-        <!-- Lower half: five-dimension radar and weak-concept list (High-Density Tabular Layout) -->
-        <div class="report-detail-layout">
-          <!-- Five-dimension radar chart -->
-          <div class="stat-card report-panel-card">
-            <div class="side-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span data-i18n="reportRadarTitle">Five-dimension cognitive ability panorama (ECharts 5.5.1 Radar)</span>
-            </div>
-            <div id="large-radar-chart" style="height: 380px; width: 100%;"></div>
-          </div>
-
-          <!-- Error-prone concept remediation queue (high-density table layout) -->
-          <div class="stat-card report-panel-card">
-            <div class="side-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-              <span data-i18n="reportWeakPointsTitle">What I should look at again soon</span>
-            </div>
-            
-            <!-- High-density table container -->
-            <div class="eval-table-wrap">
-              <div class="eval-table-header">
-                <span class="col-topic" data-i18n="reportDefectColumnTopic">DEFECT TARGET &amp; CAUSAL ATTRIBUTION</span>
-                <span class="col-count">FAIL COUNT</span>
+        <div id="report-root" class="report-view" data-report-state="idle">
+          <div class="report-header">
+            <div class="report-account">
+              <span id="report-account-avatar" class="report-account-avatar" aria-hidden="true">—</span>
+              <div class="report-account-meta">
+                <h2 id="report-account-name" class="report-account-name">Guest account</h2>
+                <p id="report-account-id" class="report-account-id"></p>
+                <p id="report-scope-note" class="report-scope-note" data-i18n="report.scope">Only this signed-in account's own practice records are shown here.</p>
               </div>
-              <div id="weak-points-list" class="eval-table-body">
-                <!-- Weak-concept rows generated dynamically -->
+            </div>
+            <div class="report-toolbar">
+              <div id="report-range-group" class="report-range-group" role="group" aria-label="Report range" data-i18n-aria-label="report.rangeLabel">
+                <button type="button" class="report-range-btn" data-report-range="7d" aria-pressed="false" data-i18n="report.range7d">7 days</button>
+                <button type="button" class="report-range-btn" data-report-range="30d" aria-pressed="false" data-i18n="report.range30d">30 days</button>
+                <button type="button" class="report-range-btn" data-report-range="90d" aria-pressed="false" data-i18n="report.range90d">90 days</button>
+                <button type="button" class="report-range-btn is-active" data-report-range="all" aria-pressed="true" data-i18n="report.rangeAll">All time</button>
+              </div>
+              <label class="report-sr-label" for="report-subject-select" data-i18n="report.subjectLabel">Subject filter</label>
+              <select id="report-subject-select" class="report-select" aria-label="Subject filter" data-i18n-aria-label="report.subjectLabel">
+                <option value="" data-i18n="report.allSubjects">All subjects</option>
+              </select>
+              <button id="report-refresh-btn" class="btn-secondary report-refresh-btn" type="button" data-i18n="report.refresh">Refresh</button>
+            </div>
+          </div>
+
+          <div id="report-loading" class="report-loading" role="status" aria-live="polite" hidden>
+            <span class="report-spinner" aria-hidden="true"></span>
+            <span data-i18n="report.loading">Loading practice records…</span>
+          </div>
+
+          <div id="report-error" class="report-error" role="alert" hidden>
+            <p id="report-error-text" class="report-error-text" data-i18n="report.error">Could not load this account's practice records.</p>
+            <button id="report-retry-btn" class="btn-secondary" type="button" data-i18n="report.retry">Try again</button>
+          </div>
+
+          <div id="report-empty" class="report-empty" hidden>
+            <span class="report-empty-icon" aria-hidden="true">📈</span>
+            <h3 class="report-empty-title" data-i18n="report.empty">No practice records yet</h3>
+            <p id="report-empty-text" class="report-empty-text" data-i18n="report.emptyText">No records yet — attempts made in Practice or Quiz appear here.</p>
+            <button id="report-empty-cta" class="btn-main report-empty-cta" type="button" data-i18n="report.emptyCta">Start practicing</button>
+          </div>
+
+          <div id="report-dashboard-body" class="report-dashboard-body">
+            <div class="report-kpi-grid">
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiAttempts">Practice attempts</span>
+                <span id="report-kpi-attempts" class="report-kpi-value">0</span>
+              </div>
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiAccuracy">Accuracy</span>
+                <span id="report-kpi-accuracy" class="report-kpi-value">0%</span>
+              </div>
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiDays">Study days</span>
+                <span id="report-kpi-days" class="report-kpi-value">0</span>
+              </div>
+              <div class="report-kpi-card">
+                <span class="report-kpi-label" data-i18n="report.kpiStreak">Current streak</span>
+                <span id="report-kpi-streak" class="report-kpi-value">0</span>
               </div>
             </div>
 
-            <p class="eval-rec-text" data-i18n="reportAdviceHtml">
-              💡 <strong>Study tip</strong>: revise the concepts listed above first, then try one similar question to lock it in.
-            </p>
+            <div class="report-panels">
+              <div class="report-panel report-panel-wide">
+                <div class="report-panel-head">
+                  <h3 class="report-panel-title" data-i18n="report.trend">Daily practice trend</h3>
+                  <div class="report-trend-legend">
+                    <span class="report-legend-item"><i class="report-legend-swatch is-correct" aria-hidden="true"></i><span data-i18n="report.correct">Correct</span></span>
+                    <span class="report-legend-item"><i class="report-legend-swatch is-total" aria-hidden="true"></i><span data-i18n="report.totalLabel">Total</span></span>
+                  </div>
+                </div>
+                <svg id="report-trend-chart" class="report-trend-chart" viewBox="0 0 640 220" role="img" aria-label="Daily practice trend"></svg>
+              </div>
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h3 class="report-panel-title" data-i18n="report.subjects">By subject</h3>
+                  <span class="report-panel-hint" data-i18n="report.subjectsHint">Accuracy per subject</span>
+                </div>
+                <div id="report-subject-breakdown" class="report-subject-breakdown"></div>
+              </div>
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h3 class="report-panel-title" data-i18n="report.recent">Recent attempts</h3>
+                  <span class="report-panel-hint" data-i18n="report.recentHint">Last 10 answers</span>
+                </div>
+                <div id="report-recent-list" class="report-recent-list"></div>
+              </div>
+            </div>
           </div>
+
+          <p id="report-provenance-text" class="report-provenance" role="status" data-i18n="report.provenanceAccount">Source: this account's practice records</p>
         </div>
       </section>
 
@@ -780,93 +752,101 @@
   </div>
 
   <!-- ====================================================================
-       API key and LLM endpoint configuration modal (API Configuration Modal)
+       API Key and Graph Endpoint Configuration Modal
        ==================================================================== -->
   <div id="api-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title">
           <span>🔑</span>
-          <span data-i18n="apiModalTitle">AI Model and Knowledge Graph API Configuration (API ENVIRONMENT)</span>
+          <span data-i18n="api.heading">LLM &amp; Knowledge Graph API Environment</span>
         </div>
-        <button id="close-api-modal-btn" class="modal-close-btn" type="button" title="Close window" data-i18n-title="closeApiModalBtnTitle">&times;</button>
+        <button id="close-api-modal-btn" class="modal-close-btn" type="button" title="Close" data-i18n-title="site.close">&times;</button>
       </div>
 
       <div class="modal-body">
-        <!-- Runtime mode and provider selection -->
+        <!-- Provider selector -->
         <div class="form-group">
           <label class="form-label" for="api-provider-select">
-            <span data-i18n="apiProviderLabel">AI Model Provider</span>
-            <span class="form-label-hint" data-i18n="apiProviderHint">● Supports direct Bailian / OpenAI-compatible endpoints</span>
+            <span data-i18n="api.provider">LLM Service Provider</span>
+            <span class="form-label-hint" data-i18n="api.compatible">● Supports OpenAI-compatible HTTPS endpoints</span>
           </label>
           <select id="api-provider-select" class="form-select">
-            <option value="gemini" data-i18n="apiProviderGeminiOption">Google Gemini (OpenAI-compatible endpoint)</option>
-            <option value="openai" data-i18n="apiProviderOpenaiOption">OpenAI-compatible endpoint (DeepSeek / Moonshot / Ollama / local gateway)</option>
-            <option value="dashscope" data-i18n="apiProviderDashscopeOption">Alibaba Cloud Bailian · Qwen (Qwen-Turbo / Qwen-Plus)</option>
-            <option value="mock" selected data-i18n="apiProviderMockOption">Offline high-fidelity sandbox mode (no Key required · smart heuristic rule engine)</option>
+            <option value="gemini" data-i18n="api.gemini">Gemini-compatible gateway (enter provider endpoint)</option>
+            <option value="openai" selected data-i18n="api.openai">Custom OpenAI-compatible endpoint (HTTPS)</option>
+            <option value="dashscope" data-i18n="api.dashscope">Alibaba Cloud DashScope · Qwen (Qwen-Turbo / Qwen-Plus)</option>
+            <option value="mock" data-i18n="api.mock">Offline Sandbox Mode (No Key Required · Local Heuristics)</option>
           </select>
         </div>
 
-        <!-- API key input -->
+        <!-- API Key Input -->
         <div id="api-key-group" class="form-group">
           <label class="form-label" for="api-key-input">
-            <span data-i18n="apiKeyLabel">AI Model API Key</span>
-            <span id="key-status-hint" class="form-label-sub" data-i18n="keyStatusHint">Stored securely locally</span>
+            <span data-i18n="api.key">Model API Key</span>
+            <span id="key-status-hint" class="form-label-sub" data-i18n="api.keyStatus">Stored in session only</span>
           </label>
           <div class="input-with-action">
-            <input id="api-key-input" class="form-input" type="password" value="" placeholder="Enter your API Key (e.g. sk-xxxxxxxxxxxxxxxx)" data-i18n-placeholder="apiKeyPlaceholder" />
-            <button id="toggle-key-visibility-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="Show/hide plain text" data-i18n-title="toggleKeyVisibilityBtnTitle">
+            <input id="api-key-input" class="form-input" type="password" autocomplete="off" spellcheck="false" value="" placeholder="Enter your API key (e.g. sk-xxxxxxxxxxxxxxxx)" data-i18n-placeholder="api.keyInput" />
+            <button id="toggle-key-visibility-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="Show or hide key" data-i18n-title="site.showPassword">
               👁️
             </button>
           </div>
-          <p class="form-tip" data-i18n="apiSecurityNoticeHtml">
-            🔒 <strong>Security notice</strong>: your key is stored encrypted in this browser's local storage only and is never sent to a third-party server.
+          <p class="form-tip" data-i18n="api.keyHelp">
+            Keys remain in the current browser tab session rather than LocalStorage. Requests are forwarded by the local backend to your configured provider; use trusted endpoints and spend limits.
           </p>
         </div>
 
-        <!-- API endpoint URL -->
+        <!-- API Endpoint URL -->
         <div id="api-url-group" class="form-group">
-          <label class="form-label" for="api-url-input" data-i18n="apiUrlLabel">API Endpoint Base URL</label>
-          <input id="api-url-input" class="form-input" type="text" value="https://dashscope.aliyuncs.com/compatible-mode/v1" placeholder="https://..." />
+          <label class="form-label" for="api-url-input" data-i18n="api.url">API Endpoint URL (base /v1 or full /chat/completions)</label>
+          <p class="form-tip" data-i18n="api.urlHelp">Endpoint URL, key, and model identifier must belong to the same provider. Save after passing connectivity test so course generation uses this configuration.</p>
+          <input id="api-url-input" class="form-input" type="text" value="" placeholder="https://provider-host/v1 or full /v1/chat/completions URL" data-i18n-placeholder="api.urlInput" />
         </div>
 
-        <!-- Model name -->
+        <!-- Model Name -->
         <div id="api-model-group" class="form-group">
-          <label class="form-label" for="api-model-input" data-i18n="apiModelLabel">Model Identifier</label>
-          <input id="api-model-input" class="form-input" type="text" value="qwen-turbo" placeholder="qwen-turbo, deepseek-chat, gemini-2.0-flash..." />
+          <label class="form-label" for="api-model-input" data-i18n="api.model">Model Identifier</label>
+          <input id="api-model-input" class="form-input" type="text" value="" placeholder="Enter the model identifier supplied by your provider" data-i18n-placeholder="api.modelInput" />
         </div>
 
-        <!-- Neo4j graph connection settings -->
+        <div class="form-group api-vision-option">
+          <label for="api-vision-input"><input id="api-vision-input" type="checkbox"> <span data-i18n="api.vision">Include slide page images to check diagrams and formulas (requires vision model)</span></label>
+          <p class="form-tip" data-i18n="api.visionHelp">When enabled, relevant rendered PDF pages or embedded PPTX figures are sent alongside text to verify fractions, radicals, matrices, and scripts. Keep disabled for text-only models.</p>
+        </div>
+
+        <div id="api-demo-options">
+        <!-- Neo4j Graph Endpoint -->
         <div class="form-group">
           <label class="form-label" for="neo4j-uri-input">
-            <span data-i18n="neo4jUriLabel">Neo4j knowledge graph AuraDB endpoint</span>
-            <span class="text-blue" style="font-size: 0.76rem;" data-i18n="neo4jUriHint">Knowledge-point grounding</span>
+            <span data-i18n="api.graph">Neo4j Knowledge Graph Endpoint</span>
+            <span class="text-blue" style="font-size: 0.76rem;" data-i18n="api.evidence">Graph Grounding</span>
           </label>
-          <input id="neo4j-uri-input" class="form-input" type="text" value="neo4j+s://smartstudy-aura.databases.neo4j.io" placeholder="neo4j+s://..." />
+          <input id="neo4j-uri-input" class="form-input" type="text" value="" placeholder="neo4j+s://<your-aura-host>" />
         </div>
 
-        <!-- Academic grounding gate toggle -->
+        <!-- Academic Grounding Gate -->
         <div class="gate-toggle-box">
           <input id="gate-checkbox" type="checkbox" checked style="width: 16px; height: 16px; accent-color: var(--primary-500); cursor: pointer;" />
-          <label for="gate-checkbox" style="font-size: 0.83rem; color: var(--text-title); cursor: pointer; line-height: 1.4;" data-i18n="apiGateToggleLabelHtml">
-            <strong>Enable the grounding gate (Grounding Gate &ge; 85%)</strong>: every answer is checked against knowledge-graph edges, suppressing generic-model hallucination and academic fabrication.
+          <label for="gate-checkbox" style="font-size: 0.83rem; color: var(--text-title); cursor: pointer; line-height: 1.4;">
+            <strong data-i18n="api.gate">Enable Grounding Gate (&ge; 85%)</strong><span data-i18n="api.gateHelp">: Enforce graph edge verification to suppress ungrounded claims.</span>
           </label>
         </div>
 
-        <!-- Connectivity test status area -->
+        <!-- Connectivity feedback banner -->
+        </div>
         <div id="api-test-feedback" class="api-status-banner" style="display: none;"></div>
       </div>
 
       <div class="modal-footer">
-        <button id="test-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;">
-          ⚡ TEST CONNECTION
+        <button id="test-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;" data-i18n="api.test">
+          ⚡ Test Connection
         </button>
         <div style="display: flex; gap: 8px;">
-          <button id="cancel-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;">
+          <button id="cancel-api-btn" class="btn-secondary" type="button" style="font-size: 0.84rem;" data-i18n="api.cancel">
             CANCEL
           </button>
-          <button id="save-api-btn" class="btn-main" type="button" style="font-size: 0.84rem; padding: 8px 18px;">
-            💾 SAVE CONFIG
+          <button id="save-api-btn" class="btn-main" type="button" style="font-size: 0.84rem; padding: 8px 18px;" data-i18n="api.save">
+            💾 Save Configuration
           </button>
         </div>
       </div>
@@ -874,75 +854,79 @@
   </div>
 
   <!-- ====================================================================
-       Student sign-in / registration / identity switch modal (Auth Modal)
+       Student Authentication & Profile Switch Modal
        ==================================================================== -->
   <div id="login-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card auth-modal-card">
       <div class="modal-header">
         <div class="modal-title">
           <span>👤</span>
-          <span id="auth-modal-title" data-i18n="authModalTitle">Student Profile and Identity Switching (STUDENT ACCOUNT)</span>
+          <span id="auth-modal-title" data-i18n="auth.heading">Student Profile &amp; Account Switcher</span>
         </div>
-        <button id="close-login-modal-btn" class="modal-close-btn" type="button" title="Close window" data-i18n-title="closeLoginModalBtnTitle">&times;</button>
+        <button id="close-login-modal-btn" class="modal-close-btn" type="button" title="Close" data-i18n-title="site.close">&times;</button>
       </div>
 
       <div class="modal-body">
-        <!-- Quick demo-role switch area -->
+        <!-- Quick sample account switcher -->
         <div class="demo-accounts-box">
           <div class="form-label" style="margin-bottom: 8px;">
-            <span data-i18n="authFastSwitchTitle">One-click switch between subject demo accounts (FAST SWITCH)</span>
-            <span class="form-label-hint" data-i18n="authFastSwitchHint">● Separate ability radar and isolated learning data</span>
+            <span data-i18n="auth.sample">Wu Yuxuan Sample Profile</span>
+            <span class="form-label-hint" data-i18n="auth.sampleHint">● Single Passwordless Demo Account</span>
           </div>
           <div class="demo-cards-grid" id="demo-accounts-list">
-            <!-- Cards generated dynamically -->
+            <!-- Populated dynamically -->
           </div>
+        </div>
+        <div id="personal-accounts-box" class="personal-accounts-box" hidden>
+          <div class="form-label"><span data-i18n="auth.saved">Saved Personal Profiles</span> <span class="form-label-hint" data-i18n="auth.savedHint">Signed in on this browser</span></div>
+          <div id="personal-accounts-list" class="personal-accounts-list"></div>
         </div>
 
         <div class="auth-divider">
-          <span data-i18n="authDividerText">Or sign in / register with an account and password</span>
+          <span data-i18n="auth.accountInput">Or sign in / register with credentials</span>
         </div>
 
-        <!-- Sign-in / register tab switcher -->
+        <!-- Login / Register Tabs -->
         <div class="auth-tabs">
-          <button id="tab-login-btn" class="auth-tab active" type="button" data-i18n="tabLoginBtn">Sign in to an existing account</button>
-          <button id="tab-register-btn" class="auth-tab" type="button" data-i18n="tabRegisterBtn">Create a student profile</button>
+          <button id="tab-login-btn" class="auth-tab active" type="button" data-i18n="auth.loginTab">Sign In</button>
+          <button id="tab-register-btn" class="auth-tab" type="button" data-i18n="auth.registerTab">Create Profile</button>
         </div>
 
-        <!-- Sign-in / register form -->
+        <!-- Login / Register Form -->
         <form id="auth-form" onsubmit="return false;">
           <div class="form-group">
-            <label class="form-label" for="auth-username-input" data-i18n="authUsernameLabel">Student ID or student name</label>
-            <input id="auth-username-input" class="form-input" type="text" placeholder="e.g. Student Wu or BMIS-50106070" autocomplete="username" data-i18n-placeholder="authUsernamePlaceholder" />
+            <label class="form-label" for="auth-username-input" data-i18n="auth.username">Student ID or Profile Name</label>
+            <input id="auth-username-input" class="form-input" type="text" placeholder="e.g. 50106070 or Wu Yuxuan" data-i18n-placeholder="auth.usernameInput" autocomplete="username" />
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="auth-password-input" data-i18n="authPasswordLabel">Access password</label>
+            <label class="form-label" for="auth-password-input" data-i18n="auth.password">Password</label>
             <div class="input-with-action">
-              <input id="auth-password-input" class="form-input" type="password" placeholder="Enter your password (demo accounts default to 123456)" autocomplete="current-password" data-i18n-placeholder="authPasswordPlaceholder" />
-              <button id="toggle-auth-pwd-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="Show/hide plain text" data-i18n-title="toggleAuthPwdBtnTitle">👁️</button>
+              <input id="auth-password-input" class="form-input" type="password" placeholder="Enter password" data-i18n-placeholder="auth.passwordInput" autocomplete="current-password" />
+              <button id="toggle-auth-pwd-btn" class="btn-secondary" type="button" style="padding: 0 14px;" title="Show or hide password" data-i18n-title="site.showPassword">👁️</button>
             </div>
           </div>
 
-          <!-- Registration-only field: study discipline -->
+          <!-- Registration-only major fields -->
           <div id="register-major-group" class="form-group" style="display: none;">
-            <label class="form-label" for="auth-major-select" data-i18n="authMajorLabel">Your study discipline</label>
-            <select id="auth-major-select" class="form-select">
-              <option value="law" data-i18n="authMajorLawOption">⚖️ Civil & Commercial Law</option>
-              <option value="cs" data-i18n="authMajorCsOption">💻 Computer Architecture</option>
-              <option value="econ" data-i18n="authMajorEconOption">📈 Econometrics</option>
-              <option value="se" data-i18n="authMajorSeOption">⚙️ Software Engineering</option>
-            </select>
+            <label class="form-label" for="auth-major-select" data-i18n="auth.major">Degree Programme / Major</label>
+            <input id="auth-major-select" class="form-input" type="text" maxlength="120" placeholder="e.g. BSc Business Management &amp; Information Systems" data-i18n-placeholder="auth.majorInput" />
+            <label class="form-label" for="auth-major-zh" data-i18n="workspace.chineseMajor">Alternative Label (optional)</label>
+            <input id="auth-major-zh" class="form-input" type="text" maxlength="120" data-i18n-placeholder="workspace.chineseMajorExample" />
+            <label class="form-label" for="auth-major-en" data-i18n="workspace.englishMajor">Programme Title (English, optional)</label>
+            <input id="auth-major-en" class="form-input" type="text" maxlength="120" placeholder="e.g. Information Management and Information Systems" data-i18n-placeholder="workspace.englishMajorExample" />
+            <p class="form-tip" data-i18n="auth.registerHelp">After creating a profile, manage personal courses and materials in your workspace. Profiles default to private.</p>
           </div>
 
-          <!-- Status banner -->
+          <!-- Feedback banner -->
           <div id="auth-feedback-banner" class="api-status-banner" style="display: none;"></div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px;">
-            <button id="logout-btn" class="btn-secondary text-red" type="button" data-i18n="logoutBtn">
-              Sign out of the current account
+            <button id="logout-btn" class="btn-secondary text-red" type="button" hidden data-i18n="auth.modalLogout">
+              Sign Out
             </button>
-            <button id="submit-auth-btn" class="btn-main" type="button" style="flex: 1;" data-i18n="submitAuthBtn">
-              Sign in now
+            <button id="submit-auth-btn" class="btn-main" type="button" style="flex: 1;">
+              Sign In
             </button>
           </div>
         </form>
@@ -951,28 +935,51 @@
   </div>
 
   <!-- ====================================================================
-       Global HUD command palette (Command Palette Cmd+K / Ctrl+K)
+       Global HUD Command Palette (Cmd+K / Ctrl+K)
        ==================================================================== -->
   <div id="cmd-palette-overlay" class="cmd-palette-overlay" style="display: none;">
     <div class="cmd-palette-modal">
       <div class="cmd-palette-search">
         <span class="cmd-search-icon">🔍</span>
-        <input id="cmd-palette-input" type="text" placeholder="Type a command or search subjects, exam points, identities... (↑↓ to select, Enter to confirm, Esc to close)" autocomplete="off" data-i18n-placeholder="cmdPaletteInputPlaceholder" />
+        <input id="cmd-palette-input" type="text" placeholder="Type a command, subject, concept, or profile... (↑↓ navigate, Enter run, Esc close)" data-i18n-placeholder="commands.search" autocomplete="off" />
         <kbd class="cmd-esc-kbd">ESC</kbd>
       </div>
       <div class="cmd-palette-list" id="cmd-palette-results">
-        <!-- Matching commands rendered by JS -->
+        <!-- Populated dynamically by app.js -->
       </div>
       <div class="cmd-palette-footer">
-        <span data-i18n="cmdPaletteNavHint">Press <kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
-        <span data-i18n="cmdPaletteRunHint">Press <kbd>↵</kbd> to run</span>
-        <span data-i18n="cmdPaletteExitHint">Press <kbd>ESC</kbd> to exit</span>
-        <span style="margin-left: auto; color: var(--primary-500); font-family: var(--font-mono);">JC2001 HUD v2.0</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="commands.navigate">Navigate</span></span>
+        <span><kbd>↵</kbd> <span data-i18n="commands.run">Run</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="commands.close">Close</span></span>
+        <span style="margin-left: auto; color: var(--primary-500); font-family: var(--font-mono);">JC2001 StudyGraph</span>
       </div>
     </div>
   </div>
 
-  <!-- Frontend logic controller (with cache-busting refresh) -->
-  <script src="app.js?v=20261029_i18n_v1"></script>
+  <!-- ====================================================================
+       Sign-in transition overlay and global toast
+       ==================================================================== -->
+  <div id="workspace-transition" class="workspace-transition" role="status" aria-live="polite" aria-hidden="true" hidden>
+    <div class="workspace-transition-card">
+      <div class="workspace-transition-spinner" aria-hidden="true"></div>
+      <h2 class="workspace-transition-title" data-i18n="auth.transitionTitle">Preparing your workspace</h2>
+      <p id="workspace-transition-subline" class="workspace-transition-subline" data-i18n="auth.transitionNote">Restoring your courses and practice records…</p>
+      <div class="workspace-transition-progress" aria-hidden="true">
+        <span class="workspace-transition-progress-bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Frontend Logic Controllers (cache-busted assets) -->
+  <script src="i18n.js?v=20261206_final"></script>
+  <script src="app.js?v=20261206_final"></script>
+  <script src="study-diagrams.js?v=20261206_final"></script>
+  <script src="study-visuals.js?v=20261206_final"></script>
+  <script src="vendor/jsmind/jsmind.js"></script>
+  <script src="outline-map.js?v=20261206_final"></script>
+  <script src="workspace.js?v=20261206_final"></script>
+  <script src="portal-profiles.js?v=20261206_final"></script>
 </body>
 </html>

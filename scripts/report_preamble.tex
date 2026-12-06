@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================================
+% JC2001 Group 5 — Final Technical Report
+% Compliance-critical options (do NOT change without re-measuring page count):
+%   * 12pt                   -> required: "12-point font size"
+%   * margin=2.54cm          -> required: "1 inch on all four sides"
+%   * \onehalfspacing        -> required: "1.5 line spacing"
+%                              (setspace: 18.1pt baseline at 12pt -> 468 words/page)
+%   * single column          -> required: "Single-column layout" (documentclass default)
+% ============================================================================
+\usepackage[a4paper,margin=2.54cm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[unicode,hidelinks,bookmarks=true,bookmarksnumbered=true]{hyperref}
+\usepackage{caption}
+
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{accent}{HTML}{1E40AF}
+
+% --- 1.5 line spacing (official requirement) --------------------------------
+\onehalfspacing
+
+% --- Typographic defaults ---------------------------------------------------
+\captionsetup{font=small,labelfont=bf,skip=6pt,justification=raggedright,singlelinecheck=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\sloppy
+\emergencystretch=3em
+\setlength{\textfloatsep}{18pt plus 4pt minus 4pt}
+\setlength{\floatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+
+% --- Running head / foot ----------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{gray}{JC2001 Software Engineering --- Group 5}}
+\fancyhead[R]{\footnotesize\textcolor{gray}{Final Technical Report}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --- Heading styles ---------------------------------------------------------
+\titleformat{\section}{\Large\bfseries\color{navy}\raggedright}{\thesection}{0.6em}{}[\vspace{2pt}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}\raggedright}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{navy}\raggedright}{\thesubsubsection}{0.5em}{}
+
+% --- Figure / table numbering is chapter-scoped: Figure 3.2, Table 6.4 ------
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+
+% --- Uniform dotted leaders in the Table of Contents -------------------------
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum \c@tocdepth >\z@
+    \addpenalty\@secpenalty
+    \addvspace{0.45em \@plus\p@}%
+    \setlength\@tempdima{1.8em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\leaders\hbox{$\m@th\mkern\@dotsep mu\hbox{.}\mkern\@dotsep mu$}\hfill
+      \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \endgroup
+  \fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{3.9em}{2.4em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{6.5em}{3.2em}}
+\makeatother
+
+% --- Float placement: keep figures on the page they belong to where possible
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+
+\begin{document}
+
+% ============================================================================
+% TITLE PAGE  (official: project title, group number, programme of study,
+%              and the student ID + name of EVERY group member)
+% ============================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.9cm}
+
+{\scshape\large Aberdeen Institute of Data Science and Artificial Intelligence\\
+South China Normal University \& University of Aberdeen\par}
+
+\vspace{0.7cm}
+{\large\bfseries JC2001: Software Engineering \quad---\quad Final Technical Report\par}
+
+\vspace{1.0cm}
+\rule{\textwidth}{1.5pt}\\[0.35cm]
+{\Huge\bfseries\color{navy} StudyGraph\par}
+\vspace{0.15cm}
+{\large\bfseries A Knowledge-Graph-Augmented Option-Level Misconception\\
+Diagnostic and Adaptive Revision System\par}
+\vspace{0.35cm}
+\rule{\textwidth}{1.5pt}\\[0.8cm]
+
+{\large\bfseries Group 5\par}
+\vspace{0.25cm}
+{\large\bfseries Programme of Study: BSc Business Management and Information Systems\par}
+\vspace{0.25cm}
+{\large\bfseries Project Supervisor: Dr.\ Shahzad Mumtaz\par}
+\vspace{0.6cm}
+
+{\normalsize\bfseries Group Members\par}
+\vspace{0.25cm}
+{\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.35cm} c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Member Name} & \textbf{Student ID} & \textbf{Project Role} \\
+\midrule
+Wu Yuxuan      & 50106070 & Project Manager \& Group Lead \\
+Lin Yongtong   & 50106038 & Lead Business Analyst \\
+Zhang Zijian   & 50106035 & Business Analyst \\
+Xie Weixin     & 50106034 & QA \& Report Lead \\
+Wang Sijian    & 50106045 & Software Architect \\
+Jiang Hao      & 50106065 & PoC Lead Developer \\
+Dong Siqin     & 50106060 & PoC Logic \& Data Lead \\
+Xi Yusai       & 50105989 & UI/UX Lead \\
+Liang Zixuan   & 50106037 & Deployment \& Media Lead \\
+Yang Mingjie   & 50106061 & Testing \& Evaluation Lead \\
+Luo Wenxi      & 50106012 & Independent QA \& Data Verification \\
+\bottomrule
+\end{tabularx}
+\par}
+
+\vfill
+{\normalsize
+\textbf{Submission Date:} December 2026\par}
+\end{titlepage}
+
+% ============================================================================
+% FRONT MATTER (roman numerals — does NOT count toward the 40--60 page limit)
+% ============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\section*{Declaration of Originality and AI Governance}
+\phantomsection
+\addcontentsline{toc}{section}{Declaration of Originality and AI Governance}
+
+We, the eleven members of Group~5, declare that this technical report and the accompanying
+\textit{StudyGraph} proof-of-concept software archive are our own original engineering work
+submitted for JC2001 Software Engineering. All external sources, upstream software libraries,
+benchmark datasets and reused algorithms are explicitly cited in the References and in each
+relevant table or figure caption. No unverified external claims or fabricated learner telemetry
+appear anywhere in our deliverables. Individual roles and equal relative-effort declarations
+are recorded on the Title Page roster and in Appendix~A (Group Workload Profile).
+
+\vspace{2pt}
+
+\section*{Executive Abstract}
+\phantomsection
+\addcontentsline{toc}{section}{Executive Abstract}
+
+Undergraduate students preparing for rule-dense examinations across law, computing,
+econometrics and management frequently confront the \textbf{binary feedback trap}:
+conventional question banks mark an answer wrong without attributing which misconception
+rendered the chosen distractor plausible. General-purpose large language models (LLMs) add
+\textbf{answer spoiling}, prematurely disclosing solutions, and \textbf{factual hallucination}
+around statutory deadlines, theorems and quantitative bounds.
+
+We engineered \textbf{StudyGraph}, a single-process, offline-capable web application unifying
+deterministic option-level diagnosis, a SQLite personal workspace and bounded graph-grounded
+concept learning behind one FastAPI server and zero-build ES6+ client (47 paths, 49 HTTP
+operations across seven routers). On the curated diagnostic path, selecting any distractor
+resolves an audited record across 17 questions, nine subjects and 51 traps in $O(1)$ time,
+opening a progressive five-layer \textit{Trap Drawer} beside the visible stem. In Cycle~4, we
+added a seven-table SQLite workspace supporting authenticated profiles, PDF/PPTX/DOCX parsing,
+progressive study notes, an isolated OpenMAIC Node bridge, and a three-topic Computer
+Architecture retrieval prototype with explicit refusal gates.
+
+Our empirical verification spans three layers: (1) 637 Python regression cases across 28
+modules and 114 front-end JavaScript assertions across six suites (751 automated checks
+passing offline with zero warnings); (2) adversarial boundary, race-condition and
+local-security suites confirming zero unhandled HTTP~500 errors; and (3) a controlled offline
+MMLU study across 12 subjects ($n = 1,991$ evaluated from 4,457 stored items), where one-hop
+graph context lifts micro accuracy from 77.95\% to 78.45\% (+0.50~pp) and macro from 77.38\%
+to 77.99\% (+0.60~pp) while exposing noise regressions in Physics ($-1.32$~pp) and US History
+($-1.00$~pp) that justify decoupling live diagnosis from LLM inference.
+
+\clearpage
+\phantomsection
+\pdfbookmark[1]{Contents}{toc}
+\tableofcontents
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+\clearpage
+
+% ============================================================================
+% MAIN MATTER (arabic numerals — this is what the 40--60 page limit measures)
+% ============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}

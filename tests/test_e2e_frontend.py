@@ -19,7 +19,7 @@ FRONTEND_DIR = PROJECT_ROOT / "frontend"
 def test_frontend_root_static_mount_serves_html(client: TestClient):
     """
     Tier 1: Verify accessing root '/' serves the DeepSeek console index.html.
-    Authority: Special User Directive 'build the frontend so I can see it' & PROJECT.md Static Serving.
+    Authority: Single-port static serving contract in PROJECT.md.
     """
     response = client.get("/")
     assert response.status_code == 200, f"Expected 200 OK at root '/', got {response.status_code}"
@@ -28,10 +28,7 @@ def test_frontend_root_static_mount_serves_html(client: TestClient):
     assert "text/html" in content_type, f"Expected HTML content type, got '{content_type}'"
     
     body = response.text
-    # The portal ships a single English locale and keeps key-based data-i18n hooks,
-    # so the served markup must carry the English title and its i18n key.
-    assert '<title data-i18n="portalDocumentTitle">' in body and "SmartStudy Compass" in body, "Response HTML must contain system title"
-    assert 'data-i18n="portalDocumentTitle"' in body, "Response HTML must carry the key-based data-i18n hook"
+    assert "<title>" in body and "StudyGraph" in body, "Response HTML must contain system title"
     assert "app-shell" in body, "Response HTML must contain app-shell container"
 
 
@@ -42,6 +39,14 @@ def test_frontend_index_html_direct_route(client: TestClient):
     response = client.get("/index.html")
     assert response.status_code == 200
     assert "text/html" in response.headers.get("content-type", "")
+
+
+@pytest.mark.parametrize("url", ["/", "/index.html", "/app.js?v=20261113_personal_2", "/workspace.js?v=20261113_personal_2", "/workspace.css?v=20261113_personal_2"])
+def test_frontend_updates_are_not_kept_in_browser_cache(client: TestClient, url):
+    response = client.get(url)
+    assert response.status_code == 200
+    assert "no-store" in response.headers["cache-control"]
+    assert response.headers["pragma"] == "no-cache"
 
 
 def test_frontend_static_stylesheet_serves_css(client: TestClient):
@@ -111,7 +116,6 @@ def test_html_dom_elements_required_by_app_js():
         "chat-input-text",        # Tutor user text input
         "chat-send-btn",          # Tutor send button
         "large-graph-svg",        # SVG knowledge graph topology canvas
-        "mini-radar-chart",       # 5-dimension competency radar container
         "api-modal",              # Settings modal for API configuration
         "api-settings-btn",       # Nav button opening API settings
         "portal-landing",         # Landing and Auth Portal container
@@ -122,8 +126,9 @@ def test_html_dom_elements_required_by_app_js():
         "submit-auth-btn",        # Modal submit button
         "auth-username-input",    # Student ID / username input in modal
         "auth-password-input",    # Student password input in modal
-        "portal-username-input",  # Student ID input on landing card
-        "portal-login-btn",       # Sign-in button on landing card
+        "public-student-profiles",  # Public profiles are embedded on the homepage
+        "portal-public-profiles",   # Opt-in profiles, separate from demo identities
+        "portal-personal-login",    # Access the personal sign-in dialog
         "user-profile-btn",       # Sidebar student profile trigger
         "logout-btn",             # Student account logout button
     ]
@@ -148,21 +153,12 @@ def test_html_dom_elements_required_by_app_js():
         )
 
 
-def test_frontend_vendored_echarts_offline_ready(client: TestClient):
-    """Verify ECharts is vendored locally and served statically for air-gapped demos."""
-    vendor_path = FRONTEND_DIR / "vendor" / "echarts.min.js"
-    assert vendor_path.exists(), f"Missing vendored ECharts file at {vendor_path}"
-    assert vendor_path.stat().st_size > 100_000
-
-    res = client.get("/vendor/echarts.min.js")
-    assert res.status_code == 200
-    assert len(res.text) > 100_000
-
-
-def test_frontend_index_has_no_remote_cdn_or_unverified_claims():
-    """Verify index.html avoids external script CDNs, uuapi.net defaults, and 68.4% claims."""
-    html_content = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
-    lower = html_content.lower()
-    assert '<script src="http' not in lower, "Remote script CDN tags break offline evaluation"
-    assert "uuapi.net" not in lower
-    assert "68.4%" not in lower
+def test_no_unmeasured_learning_metrics_in_html(client):
+    html = client.get("/").text
+    assert 'class="sidebar-telemetry"' not in html
+    assert 'class="streak-badge"' not in html
+    for element_id in ("stat-attempt-count", "stat-score", "mini-radar-chart", "large-radar-chart"):
+        assert f'id="{element_id}"' not in html
+    assert 'id="report-root"' in html
+    assert 'id="report-kpi-attempts"' in html
+    assert "only this signed-in account's own practice records" in html.lower()

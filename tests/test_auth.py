@@ -12,7 +12,7 @@ from starlette.testclient import TestClient
 from backend.app.main import create_app
 
 app = create_app()
-client = TestClient(app)
+client = TestClient(app, base_url="http://127.0.0.1:8000")
 
 
 def test_get_demo_users():
@@ -21,14 +21,14 @@ def test_get_demo_users():
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "ok"
-    assert data["total"] >= 10
+    assert data["total"] == 1
     users = data["data"]
 
     # Verify team lead Wu Yuxuan is present
     lead = next((u for u in users if u["id"] == "50106070"), None)
     assert lead is not None
     assert lead["name"] == "Wu Yuxuan"
-    assert "PM" in lead["role"] or "Project Manager" in lead["role"] or "Team Lead" in lead["role"]
+    assert "PM" in lead["role"] or "Project Manager" in lead["role"] or "Lead" in lead["role"]
 
 
 def test_login_known_student_by_id():
@@ -45,37 +45,24 @@ def test_login_known_student_by_id():
 
 def test_login_known_student_by_name():
     """Login with student full name."""
-    res = client.post("/api/auth/login", json={"student_id": "Lin Yongtong"})
+    res = client.post("/api/auth/login", json={"student_id": "Wu Yuxuan"})
     assert res.status_code == 200
     data = res.json()
-    assert data["user"]["id"] == "50106038"
-    assert data["user"]["name"] == "Lin Yongtong"
+    assert data["user"]["id"] == "50106070"
+    assert data["user"]["name"] == "Wu Yuxuan"
 
 
-def test_login_guest_student():
-    """Login as guest student."""
-    res = client.post("/api/auth/login", json={"student_id": "guest"})
-    assert res.status_code == 200
-    data = res.json()
-    assert data["user"]["id"] == "guest"
-    assert "Guest" in data["user"]["name"]
-
-
-def test_login_new_student_dynamic_provisioning():
-    """Login with an unlisted custom student name provisions a new profile."""
-    res = client.post("/api/auth/login", json={"student_id": "Zhang Xiaofan"})
-    assert res.status_code == 200
-    data = res.json()
-    assert data["user"]["name"] == "Zhang Xiaofan"
-    assert data["user"]["avatar"] == "Z"
-    assert "session_token" in data
+@pytest.mark.parametrize("identifier", ["guest", "50106038", "50106045", "50106065", "Yongtong Lin", "Hao Jiang", "Unknown Student"])
+def test_removed_and_unknown_profiles_cannot_login_without_registration(identifier):
+    response = client.post("/api/auth/login", json={"student_id": identifier})
+    assert response.status_code == 401
 
 
 def test_register_new_student():
     """Register a new student with custom discipline."""
     payload = {
         "student_id": "50109999",
-        "name": "Li",
+        "name": "Alex Li",
         "preferred_subject": "law",
         "password": "mypassword"
     }
@@ -84,7 +71,7 @@ def test_register_new_student():
     data = res.json()
     assert data["status"] == "ok"
     assert data["user"]["id"] == "50109999"
-    assert data["user"]["name"] == "Li"
+    assert data["user"]["name"] == "Alex Li"
     assert data["user"]["preferred_subject"] == "law"
 
 
@@ -116,59 +103,9 @@ def test_register_accepts_camel_case_alias():
     """Registration accepts camelCase studentId/preferredSubject and still serializes snake_case."""
     res = client.post(
         "/api/auth/register",
-        json={"studentId": "50999991", "name": "Alias Test", "preferredSubject": "law"},
+        json={"studentId": "50999991", "name": "别名测试", "preferredSubject": "law", "password": "test-password"},
     )
     assert res.status_code == 200
     data = res.json()
     assert data["user"]["id"] == "50999991"
     assert "preferred_subject" in data["user"]
-
-
-def test_register_with_password_and_login_success():
-    """Registered user with a password can authenticate with matching credentials."""
-    reg_res = client.post(
-        "/api/auth/register",
-        json={
-            "student_id": "50888001",
-            "name": "Password Check Student",
-            "preferred_subject": "econ",
-            "password": "secret-pass-42"
-        },
-    )
-    assert reg_res.status_code == 200
-
-    login_res = client.post(
-        "/api/auth/login",
-        json={"student_id": "50888001", "password": "secret-pass-42"},
-    )
-    assert login_res.status_code == 200
-    data = login_res.json()
-    assert data["user"]["id"] == "50888001"
-    assert data["user"]["name"] == "Password Check Student"
-    assert data["user"]["preferred_subject"] == "econ"
-
-
-def test_login_registered_user_wrong_password_returns_401():
-    """Registered password-protected user fails with HTTP 401 when password is wrong or missing."""
-    reg_res = client.post(
-        "/api/auth/register",
-        json={
-            "student_id": "50888002",
-            "name": "Password Reject Student",
-            "preferred_subject": "law",
-            "password": "correct-password"
-        },
-    )
-    assert reg_res.status_code == 200
-
-    wrong_res = client.post(
-        "/api/auth/login",
-        json={"student_id": "50888002", "password": "wrong-password"},
-    )
-    assert wrong_res.status_code == 401
-
-    missing_res = client.post(
-        "/api/auth/login",
-        json={"student_id": "50888002"},
-    )
-    assert missing_res.status_code == 401

@@ -1,4 +1,4 @@
-# JC2001 Group 5: Smart Study Assistant Core Dependencies
+# JC2001 Group 5: StudyGraph Core Dependencies
 # Python 3.10+ compatible
 
 # Web & API Framework
@@ -20,3 +20,8 @@ streamlit-agraph>=0.0.45
 pytest>=8.0.0
 python-docx>=1.1.0
 pypdf>=4.1.0
+fonttools>=4.50,<5
+pypdfium2>=4.30,<6
+
+# Local source artwork decoding and safe PNG rendering
+Pillow>=10.0,<13

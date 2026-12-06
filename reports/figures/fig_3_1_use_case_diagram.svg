@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 630" width="940" height="630" font-family="Arial, Helvetica, sans-serif">
+  <rect width="940" height="630" fill="#ffffff" />
+  <text x="470" y="28" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Figure 3.1: UML 2.5 Use Case Diagram — StudyGraph System Boundary (Actors &amp; UC-01 to UC-12)</text>
+
+  <rect x="215" y="48" width="510" height="555" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2" />
+  <text x="470" y="70" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#0f172a">StudyGraph System Boundary (http://127.0.0.1:8000)</text>
+
+  <circle cx="72" cy="128" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="72" y1="141" x2="72" y2="176" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="50" y1="154" x2="94" y2="154" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="72" y1="176" x2="54" y2="198" stroke="#1d4ed8" stroke-width="2" />
+  <line x1="72" y1="176" x2="90" y2="198" stroke="#1d4ed8" stroke-width="2" />
+  <text x="72" y="216" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Independent Learner</text>
+
+  <circle cx="72" cy="306" r="13" fill="#ecfdf5" stroke="#047857" stroke-width="2" />
+  <line x1="72" y1="319" x2="72" y2="354" stroke="#047857" stroke-width="2" />
+  <line x1="50" y1="332" x2="94" y2="332" stroke="#047857" stroke-width="2" />
+  <line x1="72" y1="354" x2="54" y2="376" stroke="#047857" stroke-width="2" />
+  <line x1="72" y1="354" x2="90" y2="376" stroke="#047857" stroke-width="2" />
+  <text x="72" y="394" font-size="12" font-weight="bold" text-anchor="middle" fill="#065f46">Returning Learner /</text>
+  <text x="72" y="410" font-size="12" font-weight="bold" text-anchor="middle" fill="#065f46">Document Owner</text>
+
+  <circle cx="72" cy="496" r="13" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <line x1="72" y1="509" x2="72" y2="544" stroke="#b45309" stroke-width="2" />
+  <line x1="50" y1="522" x2="94" y2="522" stroke="#b45309" stroke-width="2" />
+  <line x1="72" y1="544" x2="54" y2="566" stroke="#b45309" stroke-width="2" />
+  <line x1="72" y1="544" x2="90" y2="566" stroke="#b45309" stroke-width="2" />
+  <text x="72" y="584" font-size="12" font-weight="bold" text-anchor="middle" fill="#92400e">Public Guest Reader</text>
+
+  <circle cx="858" cy="165" r="13" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2" />
+  <line x1="858" y1="178" x2="858" y2="213" stroke="#6d28d9" stroke-width="2" />
+  <line x1="836" y1="191" x2="880" y2="191" stroke="#6d28d9" stroke-width="2" />
+  <line x1="858" y1="213" x2="840" y2="235" stroke="#6d28d9" stroke-width="2" />
+  <line x1="858" y1="213" x2="876" y2="235" stroke="#6d28d9" stroke-width="2" />
+  <text x="858" y="253" font-size="12" font-weight="bold" text-anchor="middle" fill="#5b21b6">Content Author</text>
+
+  <circle cx="858" cy="400" r="13" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+  <line x1="858" y1="413" x2="858" y2="448" stroke="#b91c1c" stroke-width="2" />
+  <line x1="836" y1="426" x2="880" y2="426" stroke="#b91c1c" stroke-width="2" />
+  <line x1="858" y1="448" x2="840" y2="470" stroke="#b91c1c" stroke-width="2" />
+  <line x1="858" y1="448" x2="876" y2="470" stroke="#b91c1c" stroke-width="2" />
+  <text x="858" y="488" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">Reviewer / Examiner</text>
+
+  <ellipse cx="348" cy="112" rx="112" ry="23" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+  <text x="348" y="116" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">UC-02 Practice Seed Quiz</text>
+
+  <ellipse cx="600" cy="112" rx="105" ry="23" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="600" y="116" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#991b1b">UC-01 Trap Diagnosis</text>
+
+  <ellipse cx="348" cy="180" rx="112" ry="23" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+  <text x="348" y="184" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">UC-03 Socratic Follow-up</text>
+
+  <ellipse cx="600" cy="180" rx="105" ry="23" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="600" y="184" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#5b21b6">UC-04 Explore Graph Map</text>
+
+  <ellipse cx="348" cy="248" rx="112" ry="23" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+  <text x="348" y="252" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#065f46">UC-05 Bounded Concept Query</text>
+
+  <ellipse cx="600" cy="248" rx="105" ry="23" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text x="600" y="252" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#92400e">UC-11 Validate Pack (CLI)</text>
+
+  <ellipse cx="348" cy="316" rx="112" ry="23" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" />
+  <text x="348" y="320" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#065f46">UC-06 Authenticate &amp; Profile</text>
+
+  <ellipse cx="600" cy="316" rx="105" ry="23" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" />
+  <text x="600" y="320" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#065f46">UC-07 Upload &amp; Parse Slides</text>
+
+  <ellipse cx="348" cy="386" rx="112" ry="23" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" />
+  <text x="348" y="390" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#065f46">UC-08 Synthesise Study Guide</text>
+
+  <ellipse cx="600" cy="386" rx="105" ry="23" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" />
+  <text x="600" y="390" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#065f46">UC-09 Plan Curriculum (IPC)</text>
+
+  <ellipse cx="348" cy="458" rx="112" ry="23" fill="#f1f5f9" stroke="#334155" stroke-width="1.8" />
+  <text x="348" y="462" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">UC-10 Toggle EN/ZH &amp; Theme</text>
+
+  <ellipse cx="600" cy="530" rx="112" ry="23" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text x="600" y="534" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#92400e">UC-12 Read Public Profile &amp; Audit</text>
+
+  <line x1="100" y1="150" x2="236" y2="112" stroke="#1d4ed8" stroke-width="1.6" />
+  <line x1="100" y1="158" x2="236" y2="180" stroke="#1d4ed8" stroke-width="1.6" />
+  <line x1="100" y1="168" x2="236" y2="248" stroke="#1d4ed8" stroke-width="1.6" />
+  <polyline points="100,174 185,174 185,458 236,458" fill="none" stroke="#475569" stroke-width="1.4" />
+
+  <line x1="100" y1="330" x2="236" y2="316" stroke="#047857" stroke-width="1.6" />
+  <line x1="100" y1="342" x2="236" y2="386" stroke="#047857" stroke-width="1.6" />
+
+  <line x1="100" y1="528" x2="488" y2="530" stroke="#b45309" stroke-width="1.6" />
+
+  <line x1="832" y1="198" x2="705" y2="248" stroke="#6d28d9" stroke-width="1.6" />
+  <line x1="832" y1="432" x2="712" y2="526" stroke="#b91c1c" stroke-width="1.6" />
+
+  <path d="M 460.00 112.00 L 467.00 112.00 M 471.00 112.00 L 478.00 112.00 M 482.00 112.00 L 485.84 112.00" fill="none" stroke="#dc2626" stroke-width="1.8" /><polygon points="484.23,117.03 495.00,112.00 484.23,106.97" fill="#475569" /><text x="477" y="100" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#dc2626">«include»</text>
+
+  <path d="M 448.00 170.00 L 454.52 167.45 M 458.24 165.99 L 464.76 163.43 M 468.48 161.98 L 475.00 159.42 M 478.73 157.96 L 485.24 155.41 M 488.97 153.95 L 495.49 151.40 M 499.21 149.94 L 505.73 147.38 M 509.45 145.93 L 515.97 143.37 M 519.69 141.91 L 526.21 139.36 M 529.94 137.90 L 536.45 135.35" fill="none" stroke="#475569" stroke-width="1.8" /><polygon points="536.80,140.61 545.00,132.00 533.14,131.25" fill="#475569" /><rect x="466" y="138" width="60" height="16" rx="3" fill="#f8fafc" />
+  <text x="496" y="150" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#475569">«extend»</text>
+
+  <path d="M 600.00 135.00 L 600.00 142.00 M 600.00 146.00 L 600.00 147.84" fill="none" stroke="#7c3aed" stroke-width="1.8" /><polygon points="594.97,146.23 600.00,157.00 605.03,146.23" fill="#475569" /><text x="646" y="150" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#5b21b6">«include»</text>
+
+  <path d="M 495.00 386.00 L 488.00 386.00 M 484.00 386.00 L 477.00 386.00 M 473.00 386.00 L 469.16 386.00" fill="none" stroke="#047857" stroke-width="1.8" /><polygon points="470.77,380.97 460.00,386.00 470.77,391.03" fill="#475569" /><text x="477" y="374" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#065f46">«extend»</text>
+
+  <path d="M 508.00 330.00 L 501.81 333.26 M 498.27 335.12 L 492.07 338.38 M 488.53 340.25 L 482.34 343.51 M 478.80 345.37 L 472.60 348.63 M 469.06 350.49 L 462.87 353.75 M 459.33 355.62 L 453.14 358.88 M 449.60 360.74 L 443.40 364.00" fill="none" stroke="#047857" stroke-width="1.8" /><polygon points="439.19,360.53 432.00,370.00 443.87,369.43" fill="#475569" /><rect x="438" y="340" width="60" height="16" rx="3" fill="#f8fafc" />
+  <text x="468" y="352" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#065f46">«include»</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="560" fill="#f8fafc" rx="10" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="460" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Figure 5.1: StudyGraph Software Package &amp; Repository Module Structure</text>
+  <text x="460" y="52" text-anchor="middle" font-size="12" fill="#475569">Single-origin FastAPI monolith (backend/app/), zero-build SPA (frontend/), OpenMAIC IPC bridge, and tests (tests/)</text>
+
+  
+  <rect x="26" y="72" width="230" height="290" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <rect x="26" y="72" width="230" height="32" rx="8" fill="#2563eb" />
+  <text x="141" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">frontend/ (Zero-Build SPA)</text>
+  <rect x="38" y="116" width="206" height="48" rx="5" fill="#ffffff" stroke="#93c5fd" />
+  <text x="48" y="136" font-size="12" font-weight="bold" fill="#1e3a8a">index.html &amp; retrieval.html</text>
+  <text x="48" y="153" font-size="11" fill="#475569">Portal, Console &amp; Concept Learning</text>
+  <rect x="38" y="174" width="206" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" />
+  <text x="48" y="194" font-size="12" font-weight="bold" fill="#1e3a8a">app.js, workspace.js, i18n.js</text>
+  <text x="48" y="211" font-size="11" fill="#475569">EN-default UI + AbortController</text>
+  <text x="48" y="226" font-size="11" fill="#475569">Profile Auth, Guides &amp; Quiz Flow</text>
+  <rect x="38" y="246" width="206" height="50" rx="5" fill="#ffffff" stroke="#93c5fd" />
+  <text x="48" y="266" font-size="12" font-weight="bold" fill="#1e3a8a">outline-map.js, study-*.js</text>
+  <text x="48" y="283" font-size="11" fill="#475569">jsMind, KaTeX, SVG Plots</text>
+  <rect x="38" y="306" width="206" height="44" rx="5" fill="#ffffff" stroke="#93c5fd" />
+  <text x="48" y="326" font-size="12" font-weight="bold" fill="#1e3a8a">style.css &amp; vendor/</text>
+  <text x="48" y="341" font-size="11" fill="#475569">ECharts, KaTeX, jsMind (offline)</text>
+
+  
+  <rect x="276" y="72" width="420" height="466" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+  <rect x="276" y="72" width="420" height="32" rx="8" fill="#15803d" />
+  <text x="486" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">backend/app/ (FastAPI ASGI Monolith)</text>
+
+  <rect x="292" y="114" width="388" height="48" rx="6" fill="#ffffff" stroke="#86efac" />
+  <text x="304" y="134" font-size="12" font-weight="bold" fill="#14532d">main.py &amp; config.py</text>
+  <text x="304" y="151" font-size="11" fill="#475569">Mounts 7 routers (/api/*) + StaticFiles("/", html=True)</text>
+
+  <rect x="292" y="172" width="388" height="92" rx="6" fill="#dcfce7" stroke="#4ade80" />
+  <text x="304" y="191" font-size="12" font-weight="bold" fill="#14532d">routers/ (7 Routers · 47 Paths · 49 HTTP Ops)</text>
+  <text x="304" y="211" font-size="11.5" fill="#166534">• quiz.py (1) · diagnose.py (1) · reports.py (2) · health.py (2)</text>
+  <text x="304" y="229" font-size="11.5" fill="#166534">• auth.py (3) · retrieval.py (5) · workspace.py (35)</text>
+  <text x="304" y="249" font-size="11" fill="#475569">Strict Pydantic v2 boundary contracts (CamelModel aliases)</text>
+
+  <rect x="292" y="274" width="388" height="122" rx="6" fill="#dcfce7" stroke="#4ade80" />
+  <text x="304" y="294" font-size="12" font-weight="bold" fill="#14532d">services/ (Domain Logic, Parsers &amp; Scheduling)</text>
+  <text x="304" y="314" font-size="11.5" fill="#166534">• diagnostic_service.py (DI quiz_repo) · quiz_service.py · report_service.py</text>
+  <text x="304" y="332" font-size="11.5" fill="#166534">• workspace_store.py (SQLite) · workspace_guide.py · workspace_ai.py</text>
+  <text x="304" y="350" font-size="11.5" fill="#166534">• document_understanding.py · teaching_planner.py · openmaic_runtime.py</text>
+  <text x="304" y="368" font-size="11.5" fill="#166534">• question_parser.py · retrieval_service.py · deeptutor_order.py</text>
+
+  <rect x="292" y="406" width="388" height="118" rx="6" fill="#ffffff" stroke="#86efac" />
+  <text x="304" y="426" font-size="12" font-weight="bold" fill="#14532d">models/ &amp; data/ (Verified Schemas &amp; Seed Assets)</text>
+  <text x="304" y="446" font-size="11.5" fill="#1e293b">• models/{common,quiz,diagnose,reports,auth,workspace,retrieval}.py</text>
+  <text x="304" y="464" font-size="11.5" fill="#1e293b">• data/seed_questions.py (17 items, 9 subjects, 51 TrapDetails)</text>
+  <text x="304" y="482" font-size="11.5" fill="#1e293b">• data/retrieval_graph.json (12 nodes, 9 edges, 3 CS topics)</text>
+  <text x="304" y="500" font-size="11.5" fill="#1e293b">• data/teaching/ &amp; data/retrieval_lessons.json</text>
+
+  
+  <rect x="716" y="72" width="178" height="145" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" />
+  <rect x="716" y="72" width="178" height="32" rx="8" fill="#7c3aed" />
+  <text x="805" y="93" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">integrations/openmaic/</text>
+  <text x="728" y="126" font-size="11.5" fill="#1e293b">• worker.mjs IPC bridge</text>
+  <text x="728" y="145" font-size="11.5" fill="#1e293b">• @openmaic/generation</text>
+  <text x="728" y="164" font-size="11.5" fill="#475569">  v0.3.32 (verified ready)</text>
+  <text x="728" y="185" font-size="11" fill="#5b21b6">Python owns LLM callbacks</text>
+
+  <rect x="716" y="232" width="178" height="145" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <rect x="716" y="232" width="178" height="32" rx="8" fill="#d97706" />
+  <text x="805" y="253" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">scripts/ &amp; graphrag_final/</text>
+  <text x="728" y="286" font-size="11.5" fill="#1e293b">• validate_question_pack.py</text>
+  <text x="728" y="305" font-size="11.5" fill="#1e293b">• systematic_eval_engine.py</text>
+  <text x="728" y="324" font-size="11.5" fill="#1e293b">• build_final_report.py</text>
+  <text x="728" y="343" font-size="11.5" fill="#475569">• 12 MMLU CSVs (4,457 items)</text>
+
+  <rect x="716" y="392" width="178" height="146" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <rect x="716" y="392" width="178" height="32" rx="8" fill="#dc2626" />
+  <text x="805" y="413" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">tests/ (751 Automated Checks)</text>
+  <text x="728" y="446" font-size="11.5" fill="#1e293b">• 28 Python modules (637)</text>
+  <text x="728" y="465" font-size="11.5" fill="#1e293b">• 6 Node UI modules (114)</text>
+  <text x="728" y="484" font-size="11.5" fill="#475569">• Zero external network calls</text>
+  <text x="728" y="505" font-size="11.5" font-weight="bold" fill="#047857">All 751 Pass (0 Failures)</text>
+</svg>

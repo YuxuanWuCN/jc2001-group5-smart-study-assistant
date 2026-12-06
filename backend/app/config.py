@@ -1,5 +1,5 @@
 """
-JC2001 Smart Study Assistant - Application Configuration
+JC2001 StudyGraph - Application Configuration
 """
 
 import os
@@ -12,8 +12,8 @@ load_dotenv(BASE_DIR / ".env")
 
 class Settings:
     """Application runtime configuration settings."""
-    PROJECT_NAME: str = "JC2001 Smart Study Assistant System PoC MVP"
-    SERVICE_ID: str = "smartstudy-poc"
+    PROJECT_NAME: str = "StudyGraph: Knowledge-Graph Misconception Diagnostic & Adaptive Revision System"
+    SERVICE_ID: str = "studygraph-poc"
     VERSION: str = "1.0.0"
     
     HOST: str = os.getenv("HOST", "127.0.0.1")

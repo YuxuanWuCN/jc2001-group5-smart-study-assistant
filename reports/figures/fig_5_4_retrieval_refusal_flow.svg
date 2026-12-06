@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="520" fill="#ffffff" />
+  <text x="450" y="30" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">Figure 5.4: Bounded Concept Learning (/retrieval.html) — Lexical Guard &amp; Refusal Decision Tree</text>
+  <text x="450" y="50" font-size="12" text-anchor="middle" fill="#475569">Corpus cycle4-cs-three-topics (tlb, cache, pipeline · 12 GraphFact Nodes · 9 Edges · SHA-256 6f77b66b...)</text>
+
+  <rect x="36" y="82" width="205" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+  <text x="138" y="108" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">1. Request Input</text>
+  <text x="138" y="128" font-size="11.5" text-anchor="middle" fill="#334155">POST /api/retrieval/{compare,learn}</text>
+  <text x="138" y="144" font-size="11" text-anchor="middle" fill="#475569">NFKC normalise + casefold</text>
+
+  <line x1="241.00" y1="116.00" x2="277.83" y2="116.00" stroke="#1e293b" stroke-width="2.0" /><polygon points="276.03,121.59 288.00,116.00 276.03,110.41" fill="#1e293b" /><rect x="290" y="82" width="215" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="397" y="108" font-size="13" font-weight="bold" text-anchor="middle" fill="#92400e">2. Subject Scope Guard</text>
+  <text x="397" y="128" font-size="11.5" text-anchor="middle" fill="#334155">subject in {"cs", "computer_science"}</text>
+
+  <line x1="397.00" y1="150.00" x2="397.00" y2="185.83" stroke="#dc2626" stroke-width="2.0" /><polygon points="391.41,184.03 397.00,196.00 402.59,184.03" fill="#1e293b" /><text x="407" y="178" font-size="11" font-weight="bold" fill="#991b1b">Else</text>
+  <rect x="288" y="198" width="218" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="397" y="222" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#991b1b">Refusal: unsupported_subject</text>
+  <text x="397" y="242" font-size="11" text-anchor="middle" fill="#7f1d1d">Zero retrieval (evidence = [])</text>
+
+  <line x1="505.00" y1="116.00" x2="543.83" y2="116.00" stroke="#047857" stroke-width="2.0" /><polygon points="542.03,121.59 554.00,116.00 542.03,110.41" fill="#1e293b" /><text x="530" y="106" font-size="11" font-weight="bold" text-anchor="middle" fill="#047857">CS OK</text>
+
+  <rect x="556" y="82" width="308" height="68" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" />
+  <text x="710" y="108" font-size="13" font-weight="bold" text-anchor="middle" fill="#5b21b6">3. Topic Alias Word-Boundary Match</text>
+  <text x="710" y="128" font-size="11.5" text-anchor="middle" fill="#334155">Matches against {tlb, cache, pipeline}</text>
+
+  <line x1="600.00" y1="150.00" x2="600.00" y2="185.83" stroke="#dc2626" stroke-width="2.0" /><polygon points="594.41,184.03 600.00,196.00 605.59,184.03" fill="#1e293b" /><text x="590" y="178" font-size="11" font-weight="bold" text-anchor="end" fill="#991b1b">0 topics</text>
+  <rect x="520" y="198" width="162" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="601" y="222" font-size="12" font-weight="bold" text-anchor="middle" fill="#991b1b">Withheld: no_match</text>
+  <text x="601" y="242" font-size="11" text-anchor="middle" fill="#7f1d1d">Incl. 1 FN paraphrase</text>
+
+  <line x1="806.00" y1="150.00" x2="806.00" y2="185.83" stroke="#d97706" stroke-width="2.0" /><polygon points="800.41,184.03 806.00,196.00 811.59,184.03" fill="#1e293b" /><text x="814" y="178" font-size="11" font-weight="bold" fill="#92400e">&gt;=2 topics</text>
+  <rect x="738" y="198" width="138" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="807" y="222" font-size="12" font-weight="bold" text-anchor="middle" fill="#92400e">ambiguous_query</text>
+  <text x="807" y="242" font-size="11" text-anchor="middle" fill="#78350f">Ask 1 topic</text>
+
+  <line x1="710.00" y1="150.00" x2="710.00" y2="289.79" stroke="#047857" stroke-width="2.4" /><polygon points="703.30,287.64 710.00,302.00 716.70,287.64" fill="#047857" /><rect x="684" y="266" width="52" height="18" rx="3" fill="#ecfdf5" />
+  <text x="710" y="279" font-size="11" font-weight="bold" text-anchor="middle" fill="#047857">1 topic</text>
+
+  <rect x="52" y="304" width="806" height="96" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="2" />
+  <text x="455" y="328" font-size="13" font-weight="bold" text-anchor="middle" fill="#065f46">4. 1 Topic Matched -&gt; Bounded BFS (max_hops &lt;= 2, top_k &lt;= 5) &amp; LearningService Scope Gate</text>
+  <text x="455" y="352" font-size="11.5" text-anchor="middle" fill="#1e293b">/compare (RetrievalService): generation_mode_used = "template" (or live_no_key); cited [node_id] facts.</text>
+  <text x="455" y="374" font-size="11.5" text-anchor="middle" fill="#475569">/learn (LearningService): outside_learning_scope() blocks homonyms ("sales pipeline", "browser cache") -&gt; out_of_scope.</text>
+
+  <rect x="52" y="422" width="806" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="455" y="446" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">12-Case RetrievalService Audit: 6 TP (matched) · 4 TN (no_match / unsupported / ambiguous) · 1 FP ("sales pipeline") · 1 FN</text>
+  <text x="455" y="468" font-size="11.5" text-anchor="middle" fill="#475569">Lexical collision ("sales pipeline") fails FP in /compare and is caught explicitly by /learn out_of_scope.</text>
+</svg>

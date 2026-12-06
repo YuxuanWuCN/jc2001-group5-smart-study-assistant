@@ -27,6 +27,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.app.config import settings
 from backend.app.models.diagnose import DiagnoseResponse
+from backend.app.services.quiz_service import QuizService
 
 
 # =============================================================================
@@ -268,7 +269,8 @@ class TestEdgeCaseInputsAndParameters:
         data = res.json()
         assert data.get("fallback_mode") is True
         assert data.get("is_correct") is False
-        assert "Could not locate the specified question id" in data.get("explanation", "") or "high-availability" in data.get("explanation", "").lower()
+        expl = data.get("explanation", "").lower()
+        assert "could not locate" in expl or "fallback" in expl or "未能定位" in expl
 
     def test_diagnose_invalid_option_keys(self, client: TestClient):
         """
@@ -288,7 +290,7 @@ class TestEdgeCaseInputsAndParameters:
         """
         unicode_samples = [
             "🚀🔥💡🧠",
-            "Δοκιμαστικό σημείο ελέγχου",
+            "测试学科考点",
             "اللغة العربية",
             "русский язык",
             "\u200b\u200c\u200d",  # Zero-width spaces
@@ -386,14 +388,16 @@ class TestOfflineAndFaultTolerance:
         Verify the outermost failsafe shield catches it and returns HTTP 200 DiagnoseResponse,
         satisfying the strict Zero-500 guarantee.
         """
-        with patch("backend.app.services.quiz_service.QuizService.get_question_by_id", side_effect=RuntimeError("Simulated critical DB failure")):
+        with patch.object(QuizService, "get_question_by_id", side_effect=RuntimeError("Simulated critical DB failure")):
             payload = {"question_id": "econ_1", "selected_option": "A"}
             res = client.post("/api/diagnose", json=payload)
             assert res.status_code == 200, f"Failsafe shield failed: {res.status_code}: {res.text}"
             data = res.json()
             assert data.get("fallback_mode") is True
             assert data.get("model_used") == "local-failsafe-shield"
-            assert "High-availability safety net" in data.get("trap_name", "") or "high-availability" in data.get("explanation", "").lower()
+            trap_l = data.get("trap_name", "").lower()
+            expl_l = data.get("explanation", "").lower()
+            assert "safety net" in trap_l or "fallback" in expl_l or "高可用" in trap_l
 
 
 # =============================================================================

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 550" width="940" height="550" font-family="Arial, Helvetica, sans-serif">
+  <rect width="940" height="550" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="470" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Figure 6.1: StudyGraph Four-Tier Automated Testing Pyramid (637 Python + 114 Node = 751 Checks)</text>
+  <text x="470" y="54" text-anchor="middle" font-size="12" fill="#475569">100% Isolated Offline Execution (FastAPI TestClient + SQLite tmp_path + Node test runner) · 0 Failures · 0 Warnings</text>
+
+  <polygon points="225,80 715,80 765,170 175,170" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
+  <text x="470" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Tier 4: Adversarial, Security &amp; Stress (58 cases)</text>
+  <text x="470" y="129" text-anchor="middle" font-size="11.5" fill="#fee2e2">adversarial_backend (38) · empirical_stress (12) · local_security (8)</text>
+  <text x="470" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">SQL/XSS Injection, Boundary Overflow, Type Confusion</text>
+
+  <polygon points="175,180 765,180 815,270 125,270" fill="#d97706" stroke="#92400e" stroke-width="2" />
+  <text x="470" y="208" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Tier 3: E2E Static Mount, OpenMAIC Bridge &amp; Document Parsing (54 cases)</text>
+  <text x="470" y="229" text-anchor="middle" font-size="11.5" fill="#fef3c7">e2e_frontend (12) · document_understanding (19) · openmaic_runtime (7) · cors (16)</text>
+  <text x="470" y="250" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">Single-Port Assets, No-Store Cache, Worker IPC &amp; Parsing Errors</text>
+
+  <polygon points="125,280 815,280 865,370 75,370" fill="#2563eb" stroke="#1e40af" stroke-width="2" />
+  <text x="470" y="308" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">Tier 2: REST API, SQLite Workspace, Guide Scheduler &amp; Frontend CJS (407 cases)</text>
+  <text x="470" y="329" text-anchor="middle" font-size="11.5" fill="#dbeafe">workspace* (193 across 6 files) · retrieval (43) · learning (42) · public_profiles (15) · frontend_*.cjs (114)</text>
+  <text x="470" y="350" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">49 HTTP Ops, Ownership Isolation, 2N+1 Scheduler, AbortController UI</text>
+
+  <polygon points="75,380 865,380 915,470 25,470" fill="#059669" stroke="#065f46" stroke-width="2" />
+  <text x="470" y="408" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Tier 1: Domain Models, Seed Integrity, Pack CLI &amp; Planner/Health/Reports (232 cases)</text>
+  <text x="470" y="429" text-anchor="middle" font-size="11.5" fill="#d1fae5">quiz (21) · diagnose (10) · parser/cycle4 (83) · llm_health (36) · reports (29) · planner/outline (22) · auth/health/graphrag (31)</text>
+  <text x="470" y="450" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">17 QuizItems, 9 Subjects, 68 Options, 51 TrapDetails · C4-01/C4-02 Pack Roundtrip · seed_baseline Gate</text>
+
+  <text x="470" y="502" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Measured Final Gate: 28 Python Modules (637 cases, ~120 s) + 6 Node CJS Suites (114 cases, 27.5 s) = 751 Passed, 0 Failed</text>
+  <text x="470" y="524" text-anchor="middle" font-size="11.5" fill="#475569">Verified completely air-gapped with zero external API keys, 0 skipped tests, 0 xfailed tests, and 0 warnings.</text>
+</svg>

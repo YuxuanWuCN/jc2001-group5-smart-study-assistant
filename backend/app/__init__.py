@@ -1,5 +1,5 @@
 """
-JC2001 Smart Study Assistant System PoC MVP - Backend Application Package
+JC2001 StudyGraph System PoC MVP - Backend Application Package
 """
 
 __version__ = "1.0.0"

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Concept Learning | StudyGraph</title>
+  <link rel="stylesheet" href="retrieval.css">
+  <script src="i18n.js?v=20261202_en_default" defer></script>
+  <script src="retrieval.js?v=20261202_en_default" defer></script>
+</head>
+<body>
+  <main class="lab-shell">
+    <header class="lab-header">
+      <a class="brand" href="/">StudyGraph <span data-i18n="retrieval.brand">/ Concept Learning</span></a>
+      <nav aria-label="Page controls"><a href="/" data-i18n="retrieval.home">Back to study home</a><button id="language-button" type="button" class="quiet">ZH</button></nav>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow" data-i18n="retrieval.eyebrow">Understand concepts · Check reasoning</p><h1 data-i18n="retrieval.hero">Understand one idea thoroughly.</h1>
+      <p class="lede" data-i18n="retrieval.lede">Pick a confusing point, read the explanation and example, then check your thinking with two questions.</p></div>
+      <span class="offline-badge" data-i18n="retrieval.offline">Local learning cards · No model key required</span>
+    </section>
+    <section aria-labelledby="choose-title">
+      <div class="section-heading"><h2 id="choose-title" data-i18n="retrieval.choose">What would you like to clarify today?</h2><span id="corpus-status" class="hint" role="status"></span></div>
+      <div id="lesson-catalogue" class="topic-grid"></div>
+      <button id="catalogue-retry" class="quiet" type="button" hidden data-i18n="retrieval.retryLoad">Reload study topics</button>
+    </section>
+    <form id="retrieval-form" class="query-panel">
+      <label for="query" data-i18n="retrieval.queryLabel">Or enter a question to match a fixed learning card</label>
+      <div class="search-row"><textarea id="query" name="query" maxlength="1000" rows="2" required placeholder="Example: Does a TLB miss always cause a page fault?"></textarea>
+      <button id="compare-button" class="primary" type="submit" data-i18n="retrieval.search">Find learning card <span aria-hidden="true">↗</span></button></div>
+      <p class="hint" data-i18n="retrieval.searchNote">Only the three authored topic cards above are supported; free-text questions are matched by topic rather than answered open-endedly.</p>
+    </form>
+    <p id="request-status" class="request-status" role="status" aria-live="polite"></p>
+    <section id="empty-state" class="empty-state" hidden><h2 data-i18n="retrieval.emptyTitle">No matching learning card found</h2><p id="empty-message"></p><p data-i18n="retrieval.emptyHelp">Select one of the topics above or ask about a single concept.</p></section>
+    <section id="results" hidden aria-label="Learning card">
+      <div class="lesson-heading"><div><p class="eyebrow" data-i18n="retrieval.cardLabel">Matched topic learning card</p><h2 id="lesson-title" tabindex="-1"></h2><p id="lesson-goal" class="lede"></p></div><span class="pill" data-i18n="retrieval.authored">Authored explanation · Non-generative</span></div>
+      <p id="result-query" class="hint"></p>
+      <p id="lesson-scope" class="scope-note"></p>
+      <div class="journey"><a href="#takeaway" data-i18n="retrieval.journeyRead">01 Read explanation</a><a href="#practice" data-i18n="retrieval.journeyPractice">02 Check understanding</a><a href="#source-details" data-i18n="retrieval.journeySource">03 Inspect sources</a></div>
+      <div class="learning-layout">
+        <div class="reading-column">
+          <article id="takeaway" class="takeaway"></article>
+          <section class="reading-section"><h3 data-i18n="retrieval.vocabulary">Key terms</h3><div id="vocabulary" class="vocabulary-grid"></div></section>
+          <section class="reading-section"><h3 data-i18n="retrieval.steps">Three-step explanation</h3><div id="explanation-steps" class="steps"></div></section>
+          <article id="worked-example" class="worked-example"></article>
+          <article id="misconception" class="misconception"></article>
+        </div>
+        <aside id="practice" class="practice-panel" aria-labelledby="practice-title">
+          <p class="eyebrow" data-i18n="retrieval.practiceLabel">Your turn</p><h3 id="practice-title" data-i18n="retrieval.practiceTitle">Can you apply it to a new case?</h3>
+          <p class="hint" data-i18n="retrieval.practiceNote">Select an option to inspect option-level feedback and jump back to the relevant explanation step.</p>
+          <p id="practice-progress" class="practice-progress"></p>
+          <form id="practice-form"><fieldset id="practice-question"></fieldset><button id="check-answer" class="primary full-width" type="submit" disabled data-i18n="retrieval.check">Check understanding</button></form>
+          <div id="practice-feedback" class="practice-feedback" role="status" aria-live="polite" hidden></div>
+          <div id="practice-actions" class="practice-actions"><button id="review-step" type="button" class="quiet" hidden data-i18n="retrieval.review">Review corresponding step</button><button id="next-question" type="button" class="primary" hidden data-i18n="retrieval.next">Next question →</button></div>
+          <div id="practice-summary" class="practice-summary" hidden></div>
+          <p class="hint session-note" data-i18n="retrieval.sessionNote">First-attempt counts are session-scoped on this page and reset on refresh.</p>
+        </aside>
+      </div>
+      <details id="source-details" class="source-panel">
+        <summary><span data-i18n="retrieval.sources">What graph evidence supports this card?</span><span id="evidence-count" class="hint"></span></summary>
+        <p class="hint" data-i18n="retrieval.sourceNote">Every claim points to checked-in knowledge-graph nodes below.</p>
+        <div id="evidence-list" class="evidence-list"></div>
+        <div class="references"><h3 data-i18n="retrieval.references">Verified course and standard references</h3><p class="hint" data-i18n="retrieval.referenceNote">Static references consulted during authoring, not live web search.</p><ul id="reference-list"></ul></div>
+      </details>
+      <details id="experiment-details" class="experiment-panel">
+        <summary data-i18n="retrieval.experiment">Developer prototype: inspect retrieval vs. baseline comparison</summary>
+        <p class="hint" data-i18n="retrieval.experimentNote">Developer prototype contrasting ungrounded templates/prompts with retrieved graph triples.</p>
+        <p id="retrieval-message" class="hint"></p>
+        <div id="graph-view" class="graph-view"><svg id="evidence-graph" viewBox="0 0 900 260" role="img" aria-label="Retrieved knowledge connections"></svg><p class="hint" data-i18n="retrieval.graphNote">Directed graph relations retained from the bounded three-topic corpus.</p></div>
+        <div class="form-actions"><div><label for="generation-mode" data-i18n="retrieval.mode">Comparison mode</label><select id="generation-mode"><option value="template" data-i18n="retrieval.template">Offline deterministic template</option><option id="live-option" value="live" data-i18n="retrieval.live">Live Qwen comparison</option></select><p id="model-availability" class="hint"></p></div><button id="run-comparison" type="button" class="quiet" data-i18n="retrieval.runComparison">Run comparison</button></div>
+        <p id="generation-note" class="request-status" role="status" aria-live="polite"></p>
+        <div id="comparison-results" hidden>
+          <div class="comparison-grid"><article class="response-card"><p class="eyebrow" data-i18n="retrieval.without">Without graph evidence</p><span id="baseline-model" class="hint"></span><p id="baseline-response" class="response-text"></p></article><article class="response-card grounded"><p class="eyebrow" data-i18n="retrieval.with">With graph evidence</p><span id="graph-model" class="hint"></span><p id="graph-response" class="response-text"></p></article></div>
+          <details class="prompt-panel"><summary data-i18n="retrieval.prompts">Inspect prompts and runtime notes</summary><div class="comparison-grid"><pre id="baseline-prompt"></pre><pre id="graph-prompt"></pre></div><p id="raw-generation-note" class="hint"></p><p id="limitation" class="hint"></p></details>
+        </div>
+      </details>
+    </section>
+    <footer data-i18n="retrieval.footer">Cycle 4 prototype: 3 learning topics · Bounded graph retrieval + fixed cards + immediate practice feedback</footer>
+  </main>
+</body>
+</html>

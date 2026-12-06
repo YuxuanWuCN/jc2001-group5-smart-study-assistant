@@ -35,7 +35,7 @@ class CamelModel(BaseModel):
 class HealthResponse(CamelModel):
     """Response payload for GET /api/health."""
     status: str = Field("ok", description="Health status string")
-    service: str = Field("smartstudy-poc", description="Service identifier")
+    service: str = Field("studygraph-poc", description="Service identifier")
     version: str = Field("1.0.0", description="API semantic version")
     mode: str = Field("dual-mode", description="Diagnostic engine operation mode")
     has_api_key: bool = Field(False, description="Whether live LLM API key is detected")

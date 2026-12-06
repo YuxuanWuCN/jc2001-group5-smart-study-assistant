@@ -12,8 +12,7 @@ import httpx
 from backend.app.config import settings
 from backend.app.models.quiz import QuizItem, TrapDetail, OptionItem
 from backend.app.models.diagnose import DiagnoseRequest, DiagnoseResponse
-from backend.app.services.quiz_service import quiz_service
-from backend.app.services.report_service import report_service
+from backend.app.services.quiz_service import QuizService, quiz_service
 
 logger = logging.getLogger("diagnostic_engine")
 
@@ -30,8 +29,9 @@ def _normalize_blank_answer(value: Optional[str]) -> str:
 class DiagnosticService:
     """Diagnostic Service implementing dual-mode cognitive evaluation."""
 
-    def __init__(self, timeout: float = 4.0):
+    def __init__(self, timeout: float = 4.0, quiz_repo: Optional[QuizService] = None):
         self.timeout = timeout
+        self._quiz_repo: QuizService = quiz_repo if quiz_repo is not None else quiz_service
 
     async def _call_dashscope_qwen(
         self,
@@ -142,7 +142,7 @@ class DiagnosticService:
         try:
             # 1. Resolve question from repository
             q_id = req.question_id
-            question = quiz_service.get_question_by_id(q_id)
+            question = self._quiz_repo.get_question_by_id(q_id)
             
             # If not found by given ID, return graceful safe fallback without polluting telemetry
             if not question:
@@ -193,16 +193,6 @@ class DiagnosticService:
                 canonical_answer = question.answer or (accepted_raw[0] if accepted_raw else "")
 
                 if is_correct:
-                    report_service.record_attempt(
-                        subject=question.subject,
-                        question_id=question.id,
-                        is_correct=True,
-                        trap_name=None,
-                        concept_name=question.tag or "Core concept",
-                        recommendation="",
-                        radar_dimension="recall",
-                        score_delta=5
-                    )
                     guidance = question.explanation or "The blank answer matched the core concept exactly!"
                     return DiagnoseResponse(
                         is_correct=True,
@@ -240,16 +230,6 @@ class DiagnosticService:
                     prerequisite=prerequisite,
                     fallback_socratic=fallback_socratic,
                     include_socratic=req.include_socratic
-                )
-                report_service.record_attempt(
-                    subject=question.subject,
-                    question_id=question.id,
-                    is_correct=False,
-                    trap_name=trap_title,
-                    concept_name=prerequisite,
-                    recommendation=question.explanation or prerequisite,
-                    radar_dimension="precision",
-                    score_delta=-5
                 )
                 return DiagnoseResponse(
                     is_correct=False,
@@ -297,16 +277,6 @@ class DiagnosticService:
 
             # 4. Handle correct option
             if is_correct:
-                report_service.record_attempt(
-                    subject=question.subject,
-                    question_id=question.id,
-                    is_correct=True,
-                    trap_name=None,
-                    concept_name=question.tag or "Core concept",
-                    recommendation="",
-                    radar_dimension="trapDefense",
-                    score_delta=5
-                )
                 return DiagnoseResponse(
                     is_correct=True,
                     question_id=question.id,
@@ -354,17 +324,6 @@ class DiagnosticService:
                 prerequisite=prerequisite,
                 fallback_socratic=fallback_socratic,
                 include_socratic=req.include_socratic
-            )
-
-            report_service.record_attempt(
-                subject=question.subject,
-                question_id=question.id,
-                is_correct=False,
-                trap_name=trap_title,
-                concept_name=prerequisite,
-                recommendation=misconception,
-                radar_dimension=radar_dim,
-                score_delta=-5
             )
 
             return DiagnoseResponse(
