@@ -31,7 +31,7 @@
 ### Slide 15 (`14:15-14:35`) — Roadmap & Closing
 **SAY (EN):**
 > "Our three-phase roadmap turns each limitation into concrete next steps: Phase 1 adds dynamic ES imports for under-100-millisecond first paint, splits slow test markers, strips client answer keys for proctoring, and calibrates 5-axis radar dimensions onto `#view-report`, completing R04. Phase 2 introduces BM25 relevance filtering to stop Physics -1.32 percentage point graph distraction, and Phase 3 seeks institutional ethics approval for controlled classroom evaluation.
-> Thank you for watching our Group 5 presentation. All code, tests, our 12-page User Manual, and our 54-page technical report body are fully aligned and ready for inspection."
+> Thank you for watching our Group 5 presentation. All code, tests, our 12-page User Manual, and our 58-page technical report body are fully aligned and ready for inspection."
 ---
 
 ## Recording & Submission Rules (JC2001 Official Section 4)
