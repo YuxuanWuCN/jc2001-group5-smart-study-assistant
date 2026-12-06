@@ -315,6 +315,24 @@ def rasterize_svgs() -> dict[str, dict]:
             "median_text": max(18.0, fw * 0.016),
         }
 
+    for fig_png in sorted((ROOT / "reports" / "figures").glob("fig_*.png")):
+        if fig_png.with_suffix(".svg").exists():
+            continue
+        png_path = PNG_DIR / fig_png.name
+        if not png_path.exists() or _sha256(png_path) != _sha256(fig_png):
+            with Image.open(fig_png) as src_im:
+                rgb_im = src_im.convert("RGB")
+                rgb_im.save(str(png_path), optimize=True)
+        with Image.open(png_path) as final:
+            aspect = final.width / final.height
+            fw = float(final.width)
+        mapping[fig_png.name] = {
+            "rel": f"figures_png/{fig_png.name}",
+            "aspect": aspect,
+            "viewbox_w": fw,
+            "median_text": max(18.0, fw * 0.016),
+        }
+
     _save_manifest(manifest)
     print(f"[Rasterize] Prepared {len(mapping)} high-DPI PNG figures in {PNG_DIR}")
     return mapping
@@ -383,7 +401,10 @@ UNICODE_LATEX_MAP = {
 
 
 def escape_latex_text(text: str) -> str:
-    """Escape plain text for LaTeX while preserving unicode CJK."""
+    """Escape plain text for LaTeX while preserving unicode CJK and directional quotes."""
+    # Convert paired straight ASCII quotes to directional Unicode quotes before mapping to ``...'' / `...'
+    text = re.sub(r'(?<!\\)"([^"\n]+)"', '“\\1”', text)
+    text = re.sub(r"(^|[\s(\[—–,])'([^'\n]+?)'(?=[\s.,;:!?)\]]|$)", r"\1‘\2’", text)
     out = []
     for ch in text:
         if ch in UNICODE_LATEX_MAP:
@@ -442,11 +463,12 @@ TOKEN_RE = re.compile(
     r"|(\$\$[^$]+\$\$|\$[^$\n]+\$)"               # group 2: inline/display math
     r"|(!\[[^\]]*\]\([^)]+\))"                    # group 3: image
     r"|(\[[^\]]+\]\([^)]+\))"                     # group 4: link
+    r"|(https?://[^\s<>)\]]+)"                    # group 5: bare URL
 )
 
 
 def format_inline_markdown(text: str, breakable_code: bool = False) -> str:
-    """Convert inline markdown (**bold**, *italic*, `code`, $math$, [link](url)) to LaTeX."""
+    """Convert inline markdown (**bold**, *italic*, `code`, $math$, [link](url), URLs) to LaTeX."""
     placeholders: list[str] = []
 
     def token_repl(m: re.Match) -> str:
@@ -483,6 +505,11 @@ def format_inline_markdown(text: str, breakable_code: bool = False) -> str:
             lm = re.match(r"\[([^\]]+)\]\(([^)]+)\)", m.group(4))
             label = lm.group(1) if lm else m.group(4)
             placeholders.append(format_inline_markdown(label))
+        elif m.group(5):  # bare URL
+            raw_url = m.group(5)
+            trimmed_url = raw_url.rstrip(".,;:")
+            trail = raw_url[len(trimmed_url):]
+            placeholders.append(r"\url{" + trimmed_url + "}" + trail)
         return f"@@PH{idx}@@"
 
     staged = TOKEN_RE.sub(token_repl, text)
@@ -568,11 +595,12 @@ def _pop_pending_table_caption(out: list[str]) -> tuple[str | None, str | None]:
 
 
 def _split_figure_alt(alt: str) -> tuple[str | None, str | None]:
-    """``Figure 3.2: caption`` -> (caption, 'fig:3.2')."""
+    """``Figure 3.2: caption`` -> (LaTeX-escaped caption, 'fig:3.2')."""
     m = _FIG_CAP_RE.match(alt.strip())
     if m:
-        return m.group(2).strip(), "fig:" + m.group(1)
-    return (alt.strip() or None), None
+        return format_inline_markdown(m.group(2).strip(), breakable_code=True), "fig:" + m.group(1)
+    cleaned = format_inline_markdown(alt.strip(), breakable_code=True) if alt.strip() else None
+    return cleaned, None
 
 
 def render_table(table_lines: list[str], caption: str | None = None, label: str | None = None) -> str:
@@ -697,6 +725,7 @@ def markdown_to_latex_body(md_text: str, png_map: dict[str, dict], skip_front_ma
 
     in_itemize = False
     in_enumerate = False
+    in_references = False
 
     def close_lists() -> None:
         nonlocal in_itemize, in_enumerate
@@ -782,9 +811,18 @@ def markdown_to_latex_body(md_text: str, png_map: dict[str, dict], skip_front_ma
                     spec = r"width=0.90\textwidth,height=0.66\textheight"
 
                 cap, lab = _split_figure_alt(alt)
+                is_ui_shot = "_ui_" in svg_name
+                if is_ui_shot:
+                    spec = r"width=0.96\textwidth,height=0.45\textheight"
                 out.append(r"\begin{figure}[htbp]")
                 out.append(r"\centering")
-                out.append(f"\\includegraphics[{spec},keepaspectratio]{{{png_rel}}}")
+                if is_ui_shot:
+                    out.append(
+                        f"{{\\setlength{{\\fboxsep}}{{0pt}}\\setlength{{\\fboxrule}}{{0.4pt}}"
+                        f"\\fbox{{\\includegraphics[{spec},keepaspectratio]{{{png_rel}}}}}}}"
+                    )
+                else:
+                    out.append(f"\\includegraphics[{spec},keepaspectratio]{{{png_rel}}}")
                 if cap:
                     out.append(f"\\caption{{{cap}}}")
                 if lab:
@@ -817,6 +855,7 @@ def markdown_to_latex_body(md_text: str, png_map: dict[str, dict], skip_front_ma
             # If we strip leading "1 ", "1.1 ", "1.1.1 " when present, LaTeX's \section, \subsection, \subsubsection will number them automatically and build TOC!
             # Headings
             if level == 1:
+                in_references = title_raw.startswith("References")
                 if title_raw.startswith("Appendix "):
                     out.append(r"\clearpage")
                     sec_title = format_inline_markdown(title_raw)
@@ -880,6 +919,15 @@ def markdown_to_latex_body(md_text: str, png_map: dict[str, dict], skip_front_ma
         # Unordered list item
         ul_m = re.match(r"^[-*]\s+(.*)$", stripped)
         if ul_m:
+            if in_references:
+                close_lists()
+                out.append(
+                    r"\par\noindent\hangindent=1.5em\hangafter=1 "
+                    + format_inline_markdown(ul_m.group(1), breakable_code=True)
+                    + r"\par\vspace{3pt}"
+                )
+                i += 1
+                continue
             if in_enumerate:
                 out.append(r"\end{enumerate}")
                 in_enumerate = False
@@ -1104,8 +1152,8 @@ def validate_report(pdf_path: Path, tex_path: Path) -> dict:
         failures.append(
             f"{len(_OMITTED_CODE_BLOCKS)} source-code block(s) detected in Markdown report (must be 0)"
         )
-    if lof_entries != 16:
-        failures.append(f"LOF entries count is {lof_entries} (expected 16 canonical figures)")
+    if lof_entries != 19:
+        failures.append(f"LOF entries count is {lof_entries} (expected 19 canonical figures)")
 
     md_text = MD_REPORT.read_text(encoding="utf-8") if MD_REPORT.exists() else ""
     han_hits = re.findall(r"[\u4e00-\u9fff]+", md_text)
