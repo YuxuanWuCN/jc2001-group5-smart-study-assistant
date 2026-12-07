@@ -1,213 +1,283 @@
-# StudyGraph (JC2001 Group 5) — 11-Member Video Presentation Script & Recording Runbook
+# StudyGraph (JC2001 Group 5) — 11-Member Distributed Dorm Recording Runbook (21-Slide Deck)
 
-- **Aligned Deck**: `reports/StudyGraph_JC2001_Group5_Presentation.pptx` (15 slides, 16:9)
-- **Target Duration**: **14:35** (strictly within the official **15:00** limit, leaving ~25 s buffer)
-- **Official Submission Package**: 1 `.zip` file containing:
-  1. `StudyGraph_JC2001_Group5_Presentation.pptx`
-  2. One stitched `.mp4` recording (**every speaker must appear on camera while delivering**, plus screen-recorded PoC live demo)
-- **Verified Cycle 4 Numbers (Read Exactly as Written — Do Not Improvise)**:
-  - API: `48` OpenAPI paths / `50` HTTP operations across `7` FastAPI routers on `127.0.0.1:8000`
-  - Storage: `8` SQLite tables in `.local/workspace.sqlite3` (including `learning_attempts`)
-  - Seed Bank: `17` curated questions, `68` options, `51` distractor traps (`O(1)` lookup `< 4 ms`)
-  - Tests: `777` offline checks (`660` pytest across `29` modules + `117` Node UI across `6` suites), `0` failures, `0` warnings
-  - MMLU Eval: `12` subjects, `1,991` evaluated (`head(200)` per subject out of `4,457` stored rows), `+0.50 pp` micro (`+0.60 pp` macro), Professional Law `+2.50 pp`, Computer Science `+2.00 pp`, Econometrics `+1.75 pp`, High School Physics `-1.32 pp`
-  - Requirements Honesty: `R05` = **Met** (`#view-report` live SQLite per-account); `R04` = **Partial** (daily trend live, 5-axis radar pending); `NFR-P2` cold FCP `~392 ms`; `NFR-M2` full suite `~149 s`
+- **Aligned PPTX**: `reports/StudyGraph_JC2001_Group5_Presentation.pptx` (**21 slides**, blue-and-white template, commit `52d0d4b`)
+- **Target Duration**: **14:30** (`13` cleanly bounded clips across all `11` members, zero mid-slide cuts, strictly under `15:00`)
+- **Official Submission Package**: 1 `.zip` file containing `StudyGraph_JC2001_Group5_Presentation.pptx` + 1 stitched `.mp4` video (**every presenter visible on webcam**).
 
 ---
 
-## Master Timeline (00:00 – 14:35)
+## Master Stitch Order (`01` to `13`, `00:00 – 14:30`)
 
-| Time | Segment | Slide / View | Speaker (ID) | Role | Camera Mode |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `00:00–00:50` | Opening & Overview | Slide 1 | **1. Wu Yuxuan** (`50106070`) | PM & Group Lead | 11-person grid (8 s) -> Speaker PiP + Slide 1 |
-| `00:50–01:55` | Problem & Positioning | Slides 2–3 | **2. Lin Yongtong** (`50106038`) | Lead BA | Speaker PiP + Slides 2–3 |
-| `01:55–02:45` | Requirements & MoSCoW | Slide 4 | **3. Zhang Zijian** (`50106035`) | Business Analyst | Speaker PiP + Slide 4 |
-| `02:45–03:45` | Use Cases & Race Safety | Slide 5 | **4. Xie Weixin** (`50106034`) | QA & Report Lead | Speaker PiP + Slide 5 |
-| `03:45–04:55` | Architecture & ADRs | Slides 6–7 | **5. Wang Sijian** (`50106045`) | Software Architect | Speaker PiP + Slides 6–7 |
-| `04:55–05:45` | Seed Bank & Trap Engine | Slide 8 | **6. Dong Siqin** (`50106060`) | Logic & Data Lead | Speaker PiP + Slide 8 |
-| `05:45–06:10` | SQLite Workspace | Slide 9 (Part A) | **7. Liang Zixuan** (`50106037`) | Deploy & Docs | Speaker PiP + Slide 9 |
-| `06:10–06:35` | Bounded `/retrieval.html` | Slide 9 (Part B) | **8. Jiang Hao** (`50106065`) | PoC Lead | Speaker PiP + Slide 9 |
-| `06:35–07:15` | Testing Pyramid & MMLU | Slide 10 (Part A) | **9. Yang Mingjie** (`50106061`) | Testing Lead | Speaker PiP + Slide 10 |
-| `07:15–07:55` | Independent QA Audit | Slide 10 (Part B) | **10. Luo Wenxi** (`50106012`) | Independent QA | Speaker PiP + Slide 10 |
-| `07:55–08:55` | **Live Demo 1**: Portal & i18n | Slide 11 -> Browser | **11. Xi Yusai** (`50105989`) | UI/UX Lead | Speaker PiP + Browser (`110%` zoom) |
-| `08:55–10:05` | **Live Demo 2**: Trap Diagnosis | Browser | **6. Dong Siqin** (`50106060`) | Logic & Data Lead | Speaker PiP + Browser (`110%` zoom) |
-| `10:05–11:25` | **Live Demo 3**: Bounded Retrieval & `/docs` | Browser | **8. Jiang Hao** (`50106065`) | PoC Lead | Speaker PiP + Browser (`110%` zoom) |
-| `11:25–12:55` | **Live Demo 4**: Workspace & Account Isolation | Browser | **7. Liang Zixuan** (`50106037`) | Deploy & Docs | Speaker PiP + Browser (`110%` zoom) |
-| `12:55–13:15` | Demo Recap Bridge | Slide 12 | **11. Xi Yusai** (`50105989`) | UI/UX Lead | Speaker PiP + Slide 12 |
-| `13:15–14:35` | Conclusions, Governance, Limits & Closing | Slides 13–15 | **1. Wu Yuxuan** (`50106070`) | PM & Group Lead | Speaker PiP + Slides 13–15 |
+| Clip Filename | Slides / Demo | Time | Length | Speaker (ID) | Individual Script |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| `01_WuYuxuan_Open.mp4` | Slides 1–2 | `00:00–00:45` | `45s` | **Wu Yuxuan** (`50106070`) | [VIDEO_SCRIPT.md](final_report/ch07_wu_yuxuan/VIDEO_SCRIPT.md) |
+| `02_LinYongtong_S03-04.mp4` | Slides 3–4 | `00:45–01:55` | `70s` | **Lin Yongtong** (`50106038`) | [VIDEO_SCRIPT.md](final_report/ch01_lin_yongtong/VIDEO_SCRIPT.md) |
+| `03_ZhangZijian_S05-06.mp4` | Slides 5–6 | `01:55–02:45` | `50s` | **Zhang Zijian** (`50106035`) | [VIDEO_SCRIPT.md](final_report/ch02_zhang_zijian/VIDEO_SCRIPT.md) |
+| `04_XieWeixin_S07.mp4` | Slide 7 | `02:45–03:45` | `60s` | **Xie Weixin** (`50106034`) | [VIDEO_SCRIPT.md](final_report/ch03_xie_weixin/VIDEO_SCRIPT.md) |
+| `05_WangSijian_S08.mp4` | Slide 8 | `03:45–04:45` | `60s` | **Wang Sijian** (`50106045`) | [VIDEO_SCRIPT.md](final_report/ch04_wang_sijian/VIDEO_SCRIPT.md) |
+| `06_DongSiqin_S09.mp4` | Slide 9 | `04:45–05:35` | `50s` | **Dong Siqin** (`50106060`) | [VIDEO_SCRIPT.md](final_report/ch05_dong_siqin/VIDEO_SCRIPT.md) |
+| `07_LiangZixuan_S10.mp4` | Slide 10 | `05:35–06:20` | `45s` | **Liang Zixuan** (`50106037`) | [VIDEO_SCRIPT.md](final_report/ch05_liang_zixuan/VIDEO_SCRIPT.md) |
+| `08_YangMingjie_S11.mp4` | Slide 11 | `06:20–07:05` | `45s` | **Yang Mingjie** (`50106061`) | [VIDEO_SCRIPT.md](final_report/ch06_yang_mingjie/VIDEO_SCRIPT.md) |
+| `09_LuoWenxi_S12.mp4` | Slide 12 | `07:05–07:55` | `50s` | **Luo Wenxi** (`50106012`) | [VIDEO_SCRIPT.md](final_report/ch08_luo_wenxi/VIDEO_SCRIPT.md) |
+| `10_XiYusai_Demo1_S13-14.mp4` | Slides 13–14 + **Demo 1** | `07:55–09:45` | `110s` | **Xi Yusai** (`50105989`) | [VIDEO_SCRIPT.md](final_report/ch05_xi_yusai/VIDEO_SCRIPT.md) |
+| `11_JiangHao_Demo2_Retrieval.mp4` | **Demo 2** (`/retrieval.html` & `/docs`) | `09:45–11:05` | `80s` | **Jiang Hao** (`50106065`) | [VIDEO_SCRIPT.md](final_report/ch05_jiang_hao/VIDEO_SCRIPT.md) |
+| `12_LiangZixuan_Demo3_S15.mp4` | Slide 15 + **Demo 3** | `11:05–12:45` | `100s` | **Liang Zixuan** (`50106037`) | [VIDEO_SCRIPT.md](final_report/ch05_liang_zixuan/VIDEO_SCRIPT.md) |
+| `13_WuYuxuan_Close_S16-21.mp4` | Slides 16–21 | `12:45–14:30` | `105s` | **Wu Yuxuan** (`50106070`) | [VIDEO_SCRIPT.md](final_report/ch07_wu_yuxuan/VIDEO_SCRIPT.md) |
 
 ---
 
-## Per-Member Speaking Scripts & Recording Instructions
+## Dorm Recording Rules (Read Before Pressing Record)
 
-### 1. Wu Yuxuan (`50106070`) — PM & Group Lead
-- **Segments**: `00:00–00:50` (Slide 1) and `13:15–14:35` (Slides 13–15)
-- **Camera**: Open with a brief 8–10 s 11-member grid/greeting if available, then keep PiP camera on in top-right/bottom-right corner over the slides.
-
-#### Part A — Slide 1 (`00:00–00:50`)
-> "Hello Dr. Mumtaz and examiners. We are Group 5 from BSc BMIS presenting StudyGraph, our offline-capable, option-level misconception diagnostic and adaptive revision system.
-> Unlike conventional quiz banks that only tell you 'Right or Wrong', or cloud AI chatbots that risk spoiling answers or hallucinating rules, StudyGraph combines deterministic O(1) trap diagnosis across 17 curated questions and 51 distractor traps, an 8-table local SQLite workspace with per-account Learning Status tracking, and bounded concept retrieval behind a single localhost server — verified by 777 offline automated checks with zero failures.
-> I will now pass to Yongtong to introduce the problem and our competitive positioning."
-
-#### Part B — Slides 13–15 (`13:15–14:35`)
-- **Slide 13 (`13:15–13:50`)**:
-> "To conclude, all five project objectives achieved their engineering goals completely offline — from sub-5-millisecond trap resolution and per-account SQLite telemetry to 777 passing automated checks.
-> In Chapter 7.2, we also report our team governance candidly: explaining Cycle 1–2 shared workstation commits, resolving them via Cycle 3–4 pull requests, onboarding our 11th independent QA verifier, and purging legacy artifacts so clean checkouts verify deterministically."
-
-- **Slide 14 (`13:50–14:15`)**:
-> "Alongside what works, Chapter 7.4 discloses four explicit boundaries. First, curated safety carries domain-expert authoring cost. Second, offline quiz payloads include answer keys for air-gapped resilience, meaning proctored tests require server-only grading. Third, software checks and single-turn MMLU experiments do not substitute for a clinical classroom study. Fourth, SQLite concurrency and ~392 millisecond eager JS parsing reflect deliberate local-first trade-offs."
-
-- **Slide 15 (`14:15–14:35`)**:
-> "Our three-phase roadmap turns each limitation into concrete next steps: Phase 1 adds dynamic ES imports for under-100-millisecond first paint, splits slow test markers, strips client answer keys for proctoring, and calibrates 5-axis radar dimensions onto `#view-report`, completing R04. Phase 2 introduces BM25 relevance filtering to stop Physics -1.32 percentage point graph distraction, and Phase 3 seeks institutional ethics approval for controlled classroom evaluation.
-> Thank you for watching our Group 5 presentation. All code, tests, our 12-page User Manual, and our 58-page technical report body are fully aligned and ready for inspection."
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.
 
 ---
 
-### 2. Lin Yongtong (`50106038`) — Lead Business Analyst
-- **Segments**: `00:50–01:55` (Slides 2–3)
-- **Camera**: PiP camera on over Slides 2 and 3.
+# Video Recording Script — Wu Yuxuan (`50106070`, PM & Group Lead)
 
-- **Slide 2 (`00:50–01:25`)**:
-> "In rule-dense subjects like civil law, computer architecture, and econometrics, multiple-choice distractors exploit specific boundary confusions. On item `law_1`, picking Option A confuses a 3-year limitation period with a 1-year statutory exclusion period starting from fraud awareness.
-> Conventional quiz banks only flash 'Incorrect — Answer is B', leaving that mental bug intact. On the other hand, pasting questions into consumer chatbots creates answer spoiling and statutory hallucination, and relies on paid cloud connectivity.
-> As shown in Figure 1.1, our Value Proposition targets two core personas: independent exam revisers needing instant offline diagnosis, and returning students organizing personal course materials."
-
-- **Slide 3 (`01:25–01:55`)**:
-> "Our competitor audit in Figure 1.2 exposes an empty top-right quadrant: flashcards like Anki run completely offline without misconception diagnosis, whereas cloud AI tutors offer Socratic dialogue only with internet keys and subscription cost.
-> StudyGraph fills that exact gap — pre-audited O(1) distractor attribution paired with an 8-table SQLite personal workspace and strict refusal gates — governed by five measurable objectives across performance, usability, offline resilience, GraphRAG honesty, and verification quality. Zijian will now explain our requirements baseline."
+- **Clip A**: `01_WuYuxuan_Open.mp4` · **Slides 1–2** · `00:00–00:45` (`45 sec`)
+- **Clip B**: `13_WuYuxuan_Close_S16-21.mp4` · **Slides 16–21** · `12:45–14:30` (`1 min 45 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-### 3. Zhang Zijian (`50106035`) — Business Analyst
-- **Segments**: `01:55–02:45` (Slide 4)
-- **Camera**: PiP camera on over Slide 4.
+## Clip A — `01_WuYuxuan_Open.mp4` (`00:00–00:45` | Slides 1–2)
 
-> "We separated user requirements from verifiable system requirements across 14 Cycle 1 baseline items and 4 Cycle 4 workspace extensions, R15 to R18.
-> Saying no early kept scope realistic: Figure 2.1 highlights four deliberate Won't Haves — cloud multi-tenant SSO, native mobile apps, social feeds, and psychometric CAT.
-> Two key honesty points define Table 2.1 and Table 2.3. First, R05 is now Met because `#view-report` records real per-account attempts to SQLite, while R04 stays candidly Partial because daily trend buckets work live whereas 5-axis radar weights still await calibration. Second, rather than masking shortfalls, we report NFR-P2 cold load at ~392 milliseconds from offline JS bundles and NFR-M2 at ~149 seconds for genuine SQLite and PBKDF2 test fidelity. Over to Weixin for modeling and race safety."
+### Slide 1 (`00:00–00:35`) — Cover & Core Claim
+> *(Pause 1 s after starting recording)*
+> "Hello Dr. Mumtaz and examiners. We are Group 5 from BSc BMIS presenting **StudyGraph**, an offline-capable, option-level misconception diagnostic and adaptive revision system.
+> Unlike quiz banks that only flash Right or Wrong, or cloud AI tools that leak answers or invent rules, StudyGraph combines O(1) distractor trap diagnosis across 17 curated questions and 51 authored traps, an 8-table local SQLite personal workspace with per-account Learning Status tracking, and bounded concept retrieval behind one localhost server — verified by 777 offline checks with zero failures."
 
----
-
-### 4. Xie Weixin (`50106034`) — QA & Report Lead
-- **Segments**: `02:45–03:45` (Slide 5)
-- **Camera**: PiP camera on over Slide 5.
-
-> "Chapter 3 models five actors across twelve UML 2.5 use cases in Figure 3.1. Using strict stereotypes, practicing a question mandatorily includes O(1) trap lookup, UC-01, and subgraph exploration, UC-04, whereas Socratic tutoring, UC-03, and OpenMAIC curriculum planning, UC-09, extend core flows conditionally.
-> On the right, Figure 3.2 specifies our event-driven state machine that eliminated a real Cycle 2 concurrency bug: when learners clicked fast between items, an earlier delayed HTTP diagnosis could overwrite the newer screen. Arming a browser `AbortController` alongside a monotonic `reqSeq` guard discards stale responses before any DOM update.
-> Next, Sijian will present our four-layer architecture and key design decisions."
+### Slide 2 (`00:35–00:45`) — Part 01 Divider
+> *(Advance to Slide 2)*
+> "Our presentation covers four parts: Introduction, Approach and Key Outcomes, Live Software Demonstration, and Conclusions. Let's begin with Yongtong on the learning problem."
+> *(Pause 1 s before stopping recording)*
 
 ---
 
-### 5. Wang Sijian (`50106045`) — Software Architect
-- **Segments**: `03:45–04:55` (Slides 6–7)
-- **Camera**: PiP camera on over Slides 6 and 7.
+## Clip B — `13_WuYuxuan_Close_S16-21.mp4` (`12:45–14:30` | Slides 16–21)
 
-- **Slide 6 (`03:45–04:20`)**:
-> "Structured across Kruchten's 4+1 views, StudyGraph is built as a four-layer modular monolith running on one origin, `127.0.0.1:8000`.
-> Layer 1 serves zero-build HTML and ES6 JavaScript with local ECharts, KaTeX, and jsMind bundles. Layer 2 exposes 48 paths and 50 HTTP operations across seven FastAPI routers with structured 4xx status handling and zero unhandled 500s. Layer 3 isolates pure domain logic — including dependency-injected diagnostic services, the `2N+1` workspace guide scheduler, and `learning_records` — so every service unit-tests without sockets. Layer 4 stores authored JSON assets and our 8-table SQLite database."
+### Slide 16–17 (`12:45–13:20`) — Part 04 Divider & Key Outcomes
+> *(Pause 1 s -> start on Slide 16, advance quickly to Slide 17)*
+> "To wrap up what our live demonstration just confirmed, StudyGraph delivers two verified study loops completely offline: deterministic option-level error diagnosis across 51 traps, and personal SQLite course plans with account-scoped Learning Status — backed by 777 passing offline checks, 8-table isolation, and an n = 1,991 MMLU evaluation."
 
-- **Slide 7 (`04:20–04:55`)**:
-> "Figure 4.3 defines our domain boundary: `Question`, `Option`, and `TrapDetail` remain read-only JSON blueprints, completely decoupled from mutable `Workspace` state such as `Course`, `Material`, `StudyGuide`, and per-account `LearningAttempt`.
-> Across ADR-01 to ADR-08, three decisions anchor this stability: zero-build frontend ES modules eliminate Node bundler drift; `CamelModel` Pydantic serialization enforces camelCase API parity; and SQLite WAL mode with `2N+1` single-transaction persistence prevents stale cross-account writes. Dong Siqin will now walk through our diagnostic engine."
+### Slide 18 (`13:20–13:45`) — Candid Limitations
+> *(Advance to Slide 18)*
+> "We report three clear boundaries candidly: first, coverage relies on expert-authored traps and supported slide layouts; second, while `learning_attempts` works live (`R05 Met`), 5-axis radar calibration (`R04 Partial`) and server-only proctored grading wait for Phase 1; and third, software tests do not claim clinical exam gains without a learner study."
 
----
+### Slide 19 (`13:45–14:05`) — Future Evolution Roadmap
+> *(Advance to Slide 19)*
+> "Our three-phase roadmap turns each boundary into clear engineering milestones under Lehman's laws: Phase 1 calibrates 5-axis radar dimensions and lazy-loads JS for under-100-millisecond first paint; Phase 2 adds BM25 filtering to prevent Physics -1.32 pp graph noise plus PostgreSQL support; and Phase 3 runs an ethics-approved classroom trial."
 
-### 6. Dong Siqin (`50106060`) — PoC Logic & Data Lead
-- **Segments**: `04:55–05:45` (Slide 8) + `08:55–10:05` (Live Demo 2)
-- **Camera**: PiP camera on over Slide 8, then PiP camera over browser during Live Demo 2.
-
-- **Slide 8 (`04:55–05:45`)**:
-> "Inside `DiagnosticService`, `POST /api/diagnose` first resolves a deterministic O(1) lookup across 17 curated questions and 51 distractor traps across Law, Computer Science, and Econometrics, returning exact error tags, five-layer Trap Drawer anatomy, and a 3-to-5-node knowledge subgraph in under 4 milliseconds.
-> If a learner selects the correct option, the system branches to positive reinforcement rather than fabricating a trap. Our Cycle 4 CLI pack validator checks 68 options and required `TrapDetail` fields before commit, while `POST /api/tutor` keeps the question stem visible and isolates Socratic hints when an optional local LLM is online."
-
-- **Live Demo 2 (`08:55–10:05` | Browser Screen Recording)**:
-  - **On Screen**: Select `[LAW] law_1` -> click Option A (`3-year limitation`) -> inspect the 5-layer Trap Drawer (Error Tag + Misconception Summary + Knowledge Subgraph + Stem still visible) -> switch to `[CS] cs_1` -> click Option C -> click Jump to `view-tutor` (show Socratic prompt / offline fallback) -> click Jump to `view-graph`.
-  - **SAY (EN)**:
-> "Let's test the deterministic diagnostic engine live on item `law_1`. When I select distractor Option A, StudyGraph immediately opens the five-layer Trap Drawer in milliseconds without touching any external API — keeping the question stem visible, naming the exact confusion between statutory exclusion and limitation periods, and rendering the prerequisite knowledge subgraph.
-> Switching to Computer Science item `cs_1` and picking Option C triggers the corresponding pipeline hazard diagnosis, and from here learners can jump straight into the isolated Socratic Tutor or inspect the full knowledge graph."
+### Slide 20–21 (`14:05–14:30`) — Team Contributions & Closing
+> *(Advance to Slide 20, hold 8 s, then advance to Slide 21)*
+> "Slide 20 records the equal relative contributions declared across all 11 Group 5 members in Appendix A. All source code, our 12-page User Manual, and our 58-page technical report body are fully aligned and ready for inspection. Thank you for listening."
+> *(Pause 1 s before stopping recording)*
 
 ---
 
-### 7. Liang Zixuan (`50106037`) — Deploy & Docs Lead
-- **Segments**: `05:45–06:10` (Slide 9 Part A) + `11:25–12:55` (Live Demo 4)
-- **Camera**: PiP camera on over Slide 9, then PiP camera over browser during Live Demo 4.
+# Video Recording Script — Lin Yongtong (`50106038`, Lead Business Analyst)
 
-- **Slide 9 Part A (`05:45–06:10`)**:
-> "Cycle 4 expanded StudyGraph with 35 workspace endpoints and 3 report routes backed by one 8-table SQLite file shown in Figure 5.3 — separating private courses, SHA-256 deduplicated slide BLOBs up to 12 megabytes, `2N+1` progressive study guides, and per-account `learning_attempts`. Jiang Hao will introduce our bounded retrieval route."
-
-- **Live Demo 4 (`11:25–12:55` | Browser Screen Recording)**:
-  - **Pre-check**: Clean `.local/workspace.sqlite3` or fresh demo accounts ready (`50106070` and Account B).
-  - **On Screen**: Sign in as `50106070` -> open `#view-report` (show the live quiz attempts just saved from Demo 1–2!) -> open `view-personal` -> create a course -> upload a sample `.md` or `.pdf` -> inspect the jsMind outline + course practice -> sign out -> register/sign in Account B -> open `#view-report` showing `"No practice records yet"` (strict multi-account isolation!).
-  - **SAY (EN)**:
-> "Now I will sign in with student account `50106070`. Opening `#view-report` immediately reflects the live practice attempts we just ran, persisted inside the `learning_attempts` SQLite table.
-> In the Personal Course Workspace, I can create a private course, upload a sample Markdown or PDF lecture note with SHA-256 deduplication, and inspect the generated jsMind knowledge outline alongside `2N+1` study guides and course practice.
-> Finally, when I register and sign into a separate Account B and open `#view-report`, it shows 'No practice records yet' — proving strict per-account SQLite isolation on the same machine."
+- **Clip**: `02_LinYongtong_S03-04.mp4` · **Slides 3–4** · `00:45–01:55` (`1 min 10 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-### 8. Jiang Hao (`50106065`) — PoC Lead
-- **Segments**: `06:10–06:35` (Slide 9 Part B) + `10:05–11:25` (Live Demo 3)
-- **Camera**: PiP camera on over Slide 9, then PiP camera over browser during Live Demo 3.
+## Clip — `02_LinYongtong_S03-04.mp4` (`00:45–01:55`)
 
-- **Slide 9 Part B (`06:10–06:35`)**:
-> "Alongside the workspace, `/retrieval.html` isolates GraphRAG behind Figure 5.4's lexical and scope gates over a 12-node Computer Architecture graph — returning cited facts when matched, exposing unfiltered lexical matching on `/compare`, and explicitly halting domain homonyms like 'sales pipeline' as `out_of_scope` on `/learn`. Yang Mingjie will present our verification results."
+### Slide 3 (`00:45–01:20`) — Student Needs & Value Proposition (Fig. 1.1)
+> *(Pause 1 s -> Slide 3)*
+> "In rule-dense subjects such as contract law, computer architecture, and econometrics, a simple right-or-wrong mark leaves a student's underlying misconception intact. After picking a wrong option, learners need three things: understanding why that specific distractor misled them, identifying which prerequisite concept to revise next, and keeping built-in feedback available offline. Figure 1.1 maps those pains directly for both independent exam revisers and returning workspace users."
 
-- **Live Demo 3 (`10:05–11:25` | Browser Screen Recording)**:
-  - **On Screen**: Open `http://127.0.0.1:8000/retrieval.html` ->
-    1. Query: `"What is a TLB?"` -> show `matched`, node citation `[tlb.*]`, and `live_no_key -> template` deterministic fallback.
-    2. Query: `"Our sales pipeline needs more leads."` -> show `/compare` naive lexical false positive vs `/learn` `out_of_scope` refusal.
-    3. Query: `"How does stellar nucleosynthesis work?"` -> show `no_match` refusal.
-    4. Briefly open `http://127.0.0.1:8000/docs` showing the `48` paths / `50` operations.
-  - **SAY (EN)**:
-> "Opening `/retrieval.html`, let's test three queries against our 12-node Computer Architecture graph. First, 'What is a TLB?' returns a `matched` grounded answer citing `[tlb.*]` nodes via deterministic template mode with zero external API keys.
-> Second, for the homonym 'Our sales pipeline needs more leads,' `/compare` reveals how naive lexical overlap triggers a false positive on CPU pipelines, whereas `/learn` enforces our scope gate and returns `out_of_scope`.
-> Third, an unrelated query like 'How does stellar nucleosynthesis work?' cleanly halts as `no_match`. And here on `/docs`, all 48 paths and 50 HTTP operations are documented cleanly on one origin."
+### Slide 4 (`01:20–01:55`) — Competitive Gap & Five Goals (Fig. 1.2)
+> *(Advance to Slide 4)*
+> "Our review in Figure 1.2 exposes an empty top-right quadrant: flashcards aid recall without distractor diagnosis, quiz banks focus on binary scores, and cloud AI tutors require connectivity and risk premature answer spoiling. StudyGraph fills that gap through five measurable engineering goals — culminating in offline MMLU graph benchmarking and 777 automated checks. Zijian will now explain how we structured our four iterative cycles."
+> *(Pause 1 s before stopping recording)*
 
 ---
 
-### 9. Yang Mingjie (`50106061`) — Testing & Evaluation Lead
-- **Segments**: `06:35–07:15` (Slide 10 Part A)
-- **Camera**: PiP camera on over Slide 10.
+# Video Recording Script — Zhang Zijian (`50106035`, Business Analyst)
 
-> "Our verification follows a four-tier testing pyramid running completely air-gapped with zero external API keys: 660 pytest cases across 29 Python modules plus 117 Node UI checks across 6 suites — 777 checks total with zero failures or warnings, including EP and BVA upload boundaries and 50-request bursts with zero HTTP 500s.
-> On the right, evaluating 12 MMLU subjects improved micro accuracy by +0.50 percentage points and +0.60 macro, led by Professional Law at +2.50 pp and Computer Science at +2.00 pp, while exposing -1.32 pp noise regression in High School Physics. Over to Wenxi for our independent QA audit."
+- **Clip**: `03_ZhangZijian_S05-06.mp4` · **Slides 5–6** · `01:55–02:45` (`50 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-### 10. Luo Wenxi (`50106012`) — Independent QA & Data Verification Lead
-- **Segments**: `07:15–07:55` (Slide 10 Part B)
-- **Camera**: PiP camera on over Slide 10.
+## Clip — `03_ZhangZijian_S05-06.mp4` (`01:55–02:45`)
 
-> "As Cycle 3's 11th member and Independent QA Lead, I audited numbers across team boundaries to prevent confirmation bias: reconciling 4,457 total CSV rows versus 1,991 `head(200)` evaluated questions, verifying Econometrics at +1.75 pp and 12 bounded-retrieval scenarios, checking our 8-table SQLite schema isolation, and removing stale metrics across deliverables. Now let's move to the live software demonstration with Yusai."
-
----
-
-### 11. Xi Yusai (`50105989`) — UI/UX Lead
-- **Segments**: `07:55–08:55` (Live Demo 1) + `12:55–13:15` (Slide 12 Demo Recap)
-- **Camera**: PiP camera on over Browser (`110%` zoom) during Live Demo 1, then PiP camera over Slide 12.
-
-- **Live Demo 1 (`07:55–08:55` | Browser Screen Recording)**:
-  - **On Screen**: Open `http://127.0.0.1:8000` -> show Landing Portal (English default) -> toggle Dark/Light theme -> toggle EN/ZH -> click Enter Practice -> click rapidly across Law / CS / Econometrics questions to show smooth `AbortController` responsiveness.
-  - **SAY (EN)**:
-> "We start on StudyGraph's landing portal served locally from `127.0.0.1:8000` with English as the default language. Learners can switch cleanly between Dark and Light modes, or toggle between English and Chinese using our zero-build `SiteI18n` dictionary.
-> Entering the Practice Console, rapid switching across Law, Computer Science, and Econometrics remains flicker-free thanks to the `AbortController` and `reqSeq` guard Weixin presented earlier. Dong Siqin will now demonstrate a live trap diagnosis."
-
-- **Slide 12 (`12:55–13:15` | Demo Recap Bridge)**:
-> "To recap what the live demonstration just showed across Figure 5.1's delivered codebase: every diagnostic verdict executed locally without external keys, bounded retrieval explicitly halted homonym and out-of-corpus queries instead of hallucinating, and `#view-report` persisted real practice attempts strictly isolated per signed-in SQLite account. I will now hand back to Yuxuan for conclusions and governance."
+### Slide 5–6 (`01:55–02:45`) — Part 02 Divider & Four Iterative Cycles
+> *(Pause 1 s -> Brief 3 s on Slide 5, then advance to Slide 6)*
+> "We delivered StudyGraph across four disciplined cycles separated into User versus System Requirements and MoSCoW priorities across R01 to R18, including four deliberate Won't Haves such as cloud SSO and social feeds.
+> Cycles 1 and 2 defined distractor attribution and built our working diagnostic prototype. Cycle 3 tested adversarial boundaries and ran our n = 1,991 MMLU graph benchmark, while Cycle 4 added SQLite personal workspaces and progressive `2N+1` study plans. Over to Weixin for workflow modelling."
+> *(Pause 1 s before stopping recording)*
 
 ---
 
-## Pre-Recording Anti-Failure Checklist (Before Pressing Record)
+# Video Recording Script — Xie Weixin (`50106034`, QA & Report Lead)
 
-1. **Clean Server & Database State**:
-   - Run `python backend/run.py` from `d:\jc2001` so `http://127.0.0.1:8000` is live.
-   - Ensure `.local/workspace.sqlite3` starts clean (0 leftover test accounts) before Demo 4 so `#view-report` only shows the demo's real actions and Account B shows `"No practice records yet"`.
-2. **Browser Setup**:
-   - Use Chrome or Edge at **110% zoom**, hide personal bookmarks bar and unrelated tabs.
-   - Do **not** expose any local file paths or API keys on screen.
-3. **Camera & Audio**:
-   - Every speaker's face must be clearly visible on camera (PiP window in corner; avoid covering slide titles or bottom footers).
-   - Keep speaking pace ~130–145 words/min; pause 0.5 s at speaker handoffs for clean video splicing.
-4. **Final Export & Packaging**:
-   - Stitch all clips into one `.mp4` (`1080p`, `< 15:00`, check audio volume consistency).
-   - Package `StudyGraph_JC2001_Group5_Presentation.pptx` + the `.mp4` into a single `.zip` for MyAberdeen submission.
+- **Clip**: `04_XieWeixin_S07.mp4` · **Slide 7** · `02:45–03:45` (`1 min 00 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
+
+---
+
+## Clip — `04_XieWeixin_S07.mp4` (`02:45–03:45`)
+
+### Slide 7 (`02:45–03:45`) — Use Cases & Race-Safe State Machine
+> *(Pause 1 s -> Slide 7)*
+> "Figure 3.1 on the left defines what students can do across UML 2.5 use cases: practising a question mandatorily triggers `«include»` option-level diagnosis, whereas exploring prerequisites and summoning guiding prompts conditionally `«extend»` after feedback.
+> On the right, our state machine solved a real Cycle 2 concurrency race where rapid clicks let a slow Question 1 HTTP reply overwrite Question 2's drawer. Arming a browser `AbortController` and monotonic `reqSeq` guard discards stale verdicts cleanly before saving attempts. Sijian will now present the system architecture."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Wang Sijian (`50106045`, Software Architect)
+
+- **Clip**: `05_WangSijian_S08.mp4` · **Slide 8** · `03:45–04:45` (`1 min 00 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
+
+---
+
+## Clip — `05_WangSijian_S08.mp4` (`03:45–04:45`)
+
+### Slide 8 (`03:45–04:45`) — Four-Layer Modular Monolith & Trade-Offs
+> *(Pause 1 s -> Slide 8)*
+> "Guided by Kruchten's 4+1 views, StudyGraph runs as a single-origin modular monolith on `127.0.0.1:8000` across four layers: a zero-build ES6+ frontend with vendored visual assets, 7 FastAPI routers exposing 48 paths and 50 HTTP operations, isolated domain services running O(1) lookup, `2N+1` guides, and `learning_records`, and a clean data boundary separating 8 local SQLite tables from our 17 curated JSON questions. Choosing one local process plus SQLite removes cloud install friction cleanly for self-study. Next, Siqin explains misconception lookup."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Dong Siqin (`50106060`, PoC Logic & Data Lead)
+
+- **Clip**: `06_DongSiqin_S09.mp4` · **Slide 9** · `04:45–05:35` (`50 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
+
+---
+
+## Clip — `06_DongSiqin_S09.mp4` (`04:45–05:35`)
+
+### Slide 9 (`04:45–05:35`) — O(1) Trap Attribution & Five-Part Feedback
+> *(Pause 1 s -> Slide 9)*
+> "Inside `DiagnosticService`, picking any distractor resolves an exact, pre-audited misconception record in under 4 milliseconds, completely offline — guaranteeing zero LLM hallucination about which rule applies. Even if optional Socratic AI rephrasing runs, it can never alter the saved verdict or reveal the answer prematurely.
+> Beneath the intact stem, our inline Trap Drawer presents five progressive parts: what was misunderstood, why it made that option plausible, the missing prerequisite, connected concepts, and the next guiding prompt. Zixuan will explain personal materials next."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Liang Zixuan (`50106037`, Deployment & Docs Lead)
+
+- **Clip A**: `07_LiangZixuan_S10.mp4` · **Slide 10** · `05:35–06:20` (`45 sec`)
+- **Clip B**: `12_LiangZixuan_Demo3_S15.mp4` · **Slide 15 + Live Browser Demo 3** · `11:05–12:45` (`1 min 40 sec`)
+- **Mode**: Clip A = PiP + PPT Slide 10 · Clip B = PiP + Slide 15 (10 s) then Chrome/Edge `110%` zoom (`http://127.0.0.1:8000`)
+
+---
+
+## Clip A — `07_LiangZixuan_S10.mp4` (`05:35–06:20` | Slide 10)
+
+### Slide 10 (`05:35–06:20`) — Personal Course Material Flow
+> *(Pause 1 s -> Slide 10)*
+> "Beyond built-in questions, StudyGraph lets learners upload up to 12-megabyte PDF, PPTX, DOCX, or Markdown slides into an 8-table `.local` SQLite workspace with SHA-256 deduplication and broken-math quarantine. Across five stages, the system extracts topics, builds a prerequisite outline, schedules `2N+1` progressive guides over an allowlisted OpenMAIC Node IPC bridge, and persists study progress and per-account `learning_attempts` so students resume right where they stopped. Mingjie will now present our test results."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+## Clip B — `12_LiangZixuan_Demo3_S15.mp4` (`11:05–12:45` | Slide 15 + Live Browser)
+
+**PRE-CHECK:** Start `python backend/run.py` on a clean `.local/workspace.sqlite3` (0 rows). Have a small sample `.md` or `.pdf` file ready to upload.
+
+1. **Intro (`11:05–11:15`, Slide 15)**: Brief overview of the 3 workspace demo steps.
+2. **Screen Capture (`11:15–12:45`, Chrome/Edge `110%`)**:
+   - Register/sign in personal Account A -> click **04 Learning Status** (`#view-report`) to show live SQLite `learning_attempts`.
+   - Click `+ Add course` (`#view-personal`), create a course, upload sample `.md`/`.pdf`, open **Study outline** / `Materials`.
+   - Sign out -> register Account B -> open **04 Learning Status** to prove Account B shows `"No practice records yet"` (strict multi-account isolation).
+
+**SAY (EN):**
+> *(Start 10 s on Slide 15, then cut to live browser)*
+> "Now let's test personal workspaces and multi-account isolation live on Slide 15's workflow. First, signed into Account A, opening **Learning Status** (`#view-report`) displays real attempts and daily trends straight from SQLite `learning_attempts`.
+> In the Personal Course Workspace, I create a private course, upload a sample lecture note with instant text extraction and outline navigation, and verify source preview controls.
+> Finally, signing out and creating a second Account B opens an empty **Learning Status** dashboard — 'No practice records yet' — proving strict per-account SQLite isolation on one localhost machine. Back to Yuxuan for conclusions."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Yang Mingjie (`50106061`, Testing & Evaluation Lead)
+
+- **Clip**: `08_YangMingjie_S11.mp4` · **Slide 11** · `06:20–07:05` (`45 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
+
+---
+
+## Clip — `08_YangMingjie_S11.mp4` (`06:20–07:05`)
+
+### Slide 11 (`06:20–07:05`) — Four-Tier Testing & 777 Offline Checks
+> *(Pause 1 s -> Slide 11)*
+> "We structured quality assurance across four automated test categories — unit distractor invariants, OpenAPI contract parity, adversarial malformed or burst payloads returning zero HTTP 500s, and SQLite workspace persistence workflows.
+> Running completely offline without API keys, all **660 Python pytest tests across 29 modules passed with 0 failures and 0 errors**, alongside **all 117 front-end JavaScript assertions across 6 Node CJS suites** — achieving **777 out of 777 passing checks** with zero warnings. Wenxi will now present our independent MMLU evaluation."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Luo Wenxi (`50106012`, Independent QA & Data Verification Lead)
+
+- **Clip**: `09_LuoWenxi_S12.mp4` · **Slide 12** · `07:05–07:55` (`50 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
+
+---
+
+## Clip — `09_LuoWenxi_S12.mp4` (`07:05–07:55`)
+
+### Slide 12 (`07:05–07:55`) — MMLU Evaluation & Independent QA
+> *(Pause 1 s -> Slide 12)*
+> "As independent QA verifier joining in Cycle 3, I audited all 12 headerless MMLU CSV benchmarks — reconciling 4,457 total stored items versus 1,991 evaluated questions under `head(200)`. Comparing graph-augmented prompting against an identical no-graph LLM baseline lifted micro accuracy by +0.50 percentage points and macro by +0.60 pp across 7 improved subjects, led by Professional Law (+2.50 pp) and Computer Science (+2.00 pp), while exposing -1.32 pp noise distraction in High School Physics — justifying keeping live diagnosis deterministic. Over to Yusai to start our live demonstration."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Xi Yusai (`50105989`, UI/UX Lead)
+
+- **Clip**: `10_XiYusai_Demo1_S13-14.mp4` · **Slides 13–14 + Live Browser Demo 1** · `07:55–09:45` (`1 min 50 sec`)
+- **Mode**: Webcam PiP (top-right) + Slides 13–14 (15 s) then Chrome/Edge `110%` zoom (`http://127.0.0.1:8000`)
+
+---
+
+## Clip — `10_XiYusai_Demo1_S13-14.mp4` (`07:55–09:45`)
+
+**ON SCREEN:**
+1. Show Slide 13 briefly (3 s) -> Slide 14 (12 s), then cut to `http://127.0.0.1:8000` in Chrome/Edge (`110%` zoom).
+2. Toggle Dark/Light theme and EN/ZH language cleanly -> click **Enter Practice**.
+3. Switch subjects rapidly (demonstrating smooth `AbortController` cancellation).
+4. Select `[LAW]` (`law_1`) -> click Option `A` -> show red Option `A`, green Option `B`, intact stem, and the 5-layer Trap Drawer -> click **Summon Socratic Tutor** / inspect `view-graph`.
+
+**SAY (EN):**
+> *(Pause 1 s -> Slides 13–14, then browser)*
+> "Welcome to Part 3, our live demonstration of the delivered PoC running locally on `127.0.0.1:8000`. Starting on the English-default landing portal, learners can switch Dark and Light themes or toggle English and Chinese instantly using our zero-build dictionary.
+> Entering Practice, rapid switching across subjects stays flicker-free thanks to `AbortController`. Selecting Law item `law_1` and choosing distractor Option A opens the five-layer Trap Drawer in milliseconds completely offline — keeping the stem visible, naming the exclusion-vs-limitation confusion, and linking straight into the Socratic Tutor and Knowledge Graph. Jiang Hao will demonstrate bounded retrieval next."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+# Video Recording Script — Jiang Hao (`50106065`, PoC Lead)
+
+- **Clip**: `11_JiangHao_Demo2_Retrieval.mp4` · **Live Browser Demo 2 (`/retrieval.html` & `/docs`)** · `09:45–11:05` (`1 min 20 sec`)
+- **Mode**: Webcam PiP (top-right) + Chrome/Edge `110%` zoom (`http://127.0.0.1:8000/retrieval.html` & `/docs`)
+
+---
+
+## Clip — `11_JiangHao_Demo2_Retrieval.mp4` (`09:45–11:05`)
+
+**ON SCREEN (Chrome/Edge at `110%` zoom):**
+1. Open `http://127.0.0.1:8000/retrieval.html`.
+2. Enter `"What is a TLB?"` -> show `matched` grounded answer citing `[tlb.*]` nodes and `live_no_key -> template`.
+3. Enter `"Our sales pipeline needs more leads."` -> show `/compare` lexical false positive vs `/learn` returning **`out_of_scope`** refusal.
+4. Enter `"How does stellar nucleosynthesis work?"` -> show **`no_match`** refusal.
+5. Briefly switch to `http://127.0.0.1:8000/docs` showing the `48` OpenAPI paths / `50` HTTP operations.
+
+**SAY (EN):**
+> *(Pause 1 s -> `/retrieval.html`)*
+> "Now on `/retrieval.html`, let's test how StudyGraph bounds concept retrieval over a 12-node Computer Architecture graph.
+> First, asking 'What is a TLB?' returns a `matched` answer with `[tlb.*]` node citations using our offline deterministic template fallback.
+> Second, for the domain homonym 'Our sales pipeline needs more leads,' `/compare` exposes a naive lexical false positive against CPU pipelines, whereas `/learn` triggers our scope gate and explicitly halts with `out_of_scope`.
+> Third, an unrelated query like 'How does stellar nucleosynthesis work?' cleanly returns `no_match`. Finally, `/docs` documents all 48 paths and 50 HTTP operations on one local origin. Over to Zixuan for personal SQLite workspaces."
+> *(Pause 1 s before stopping recording)*

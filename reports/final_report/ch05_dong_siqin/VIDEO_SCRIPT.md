@@ -1,39 +1,24 @@
-# Video Presentation Script — Dong Siqin (`50106060`, PoC Logic & Data Lead)
+# Video Recording Script — Dong Siqin (`50106060`, PoC Logic & Data Lead)
 
-- **Segments**: `04:55-05:45` (Slide 8) & `08:55-10:05` (Live Demo 2: Deterministic Trap Diagnosis)
-- **Total Speaking Time**: `2 min 00 sec`
-- **Camera**: PiP camera on over Slide 8, and PiP camera on over Chrome/Edge (`110%` zoom) during Live Demo 2.
-
----
-
-## Part 1 — Slide 8 (`04:55-05:45`): Deterministic Diagnostic Engine
-
-**SAY (EN):**
-> "Inside `DiagnosticService`, `POST /api/diagnose` first resolves a deterministic O(1) lookup across 17 curated questions and 51 distractor traps across Law, Computer Science, and Econometrics, returning exact error tags, five-layer Trap Drawer anatomy, and a 3-to-5-node knowledge subgraph in under 4 milliseconds.
-> If a learner selects the correct option, the system branches to positive reinforcement rather than fabricating a trap. Our Cycle 4 CLI pack validator checks 68 options and required `TrapDetail` fields before commit, while `POST /api/tutor` keeps the question stem visible and isolates Socratic hints when an optional local LLM is online."
-
-**HANDOFF:** Pause 0.5 s -> Liang Zixuan (`50106037`) takes Slide 9 Part A.
+- **Clip**: `06_DongSiqin_S09.mp4` · **Slide 9** · `04:45–05:35` (`50 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-## Part 2 — Live Demo 2 (`08:55-10:05`): Trap Diagnosis Walkthrough
+## Clip — `06_DongSiqin_S09.mp4` (`04:45–05:35`)
 
-**ON SCREEN (Browser at `110%` zoom):**
-1. Select `[LAW] law_1` -> click Option A (`3-year limitation`).
-2. Inspect the 5-layer Trap Drawer (Error Tag + Misconception Summary + Knowledge Subgraph + stem still visible).
-3. Switch to `[CS] cs_1` -> click Option C.
-4. Click Jump to `view-tutor` (show Socratic drawer / offline fallback) -> click Jump to `view-graph`.
+### Slide 9 (`04:45–05:35`) — O(1) Trap Attribution & Five-Part Feedback
+> *(Pause 1 s -> Slide 9)*
+> "Inside `DiagnosticService`, picking any distractor resolves an exact, pre-audited misconception record in under 4 milliseconds, completely offline — guaranteeing zero LLM hallucination about which rule applies. Even if optional Socratic AI rephrasing runs, it can never alter the saved verdict or reveal the answer prematurely.
+> Beneath the intact stem, our inline Trap Drawer presents five progressive parts: what was misunderstood, why it made that option plausible, the missing prerequisite, connected concepts, and the next guiding prompt. Zixuan will explain personal materials next."
+> *(Pause 1 s before stopping recording)*
 
-**SAY (EN):**
-> "Let's test the deterministic diagnostic engine live on item `law_1`. When I select distractor Option A, StudyGraph immediately opens the five-layer Trap Drawer in milliseconds without touching any external API — keeping the question stem visible, naming the exact confusion between statutory exclusion and limitation periods, and rendering the prerequisite knowledge subgraph.
-> Switching to Computer Science item `cs_1` and picking Option C triggers the corresponding pipeline hazard diagnosis, and from here learners can jump straight into the isolated Socratic Tutor or inspect the full knowledge graph."
-
-**HANDOFF:** Pause 0.5 s -> Jiang Hao (`50106065`) takes Live Demo 3 (`/retrieval.html`).
 ---
 
-## Recording & Submission Rules (JC2001 Official Section 4)
+## Dorm Recording Rules (Read Before Pressing Record)
 
-- **Camera On (Mandatory)**: Your face must appear on camera while delivering (use PiP corner window; do not cover slide headers or bottom footers).
-- **Language & Pacing**: Deliver in clear English at ~130-145 wpm. Pause ~0.5 s before and after your segment for clean splicing.
-- **Strict Consistency**: Read numbers exactly as written (`48` paths / `50` ops, `8` SQLite tables, `17` items / `51` traps, `777` offline checks, `1,991` MMLU evaluated, `R05` Met, `R04` Partial).
-- **Master Runbook**: See `reports/StudyGraph_JC2001_Group5_Video_Script.md` for the full 11-member timeline (`00:00-14:35`, under the `15:00` limit).
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.

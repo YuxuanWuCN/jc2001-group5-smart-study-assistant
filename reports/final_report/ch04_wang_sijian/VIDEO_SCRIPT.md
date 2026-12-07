@@ -1,31 +1,23 @@
-# Video Presentation Script — Wang Sijian (`50106045`, Software Architect)
+# Video Recording Script — Wang Sijian (`50106045`, Software Architect)
 
-- **Segments**: `03:45-04:55` (Slides 6-7: 4+1 Architecture, Domain Class Model & ADRs)
-- **Total Speaking Time**: `1 min 10 sec`
-- **Camera**: PiP camera on in corner over Slides 6 and 7.
-
----
-
-## Slide 6 (`03:45-04:20`) — Four-Layer Modular Monolith
-
-**SAY (EN):**
-> "Structured across Kruchten's 4+1 views, StudyGraph is built as a four-layer modular monolith running on one origin, `127.0.0.1:8000`.
-> Layer 1 serves zero-build HTML and ES6 JavaScript with local ECharts, KaTeX, and jsMind bundles. Layer 2 exposes 48 paths and 50 HTTP operations across seven FastAPI routers with structured 4xx status handling and zero unhandled 500s. Layer 3 isolates pure domain logic — including dependency-injected diagnostic services, the `2N+1` workspace guide scheduler, and `learning_records` — so every service unit-tests without sockets. Layer 4 stores authored JSON assets and our 8-table SQLite database."
+- **Clip**: `05_WangSijian_S08.mp4` · **Slide 8** · `03:45–04:45` (`1 min 00 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-## Slide 7 (`04:20-04:55`) — Domain Class Boundaries & ADRs
+## Clip — `05_WangSijian_S08.mp4` (`03:45–04:45`)
 
-**SAY (EN):**
-> "Figure 4.3 defines our domain boundary: `Question`, `Option`, and `TrapDetail` remain read-only JSON blueprints, completely decoupled from mutable `Workspace` state such as `Course`, `Material`, `StudyGuide`, and per-account `LearningAttempt`.
-> Across ADR-01 to ADR-08, three decisions anchor this stability: zero-build frontend ES modules eliminate Node bundler drift; `CamelModel` Pydantic serialization enforces camelCase API parity; and SQLite WAL mode with `2N+1` single-transaction persistence prevents stale cross-account writes. Dong Siqin will now walk through our diagnostic engine."
+### Slide 8 (`03:45–04:45`) — Four-Layer Modular Monolith & Trade-Offs
+> *(Pause 1 s -> Slide 8)*
+> "Guided by Kruchten's 4+1 views, StudyGraph runs as a single-origin modular monolith on `127.0.0.1:8000` across four layers: a zero-build ES6+ frontend with vendored visual assets, 7 FastAPI routers exposing 48 paths and 50 HTTP operations, isolated domain services running O(1) lookup, `2N+1` guides, and `learning_records`, and a clean data boundary separating 8 local SQLite tables from our 17 curated JSON questions. Choosing one local process plus SQLite removes cloud install friction cleanly for self-study. Next, Siqin explains misconception lookup."
+> *(Pause 1 s before stopping recording)*
 
-**HANDOFF:** Pause 0.5 s -> Dong Siqin (`50106060`) takes Slide 8.
 ---
 
-## Recording & Submission Rules (JC2001 Official Section 4)
+## Dorm Recording Rules (Read Before Pressing Record)
 
-- **Camera On (Mandatory)**: Your face must appear on camera while delivering (use PiP corner window; do not cover slide headers or bottom footers).
-- **Language & Pacing**: Deliver in clear English at ~130-145 wpm. Pause ~0.5 s before and after your segment for clean splicing.
-- **Strict Consistency**: Read numbers exactly as written (`48` paths / `50` ops, `8` SQLite tables, `17` items / `51` traps, `777` offline checks, `1,991` MMLU evaluated, `R05` Met, `R04` Partial).
-- **Master Runbook**: See `reports/StudyGraph_JC2001_Group5_Video_Script.md` for the full 11-member timeline (`00:00-14:35`, under the `15:00` limit).
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.

@@ -1,24 +1,24 @@
-# Video Presentation Script — Xie Weixin (`50106034`, QA & Report Lead)
+# Video Recording Script — Xie Weixin (`50106034`, QA & Report Lead)
 
-- **Segments**: `02:45-03:45` (Slide 5: UML 2.5 Use Cases & Race-Safe State Machine)
-- **Total Speaking Time**: `1 min 00 sec`
-- **Camera**: PiP camera on in corner over Slide 5.
+- **Clip**: `04_XieWeixin_S07.mp4` · **Slide 7** · `02:45–03:45` (`1 min 00 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-## Slide 5 (`02:45-03:45`) — Use Cases & Concurrency Safety
+## Clip — `04_XieWeixin_S07.mp4` (`02:45–03:45`)
 
-**SAY (EN):**
-> "Chapter 3 models five actors across twelve UML 2.5 use cases in Figure 3.1. Using strict stereotypes, practicing a question mandatorily includes O(1) trap lookup, UC-01, and subgraph exploration, UC-04, whereas Socratic tutoring, UC-03, and OpenMAIC curriculum planning, UC-09, extend core flows conditionally.
-> On the right, Figure 3.2 specifies our event-driven state machine that eliminated a real Cycle 2 concurrency bug: when learners clicked fast between items, an earlier delayed HTTP diagnosis could overwrite the newer screen. Arming a browser `AbortController` alongside a monotonic `reqSeq` guard discards stale responses before any DOM update.
-> Next, Sijian will present our four-layer architecture and key design decisions."
+### Slide 7 (`02:45–03:45`) — Use Cases & Race-Safe State Machine
+> *(Pause 1 s -> Slide 7)*
+> "Figure 3.1 on the left defines what students can do across UML 2.5 use cases: practising a question mandatorily triggers `«include»` option-level diagnosis, whereas exploring prerequisites and summoning guiding prompts conditionally `«extend»` after feedback.
+> On the right, our state machine solved a real Cycle 2 concurrency race where rapid clicks let a slow Question 1 HTTP reply overwrite Question 2's drawer. Arming a browser `AbortController` and monotonic `reqSeq` guard discards stale verdicts cleanly before saving attempts. Sijian will now present the system architecture."
+> *(Pause 1 s before stopping recording)*
 
-**HANDOFF:** Pause 0.5 s -> Wang Sijian (`50106045`) takes Slide 6.
 ---
 
-## Recording & Submission Rules (JC2001 Official Section 4)
+## Dorm Recording Rules (Read Before Pressing Record)
 
-- **Camera On (Mandatory)**: Your face must appear on camera while delivering (use PiP corner window; do not cover slide headers or bottom footers).
-- **Language & Pacing**: Deliver in clear English at ~130-145 wpm. Pause ~0.5 s before and after your segment for clean splicing.
-- **Strict Consistency**: Read numbers exactly as written (`48` paths / `50` ops, `8` SQLite tables, `17` items / `51` traps, `777` offline checks, `1,991` MMLU evaluated, `R05` Met, `R04` Partial).
-- **Master Runbook**: See `reports/StudyGraph_JC2001_Group5_Video_Script.md` for the full 11-member timeline (`00:00-14:35`, under the `15:00` limit).
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.

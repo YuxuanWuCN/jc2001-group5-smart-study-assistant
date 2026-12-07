@@ -1,22 +1,23 @@
-# Video Presentation Script — Luo Wenxi (`50106012`, Independent QA & Data Verification Lead)
+# Video Recording Script — Luo Wenxi (`50106012`, Independent QA & Data Verification Lead)
 
-- **Segments**: `07:15-07:55` (Slide 10 Part B: Independent Cycle 3-4 QA Audit)
-- **Total Speaking Time**: `40 sec`
-- **Camera**: PiP camera on in corner over Slide 10.
+- **Clip**: `09_LuoWenxi_S12.mp4` · **Slide 12** · `07:05–07:55` (`50 sec`)
+- **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-## Slide 10 Part B (`07:15-07:55`) — Independent Verification & Metric Reconciliation
+## Clip — `09_LuoWenxi_S12.mp4` (`07:05–07:55`)
 
-**SAY (EN):**
-> "As Cycle 3's 11th member and Independent QA Lead, I audited numbers across team boundaries to prevent confirmation bias: reconciling 4,457 total CSV rows versus 1,991 `head(200)` evaluated questions, verifying Econometrics at +1.75 pp and 12 bounded-retrieval scenarios, checking our 8-table SQLite schema isolation, and removing stale metrics across deliverables. Now let's move to the live software demonstration with Yusai."
+### Slide 12 (`07:05–07:55`) — MMLU Evaluation & Independent QA
+> *(Pause 1 s -> Slide 12)*
+> "As independent QA verifier joining in Cycle 3, I audited all 12 headerless MMLU CSV benchmarks — reconciling 4,457 total stored items versus 1,991 evaluated questions under `head(200)`. Comparing graph-augmented prompting against an identical no-graph LLM baseline lifted micro accuracy by +0.50 percentage points and macro by +0.60 pp across 7 improved subjects, led by Professional Law (+2.50 pp) and Computer Science (+2.00 pp), while exposing -1.32 pp noise distraction in High School Physics — justifying keeping live diagnosis deterministic. Over to Yusai to start our live demonstration."
+> *(Pause 1 s before stopping recording)*
 
-**HANDOFF:** Pause 0.5 s -> Xi Yusai (`50105989`) starts Live Demo 1.
 ---
 
-## Recording & Submission Rules (JC2001 Official Section 4)
+## Dorm Recording Rules (Read Before Pressing Record)
 
-- **Camera On (Mandatory)**: Your face must appear on camera while delivering (use PiP corner window; do not cover slide headers or bottom footers).
-- **Language & Pacing**: Deliver in clear English at ~130-145 wpm. Pause ~0.5 s before and after your segment for clean splicing.
-- **Strict Consistency**: Read numbers exactly as written (`48` paths / `50` ops, `8` SQLite tables, `17` items / `51` traps, `777` offline checks, `1,991` MMLU evaluated, `R05` Met, `R04` Partial).
-- **Master Runbook**: See `reports/StudyGraph_JC2001_Group5_Video_Script.md` for the full 11-member timeline (`00:00-14:35`, under the `15:00` limit).
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.

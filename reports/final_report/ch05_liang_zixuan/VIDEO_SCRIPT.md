@@ -1,41 +1,43 @@
-# Video Presentation Script — Liang Zixuan (`50106037`, Deploy & Docs Lead)
+# Video Recording Script — Liang Zixuan (`50106037`, Deployment & Docs Lead)
 
-- **Segments**: `05:45-06:10` (Slide 9 Part A) & `11:25-12:55` (Live Demo 4: Workspace & Multi-Account Isolation)
-- **Total Speaking Time**: `1 min 55 sec`
-- **Camera**: PiP camera on over Slide 9, and PiP camera on over Chrome/Edge (`110%` zoom) during Live Demo 4.
+- **Clip A**: `07_LiangZixuan_S10.mp4` · **Slide 10** · `05:35–06:20` (`45 sec`)
+- **Clip B**: `12_LiangZixuan_Demo3_S15.mp4` · **Slide 15 + Live Browser Demo 3** · `11:05–12:45` (`1 min 40 sec`)
+- **Mode**: Clip A = PiP + PPT Slide 10 · Clip B = PiP + Slide 15 (10 s) then Chrome/Edge `110%` zoom (`http://127.0.0.1:8000`)
 
 ---
 
-## Part 1 — Slide 9 Part A (`05:45-06:10`): 8-Table SQLite Workspace
+## Clip A — `07_LiangZixuan_S10.mp4` (`05:35–06:20` | Slide 10)
+
+### Slide 10 (`05:35–06:20`) — Personal Course Material Flow
+> *(Pause 1 s -> Slide 10)*
+> "Beyond built-in questions, StudyGraph lets learners upload up to 12-megabyte PDF, PPTX, DOCX, or Markdown slides into an 8-table `.local` SQLite workspace with SHA-256 deduplication and broken-math quarantine. Across five stages, the system extracts topics, builds a prerequisite outline, schedules `2N+1` progressive guides over an allowlisted OpenMAIC Node IPC bridge, and persists study progress and per-account `learning_attempts` so students resume right where they stopped. Mingjie will now present our test results."
+> *(Pause 1 s before stopping recording)*
+
+---
+
+## Clip B — `12_LiangZixuan_Demo3_S15.mp4` (`11:05–12:45` | Slide 15 + Live Browser)
+
+**PRE-CHECK:** Start `python backend/run.py` on a clean `.local/workspace.sqlite3` (0 rows). Have a small sample `.md` or `.pdf` file ready to upload.
+
+1. **Intro (`11:05–11:15`, Slide 15)**: Brief overview of the 3 workspace demo steps.
+2. **Screen Capture (`11:15–12:45`, Chrome/Edge `110%`)**:
+   - Register/sign in personal Account A -> click **04 Learning Status** (`#view-report`) to show live SQLite `learning_attempts`.
+   - Click `+ Add course` (`#view-personal`), create a course, upload sample `.md`/`.pdf`, open **Study outline** / `Materials`.
+   - Sign out -> register Account B -> open **04 Learning Status** to prove Account B shows `"No practice records yet"` (strict multi-account isolation).
 
 **SAY (EN):**
-> "Cycle 4 expanded StudyGraph with 35 workspace endpoints and 3 report routes backed by one 8-table SQLite file shown in Figure 5.3 — separating private courses, SHA-256 deduplicated slide BLOBs up to 12 megabytes, `2N+1` progressive study guides, and per-account `learning_attempts`. Jiang Hao will introduce our bounded retrieval route."
-
-**HANDOFF:** Pause 0.5 s -> Jiang Hao (`50106065`) takes Slide 9 Part B.
+> *(Start 10 s on Slide 15, then cut to live browser)*
+> "Now let's test personal workspaces and multi-account isolation live on Slide 15's workflow. First, signed into Account A, opening **Learning Status** (`#view-report`) displays real attempts and daily trends straight from SQLite `learning_attempts`.
+> In the Personal Course Workspace, I create a private course, upload a sample lecture note with instant text extraction and outline navigation, and verify source preview controls.
+> Finally, signing out and creating a second Account B opens an empty **Learning Status** dashboard — 'No practice records yet' — proving strict per-account SQLite isolation on one localhost machine. Back to Yuxuan for conclusions."
+> *(Pause 1 s before stopping recording)*
 
 ---
 
-## Part 2 — Live Demo 4 (`11:25-12:55`): Workspace & Multi-Account Isolation
+## Dorm Recording Rules (Read Before Pressing Record)
 
-**PRE-CHECK BEFORE RECORDING:** Ensure `.local/workspace.sqlite3` started clean (no stale test data) so Account B cleanly shows `"No practice records yet"`.
-
-**ON SCREEN (Browser at `110%` zoom):**
-1. Sign in as student account `50106070`.
-2. Open `#view-report` -> show the live practice attempts just saved from Demo 1-2 in `learning_attempts`.
-3. Open `view-personal` -> create a private course -> upload a sample `.md` or `.pdf` -> inspect the jsMind outline + `2N+1` study guides + course practice.
-4. Sign out -> register/sign in Account B -> open `#view-report` -> show `"No practice records yet"`.
-
-**SAY (EN):**
-> "Now I will sign in with student account `50106070`. Opening `#view-report` immediately reflects the live practice attempts we just ran, persisted inside the `learning_attempts` SQLite table.
-> In the Personal Course Workspace, I can create a private course, upload a sample Markdown or PDF lecture note with SHA-256 deduplication, and inspect the generated jsMind knowledge outline alongside `2N+1` study guides and course practice.
-> Finally, when I register and sign into a separate Account B and open `#view-report`, it shows 'No practice records yet' — proving strict per-account SQLite isolation on the same machine."
-
-**HANDOFF:** Pause 0.5 s -> Xi Yusai (`50105989`) takes Slide 12 (Demo Recap).
----
-
-## Recording & Submission Rules (JC2001 Official Section 4)
-
-- **Camera On (Mandatory)**: Your face must appear on camera while delivering (use PiP corner window; do not cover slide headers or bottom footers).
-- **Language & Pacing**: Deliver in clear English at ~130-145 wpm. Pause ~0.5 s before and after your segment for clean splicing.
-- **Strict Consistency**: Read numbers exactly as written (`48` paths / `50` ops, `8` SQLite tables, `17` items / `51` traps, `777` offline checks, `1,991` MMLU evaluated, `R05` Met, `R04` Partial).
-- **Master Runbook**: See `reports/StudyGraph_JC2001_Group5_Video_Script.md` for the full 11-member timeline (`00:00-14:35`, under the `15:00` limit).
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.

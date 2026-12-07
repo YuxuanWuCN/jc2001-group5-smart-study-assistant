@@ -1,37 +1,30 @@
-# Video Presentation Script — Xi Yusai (`50105989`, UI/UX Lead)
+# Video Recording Script — Xi Yusai (`50105989`, UI/UX Lead)
 
-- **Segments**: `07:55-08:55` (Live Demo 1: Portal, Themes & i18n) & `12:55-13:15` (Slide 12 Demo Recap)
-- **Total Speaking Time**: `1 min 20 sec`
-- **Camera**: PiP camera on over Chrome/Edge (`110%` zoom) during Live Demo 1, then PiP camera over Slide 12.
+- **Clip**: `10_XiYusai_Demo1_S13-14.mp4` · **Slides 13–14 + Live Browser Demo 1** · `07:55–09:45` (`1 min 50 sec`)
+- **Mode**: Webcam PiP (top-right) + Slides 13–14 (15 s) then Chrome/Edge `110%` zoom (`http://127.0.0.1:8000`)
 
 ---
 
-## Part 1 — Live Demo 1 (`07:55-08:55`): Landing Portal & Race-Safe Console
+## Clip — `10_XiYusai_Demo1_S13-14.mp4` (`07:55–09:45`)
 
-**ON SCREEN (Browser at `110%` zoom):**
-1. Open `http://127.0.0.1:8000` (show English-default Landing Portal).
-2. Toggle Dark/Light mode -> toggle EN/ZH via `SiteI18n`.
-3. Click Enter Practice -> switch rapidly across Law / CS / Econometrics questions.
+**ON SCREEN:**
+1. Show Slide 13 briefly (3 s) -> Slide 14 (12 s), then cut to `http://127.0.0.1:8000` in Chrome/Edge (`110%` zoom).
+2. Toggle Dark/Light theme and EN/ZH language cleanly -> click **Enter Practice**.
+3. Switch subjects rapidly (demonstrating smooth `AbortController` cancellation).
+4. Select `[LAW]` (`law_1`) -> click Option `A` -> show red Option `A`, green Option `B`, intact stem, and the 5-layer Trap Drawer -> click **Summon Socratic Tutor** / inspect `view-graph`.
 
 **SAY (EN):**
-> "We start on StudyGraph's landing portal served locally from `127.0.0.1:8000` with English as the default language. Learners can switch cleanly between Dark and Light modes, or toggle between English and Chinese using our zero-build `SiteI18n` dictionary.
-> Entering the Practice Console, rapid switching across Law, Computer Science, and Econometrics remains flicker-free thanks to the `AbortController` and `reqSeq` guard Weixin presented earlier. Dong Siqin will now demonstrate a live trap diagnosis."
-
-**HANDOFF:** Pause 0.5 s -> Dong Siqin (`50106060`) takes Live Demo 2.
+> *(Pause 1 s -> Slides 13–14, then browser)*
+> "Welcome to Part 3, our live demonstration of the delivered PoC running locally on `127.0.0.1:8000`. Starting on the English-default landing portal, learners can switch Dark and Light themes or toggle English and Chinese instantly using our zero-build dictionary.
+> Entering Practice, rapid switching across subjects stays flicker-free thanks to `AbortController`. Selecting Law item `law_1` and choosing distractor Option A opens the five-layer Trap Drawer in milliseconds completely offline — keeping the stem visible, naming the exclusion-vs-limitation confusion, and linking straight into the Socratic Tutor and Knowledge Graph. Jiang Hao will demonstrate bounded retrieval next."
+> *(Pause 1 s before stopping recording)*
 
 ---
 
-## Part 2 — Slide 12 (`12:55-13:15`): Live Demo Recap Bridge
+## Dorm Recording Rules (Read Before Pressing Record)
 
-**SAY (EN):**
-> "To recap what the live demonstration just showed across Figure 5.1's delivered codebase: every diagnostic verdict executed locally without external keys, bounded retrieval explicitly halted homonym and out-of-corpus queries instead of hallucinating, and `#view-report` persisted real practice attempts strictly isolated per signed-in SQLite account. I will now hand back to Yuxuan for conclusions and governance."
-
-**HANDOFF:** Pause 0.5 s -> Wu Yuxuan (`50106070`) takes Slide 13.
----
-
-## Recording & Submission Rules (JC2001 Official Section 4)
-
-- **Camera On (Mandatory)**: Your face must appear on camera while delivering (use PiP corner window; do not cover slide headers or bottom footers).
-- **Language & Pacing**: Deliver in clear English at ~130-145 wpm. Pause ~0.5 s before and after your segment for clean splicing.
-- **Strict Consistency**: Read numbers exactly as written (`48` paths / `50` ops, `8` SQLite tables, `17` items / `51` traps, `777` offline checks, `1,991` MMLU evaluated, `R05` Met, `R04` Partial).
-- **Master Runbook**: See `reports/StudyGraph_JC2001_Group5_Video_Script.md` for the full 11-member timeline (`00:00-14:35`, under the `15:00` limit).
+1. **Camera On (Mandatory)**: Open OBS, PowerPoint *Record*, or a solo Tencent Meeting recording with your webcam PiP pinned in the **top-right corner** (never cover slide titles or bottom-right page numbers). Sit facing a lamp so your face is clearly lit.
+2. **Video Spec**: **1920x1080 (1080p), 30 fps, landscape `.mp4`**. Present the latest `xin/master` deck (`reports/StudyGraph_JC2001_Group5_Presentation.pptx`) in full-screen slideshow mode; for Live Demos, use Chrome/Edge at **110% zoom** with bookmarks bar hidden.
+3. **Audio & Splicing Buffer**: Use an earphone/headset mic in a quiet dorm, **pause 1 full second before speaking and 1 full second after finishing** so clips stitch cleanly without cutting off words.
+4. **Clip Filename**: Name your exported file with the exact clip ID (`01_WuYuxuan_Open.mp4` ... `13_WuYuxuan_Close_S16-21.mp4`) and send it to Wu Yuxuan for stitching (`14:30` total target, strictly `<= 15:00`).
+5. **Exact Cycle 4 Numbers (Do Not Improvise)**: `48` OpenAPI paths / `50` HTTP ops (`7` routers) · `8` SQLite tables (including `learning_attempts`) · `17` curated items (`68` options, `51` traps, `< 4 ms`) · `777` offline checks (`660` pytest + `117` Node, `0` warnings) · `n = 1,991` / `4,457` MMLU (`+0.50 pp` micro, `+0.60 pp` macro, `-1.32 pp` Physics) · `R05` Met / `R04 & R10` Partial · Report `58` body / `73` total pp. · User Manual `12` pp.
