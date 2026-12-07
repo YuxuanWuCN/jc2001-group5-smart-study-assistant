@@ -46,22 +46,26 @@
 
 ## Clip A — `01_WuYuxuan_Open.mp4` (`00:00–00:45` | Slides 1–2)
 
-### Slide 1 (`00:00–00:35`) — Cover & Core Claim
+### Slide 1 (`00:00–00:38`) — Cover & Core Claim
 > *(Pause 1 s after starting recording)*
 > "Hello Dr. Mumtaz and examiners. We are Group 5. When I practise quiz questions before exams, I often pick a wrong option, check the key, and then forget why it was wrong a few days later. Online AI chatbots do not really fix this — they often give away the answer too fast or make up facts.
-> So we built **StudyGraph** — a local study app that explains *why* a wrong answer is wrong. Running on one local server, it gives instant, pre-checked explanations for 17 questions and 51 wrong options, saves your courses and practice history in a local SQLite database so you do not repeat the same mistakes, and passes all 777 offline tests with zero errors."
+> So we built **StudyGraph** — a local study app that explains *why* a wrong answer is wrong. Running on one local server, it gives instant, pre-checked explanations for 17 questions and 51 wrong options, saves your courses and practice history in a local SQLite database so you do not repeat the same mistakes, and passes all 777 offline tests with zero errors. Today we will walk through the problem, how we built it, a live demo, and what comes next."
 
-### Slide 2 (`00:35–00:45`) — Part 01 Divider
+### Slide 2 (`00:38–00:45`) — Part 01 Divider
 > *(Advance to Slide 2)*
-> "Today we will cover four parts: our goal, how we built it, a live demo, and our next steps. First, Yongtong will introduce the problem."
+> "Let's start with Part 1, Project Introduction. First, Yongtong will introduce the learning problem."
 > *(Pause 1 s before stopping recording)*
 
 ---
 
 ## Clip B — `13_WuYuxuan_Close_S16-21.mp4` (`12:45–14:45` | Slides 16–21)
 
-### Slide 16–17 (`12:45–13:30`) — Part 04 Divider & Key Outcomes
-> *(Pause 1 s -> start on Slide 16, advance right away to Slide 17)*
+### Slide 16 (`12:45–12:50`) — Part 04 Divider
+> *(Pause 1 s on Slide 16)*
+> "Now let's move to Part 4, Conclusions and Future Work."
+
+### Slide 17 (`12:50–13:30`) — Key Outcomes & Self-Use Examples
+> *(Advance to Slide 17)*
 > "To sum up what you just saw in our live demo, StudyGraph gives students two clear ways to study offline: understanding every wrong option across 51 built-in traps, and turning their own slides into saved study plans with per-account progress — backed by 777 passing tests and an MMLU benchmark of 1,991 questions.
 > For example, when our own team tried StudyGraph for revision, instead of forgetting why we missed a question a few days later, the trap drawer showed the exact rule we mixed up and saved our weak spots locally. And uploading our own lecture slides gave us a clear offline study outline we could pause and resume anytime, without sending private notes to public servers."
 
@@ -78,10 +82,13 @@
 > Step two: filter noisy graph links in Physics, move to PostgreSQL for larger classes, and add more subjects.
 > Step three: run a real classroom study with ethics approval."
 
-### Slide 20–21 (`14:25–14:45`) — Team Contributions & Closing
-> *(Advance to Slide 20, hold 6 s, then advance to Slide 21)*
-> "Here is the equal contribution table for all 11 members of Group 5.
-> *(Advance to Slide 21)* Our code, 12-page User Manual, and 58-page report body all match cleanly. Thank you for listening."
+### Slide 20 (`14:25–14:33`) — Team Contributions
+> *(Advance to Slide 20)*
+> "Here is the equal contribution table for all 11 members of Group 5."
+
+### Slide 21 (`14:33–14:45`) — Closing
+> *(Advance to Slide 21)*
+> "Our code, 12-page User Manual, and 58-page report body all match cleanly. Thank you for listening."
 > *(Pause 1 s before stopping recording)*
 
 ---
