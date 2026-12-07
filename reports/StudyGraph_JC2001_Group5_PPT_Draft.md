@@ -23,7 +23,7 @@
 | `P15` | Demo 2 Preview | Course Materials & Isolation Preview（双实机图 `fig_5_6` + `fig_5_7`） | Liang Zixuan |
 | `P16` | Part 04 过渡 | Conclusions & Future Work | Wu Yuxuan |
 | `P17` | Conclusions | What Students Can Now Do（两条主线 + `777` / `8` 表 / `1,991` 证据带） | Wu Yuxuan |
-| `P18` | Limitations | What Still Needs Work（`R05 Met` / `R04 Partial` 雷达图与监考模式边界） | Wu Yuxuan |
-| `P19` | Future Work | Three-Phase Roadmap（Phase 1 雷达与 `<100 ms` -> Phase 2 BM25/PG -> Phase 3 RCT） | Wu Yuxuan |
+| `P18` | Limitations | What Still Needs Work（本地 FastAPI 隐私 vs 云端 Token 成本、`R04` 雷达图与监考边界） | Wu Yuxuan |
+| `P19` | Future Work | Three-Phase Roadmap（Phase 1 本地摘要+缓存降 Token、雷达与 `<100 ms` -> Phase 2 BM25/PG -> Phase 3 RCT） | Wu Yuxuan |
 | `P20` | Team Governance | Who Contributed to StudyGraph（11 人均等 `0% deviation` 与 Table A.1 分工） | Wu Yuxuan |
 | `P21` | Closing | Thank You for Listening | Wu Yuxuan |
