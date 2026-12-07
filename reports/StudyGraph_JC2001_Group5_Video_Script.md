@@ -1,12 +1,12 @@
 # StudyGraph (JC2001 Group 5) — 11-Member Distributed Dorm Recording Runbook (21-Slide Deck)
 
 - **Aligned PPTX**: `reports/StudyGraph_JC2001_Group5_Presentation.pptx` (**21 slides**, blue-and-white template, commit `52d0d4b`)
-- **Target Duration**: **14:30** (`13` cleanly bounded clips across all `11` members, zero mid-slide cuts, strictly under `15:00`)
+- **Target Duration**: **14:45** (`13` cleanly bounded clips across all `11` members, zero mid-slide cuts, strictly under `15:00`)
 - **Official Submission Package**: 1 `.zip` file containing `StudyGraph_JC2001_Group5_Presentation.pptx` + 1 stitched `.mp4` video (**every presenter visible on webcam**).
 
 ---
 
-## Master Stitch Order (`01` to `13`, `00:00 – 14:30`)
+## Master Stitch Order (`01` to `13`, `00:00 – 14:45`)
 
 | Clip Filename | Slides / Demo | Time | Length | Speaker (ID) | Individual Script |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -22,7 +22,7 @@
 | `10_XiYusai_Demo1_S13-14.mp4` | Slides 13–14 + **Demo 1** | `07:55–09:45` | `110s` | **Xi Yusai** (`50105989`) | [VIDEO_SCRIPT.md](final_report/ch05_xi_yusai/VIDEO_SCRIPT.md) |
 | `11_JiangHao_Demo2_Retrieval.mp4` | **Demo 2** (`/retrieval.html` & `/docs`) | `09:45–11:05` | `80s` | **Jiang Hao** (`50106065`) | [VIDEO_SCRIPT.md](final_report/ch05_jiang_hao/VIDEO_SCRIPT.md) |
 | `12_LiangZixuan_Demo3_S15.mp4` | Slide 15 + **Demo 3** | `11:05–12:45` | `100s` | **Liang Zixuan** (`50106037`) | [VIDEO_SCRIPT.md](final_report/ch05_liang_zixuan/VIDEO_SCRIPT.md) |
-| `13_WuYuxuan_Close_S16-21.mp4` | Slides 16–21 | `12:45–14:30` | `105s` | **Wu Yuxuan** (`50106070`) | [VIDEO_SCRIPT.md](final_report/ch07_wu_yuxuan/VIDEO_SCRIPT.md) |
+| `13_WuYuxuan_Close_S16-21.mp4` | Slides 16–21 | `12:45–14:45` | `120s` | **Wu Yuxuan** (`50106070`) | [VIDEO_SCRIPT.md](final_report/ch07_wu_yuxuan/VIDEO_SCRIPT.md) |
 
 ---
 
@@ -38,46 +38,47 @@
 
 # Video Recording Script — Wu Yuxuan (`50106070`, PM & Group Lead)
 
-- **Clip A**: `01_WuYuxuan_Open.mp4` · **Slides 1–2** · `00:00–00:40` (`40 sec`)
-- **Clip B**: `13_WuYuxuan_Close_S16-21.mp4` · **Slides 16–21** · `12:45–14:30` (`1 min 45 sec`)
+- **Clip A**: `01_WuYuxuan_Open.mp4` · **Slides 1–2** · `00:00–00:45` (`45 sec`)
+- **Clip B**: `13_WuYuxuan_Close_S16-21.mp4` · **Slides 16–21** · `12:45–14:45` (`2 min 00 sec`)
 - **Mode**: Webcam PiP (top-right) + Full-screen PPT Slideshow
 
 ---
 
-## Clip A — `01_WuYuxuan_Open.mp4` (`00:00–00:40` | Slides 1–2)
+## Clip A — `01_WuYuxuan_Open.mp4` (`00:00–00:45` | Slides 1–2)
 
-### Slide 1 (`00:00–00:30`) — Cover & Core Claim
+### Slide 1 (`00:00–00:35`) — Cover & Core Claim
 > *(Pause 1 s after starting recording)*
-> "Hello Dr. Mumtaz and examiners. We are Group 5, presenting **StudyGraph** — a local study app that explains *why* a wrong answer is wrong. Most quiz apps only say 'right' or 'wrong', while online AI chatbots often give away the answer or make up facts.
-> StudyGraph fixes this locally on one server: it gives instant, pre-checked explanations for 17 questions and 51 wrong options, saves your own courses and practice history in a local SQLite database, and passes all 777 offline tests with zero errors."
+> "Hello Dr. Mumtaz and examiners. We are Group 5. When I practise quiz questions before exams, I often pick a wrong option, check the key, and then forget why it was wrong a few days later. Online AI chatbots do not really fix this — they often give away the answer too fast or make up facts.
+> So we built **StudyGraph** — a local study app that explains *why* a wrong answer is wrong. Running on one local server, it gives instant, pre-checked explanations for 17 questions and 51 wrong options, saves your courses and practice history in a local SQLite database so you do not repeat the same mistakes, and passes all 777 offline tests with zero errors."
 
-### Slide 2 (`00:30–00:40`) — Part 01 Divider
+### Slide 2 (`00:35–00:45`) — Part 01 Divider
 > *(Advance to Slide 2)*
 > "Today we will cover four parts: our goal, how we built it, a live demo, and our next steps. First, Yongtong will introduce the problem."
 > *(Pause 1 s before stopping recording)*
 
 ---
 
-## Clip B — `13_WuYuxuan_Close_S16-21.mp4` (`12:45–14:30` | Slides 16–21)
+## Clip B — `13_WuYuxuan_Close_S16-21.mp4` (`12:45–14:45` | Slides 16–21)
 
-### Slide 16–17 (`12:45–13:15`) — Part 04 Divider & Key Outcomes
+### Slide 16–17 (`12:45–13:30`) — Part 04 Divider & Key Outcomes
 > *(Pause 1 s -> start on Slide 16, advance right away to Slide 17)*
-> "To sum up what you just saw in our live demo, StudyGraph gives students two clear ways to study offline: understanding every wrong option across 51 built-in traps, and turning their own slides into saved study plans with per-account progress — backed by 777 passing tests and an MMLU benchmark of 1,991 questions."
+> "To sum up what you just saw in our live demo, StudyGraph gives students two clear ways to study offline: understanding every wrong option across 51 built-in traps, and turning their own slides into saved study plans with per-account progress — backed by 777 passing tests and an MMLU benchmark of 1,991 questions.
+> For example, when our own team tried StudyGraph for revision, instead of forgetting why we missed a question a few days later, the trap drawer showed the exact rule we mixed up and saved our weak spots locally. And uploading our own lecture slides gave us a clear offline study outline we could pause and resume anytime, without sending private notes to public servers."
 
-### Slide 18 (`13:15–13:45`) — Candid Limitations (Local FastAPI & Cloud Tokens)
+### Slide 18 (`13:30–14:05`) — Candid Limitations (Local FastAPI & Cloud Tokens)
 > *(Advance to Slide 18)*
 > "We are also honest about three clear limits. First, writing good wrong-option traps still takes human effort.
 > Second, as Dr. Mumtaz rightly noted during supervision, our local FastAPI backend keeps chat history and notes safely on the student's laptop, **but** calling a cloud AI means re-sending document text each time, which uses more tokens. Also, our five-axis radar chart and strict exam mode are still pending.
-> Third, software tests alone cannot prove real exam gains without a student trial."
+> Third, when our own team tested StudyGraph like students — even on offline Wi-Fi — we caught and fixed real bugs like blocked chart scripts and mixed languages. Still, our own team experience is not a formal study, so software tests alone cannot prove real exam gains without a student trial."
 
-### Slide 19 (`13:45–14:10`) — Future Evolution Roadmap
+### Slide 19 (`14:05–14:25`) — Future Evolution Roadmap
 > *(Advance to Slide 19)*
 > "So our next steps are clear:
 > Step one: add local summaries and prompt caching to cut token costs, finish the five-axis radar chart, and speed up first page load.
 > Step two: filter noisy graph links in Physics, move to PostgreSQL for larger classes, and add more subjects.
 > Step three: run a real classroom study with ethics approval."
 
-### Slide 20–21 (`14:10–14:30`) — Team Contributions & Closing
+### Slide 20–21 (`14:25–14:45`) — Team Contributions & Closing
 > *(Advance to Slide 20, hold 6 s, then advance to Slide 21)*
 > "Here is the equal contribution table for all 11 members of Group 5.
 > *(Advance to Slide 21)* Our code, 12-page User Manual, and 58-page report body all match cleanly. Thank you for listening."
